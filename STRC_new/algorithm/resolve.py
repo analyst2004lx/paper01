@@ -63,8 +63,8 @@ def resolve_r0(
     t0 = time.perf_counter()
     cfg = GAConfig(
         pop=pop,
-        max_gen=10_000,
-        stall_gen=10_000,
+        max_gen=int(kwargs.get("max_gen", 10_000)),
+        stall_gen=int(kwargs.get("stall_gen", 10_000)),
         seed=seed,
         dispatch="exact",
         use_conflict_ops=False,
@@ -124,6 +124,8 @@ def resolve_r0(
             "decodes": out.get("decodes"),
             "stopped_by": out.get("stopped_by"),
             "runtime_sec": out.get("runtime_sec"),
+            "history": out.get("history"),
+            "history_sec": out.get("history_sec"),
             "raw_makespan": result.makespan,
             "respect_a2": respect_a2,
         },
