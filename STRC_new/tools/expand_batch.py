@@ -279,6 +279,7 @@ def _run_e5(inst_path, inst_name, seed, t_frac, rows):
             "corridor": cid,
             "R0_feasible": rep0.feasible, "R0_makespan": rep0.makespan,
             "R0_wall_ms": round(rep0.wall_ms, 2),
+            "R0_gens": rep0.meta.get("generations"),
             "R0_res_frac": (None if d0 is None or d0.reservation_total <= 0 else
                             round(d0.reservation_changed / d0.reservation_total, 3)),
             "R2_feasible": rep2.feasible, "R2_makespan": rep2.makespan,
