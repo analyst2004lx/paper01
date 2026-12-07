@@ -464,6 +464,15 @@ class CorroborationProtocol:
             return False
         if p.case != actor_act.case:
             return False
+        # 日志未记录取件位置时，只有在 H 上是该交付的消费方的操作才可按设备固定位置补位；
+        # 否则如 /hbw/get_empty_bucket（取空料箱，不消费工件）会误确认上游交付。
+        # Without a logged pickup position, only an operation that consumes this delivery in H
+        # may fall back to the device's canonical position; otherwise e.g. /hbw/get_empty_bucket
+        # (fetches an empty bucket, consumes no part) would falsely confirm the upstream delivery.
+        if not actor_act.start_pos and (
+                device_class(actor_act.device), actor_act.op) not in \
+                self.graph.witnesses_of(p.device, p.op):
+            return False
         src = consumed_at(actor_act.device, actor_act.start_pos)
         if not self.graph.same_place(p.pos, src):
             return False
@@ -500,12 +509,23 @@ class CorroborationProtocol:
         """
         return self._match(act, CONFIRMED, t, None)
 
-    def on_refute(self, act, t: float) -> list[Evidence]:
+    def on_refute(self, act, t: float,
+                  target: int | None = None) -> list[Evidence]:
         """对手方否证：被命令取件但本地传感器未记录工件到达。
 
+        `target` 是取件命令所针对的那条交付；给出时只结算它，不按位置挑选。
+
         Counterpart refutation: ordered to pick up, but the local sensor recorded no arrival.
+
+        `target` is the delivery the pickup command was issued for; when given, only it is settled, not chosen by position.
         """
-        return self._match(act, REFUTED, t, act.device)
+        if target is None:
+            return self._match(act, REFUTED, t, act.device)
+        p = self._pending.get(target)
+        if p is None or not self._attests(p, act):
+            return []
+        ev = self._settle(target, REFUTED, t, act.device)
+        return [ev] if ev is not None else []
 
     def sweep(self, now: float) -> list[Evidence]:
         """结算所有已过窗口的 pending。
@@ -595,6 +615,9 @@ def replay(reports, graph: TaskGraph, cfg: CorroborateConfig | None = None,
                                   policy=policy)
     CMD, PICKUP, REFUTE, CLAIM = 0, 1, 2, 3
     events = []
+    claim_of = {}
+    for rep in reports:
+        claim_of.setdefault((rep.act.case, rep.act.event_id), id(rep))
     for rep in reports:
         events.append((rep.t_cmd, CMD, id(rep), rep))
         if rep.refutes:
@@ -613,7 +636,8 @@ def replay(reports, graph: TaskGraph, cfg: CorroborateConfig | None = None,
         elif kind == PICKUP:
             proto.on_pickup(a, t)
         elif kind == REFUTE:
-            proto.on_refute(a, t)
+            key = getattr(rep, "refutes_key", None)
+            proto.on_refute(a, t, claim_of.get(key) if key else None)
         else:
             proto.on_claim(cid, t)
             if rep.revealed:

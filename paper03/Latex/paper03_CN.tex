@@ -322,7 +322,7 @@ AGV-7 已被劫持，其目标是伪报``任务已完成、当前空闲''，以�
 \end{enumerate}
 非对称密码开销的控制（高频路径使用 MAC 与哈希链，仅在稀有事件中使用数字签名）属于工程实现层面的附带结果，不作为主要创新点。
 
-本文余下部分安排如下：第~\ref{sec:related}~节界定相关工作的范围；第~\ref{sec:model}~节给出问题描述、威胁模型与覆盖矩阵；第~\ref{sec:method}~节描述方法（含串谋界与带宽定理）；第~\ref{sec:eval}~节报告实验结果；第~\ref{sec:conclusion}~节给出结论、局限与未来工作。命题~\ref{prop:nr}~的归约证明见附录~\ref{app:nr}。
+本文余下部分安排如下：第~\ref{sec:related}~节界定相关工作的范围；第~\ref{sec:model}~节给出问题描述、威胁模型与覆盖矩阵；第~\ref{sec:method}~节描述方法（含串谋界与带宽定理）；第~\ref{sec:eval}~节报告实验结果；第~\ref{sec:conclusion}~节给出结论、局限与未来工作。
 
 %=============================================================================
 \section{相关工作}
@@ -344,16 +344,16 @@ PISTIS 并不以任务语义事件作为输入，不宜作为本数据集上的�
 PeerReview 提供通用的可问责层，但其明确指出无法对``应发送而未发送''作确定性揭发~\cite{peerreview2007}。
 Polygraph 与 ABC 在分歧已经发生时输出不可反驳的证据~\cite{polygraph2021,abc2023}。
 TESLA 采用延迟密钥披露实现源认证，但声明不提供不可否认性~\cite{tesla2001,rfc4082}；后续的 Inf-TESLA 等工作仍沿用同一原语边界~\cite{inftesla2022}。
-IEC~61850 GOOSE 心跳的语义为通信活性（MaxTime / TAL），不含密码学绑定，心跳丢失仅触发失效安全（fail-safe）动作~\cite{goose615}。
+IEC~61850 GOOSE 以 MaxTime 周期重传与 timeAllowedToLive（TAL）表征通信活性，其原生报文不含密码学认证，Silveira 等人的系统综述指出其易受重放与伪装攻击~\cite{goose2023}；心跳丢失仅触发失效安全（fail-safe）动作。
 US-AID 等设备在场证明所证明的是设备的物理在场~\cite{usaid}；本文沉默通道所证明的是会话仍然在线（原像按槽披露），\textbf{并不}证明任务状态处于可行域内。
 本文的增量在于：在松散时间同步与有界心跳假设下，利用预承诺哈希链将原像缺失转化为确定性的可归因行为，且不以共识分歧已经发生为前提。
 
 \subsection{见证选取与任务状态伪造}
 
-DIAT 等方案依赖 TEE 与软件完整性度量~\cite{diat2019}；COLAW 与 Vouch+ 由地理邻居对位置进行见证~\cite{colaw2020,vouch2019}；车联网协同感知同样强调多见证者冗余~\cite{etsi460}；DiToF 利用数字孪生偏差的相关性对 FDI 作分类~\cite{ditof2024}。
+DIAT 等方案依赖 TEE 与软件完整性度量~\cite{diat2019}；COLAW 与 Vouch+ 由地理邻居对位置进行见证~\cite{colaw2020,vouch2019}；车联网误行为检测同样以多源数据交叉验证（如协同感知）作为主要手段~\cite{mbd2023}；DiToF 利用数字孪生偏差的相关性对 FDI 作分类~\cite{ditof2024}。
 本文的见证者是任务耦合的物理对端设备，见证内容是离散状态迁移是否真实发生；见证集由任务图预先确定，串谋代价由前向可达闭包的基数量化。
 
-AGV 数字孪生 KPI 检测、基于 LSTM 孪生的模型预测控制与电网 FDI 检测等工作~\cite{dtmpc2025,agvkpi2022,fdi2024frontiers}的共同前提，是由单一观测者对连续物理量作残差检测；亦有专利将事件触发与多 AGV 抗 FDI 路径跟踪相结合，但其目标是控制补偿而非归责~\cite{cn120578205b}。
+AGV 数字孪生 KPI 检测、基于 LSTM 孪生的模型预测控制与电网 FDI 检测等工作~\cite{dtmpc2025,agvkpi2022,fdi2024frontiers}的共同前提，是由单一观测者对连续物理量作残差检测；Bao 等人将事件触发机制与自动驾驶车辆的抗 FDI 路径跟踪相结合~\cite{etpf2024}，但其目标是控制补偿而非归责。
 如实上报位置、仅伪造任务状态的攻击不产生残差，因而对上述方法族具有结构性免疫——这正是本文标题强调``任务状态''的原因。
 
 \begin{table}[t]
@@ -487,10 +487,10 @@ $S$ 维护命令账本 $c$（记录已下发且未撤销的命令）；该账本
 \subsection{框架总览}
 \label{sec:arch}
 
-方法实现为开源原型 TESSERA，其模块与代码一一对应：M1~\texttt{ingest} 重建活动与命令账本；M2~\texttt{taskgraph} 导出 $G\!\to\!H$ 与见证集 $W(a)$；M3~\texttt{corroborate} 执行在线互证；M4~\texttt{silence} 与 \texttt{crypto} 负责承诺根管理与心跳判定；M5~\texttt{coverage} 统计覆盖率与缺乏对端设备的区间；M6~\texttt{collusion} 计算前向可达闭包；M7~\texttt{budget} 求解可行的 $(r,T_{\mathrm{hb}})$。
+本文方法（TESSERA）由七个功能模块组成：M1 数据接入模块重建活动与命令账本；M2 任务图模块导出 $G\!\to\!H$ 与见证集 $W(a)$；M3 耦合互证模块执行在线互证；M4 可问责沉默模块负责承诺根管理、密码校验与心跳判定；M5 覆盖分析模块统计覆盖率与缺乏对端设备的区间；M6 串谋分析模块计算前向可达闭包；M7 预算求解模块求解可行的 $(r,T_{\mathrm{hb}})$。
 其中 M1--M2--M5--M6--M7 离线执行；设备注册时以一次数字签名锚定哈希链承诺根。
 在线阶段：命令打开待决项；完成类声明由 M3 处理，心跳槽由 M4 处理；任一通道告警即冻结相关派工。
-\texttt{baselines.py} 与 \texttt{attacks.py} 仅用于评估，不参与在线运行路径。
+各基线方法与攻击注入器仅用于评估，不参与在线运行路径。
 总体数据流见图~\ref{fig:architecture}。
 
 \begin{figure*}[t]
@@ -581,7 +581,35 @@ $S$ 维护命令账本 $c$（记录已下发且未撤销的命令）；该账本
 设（i）$R_d$ 由设备私钥对 $\langle\mathrm{id},\,\mathrm{session},\,h_0,\,N,\,t_0,\,T_{\mathrm{hb}}\rangle$ 签名锚定；（ii）槽号与链元素一一绑定，且协议拒绝提前披露；（iii）松散时间同步保证各接收方对截止时刻 $t_k^\star$ 的判定一致。
 则任何持有 $(R_d,h_k)$ 的第三方均可验证``$h_k$ 只能由承诺者产生''（不可否认的是原像来源，而非任务状态为真）；而在截止时刻之后输出可通过验证的 $h_k'$，可归约为打破哈希函数 $H$ 的单向性或伪造 Ed25519 签名。
 \end{proposition}
-证明见附录~\ref{app:nr}。
+\begin{proof}
+记单向哈希函数为 $H:\{0,1\}^\ast\to\{0,1\}^\lambda$（实现中取 $\lambda{=}128$，要求原像抗性；域分离标签 $\mathsf{tessera}|\mathrm{id}|\mathrm{session}$ 参与每一步哈希计算）。
+设备 $d$ 抽取随机种子并构造反向哈希链，令 $h_0$ 为承诺根，再用 Ed25519 私钥计算
+$\sigma\leftarrow\mathrm{Sign}_{sk}(\langle\mathrm{id},\,\mathrm{session},\,h_0,\,N,\,t_0,\,T_{\mathrm{hb}}\rangle)$，
+并以 $R_d=(h_0,\sigma)$ 完成注册。
+槽 $k$ 的合法凭证是满足 $H^{(k)}(h_k)=h_0$ 的 $h_k$；验证者拒绝在槽 $k$ 尚未截止时到达的 $h_{k'}$（$k'>k$）。
+
+\textbf{验证过程。}
+第三方在持有 $R_d$ 与 $h_k$ 时检查如下三项：（i）$\sigma$ 在公钥 $pk$ 下对上述绑定内容验证通过；（ii）带域分离的 $H^{(k)}(h_k)=h_0$ 成立；（iii）披露时刻 $\le t_k^\star=t_0+k T_{\mathrm{hb}}+\varepsilon$。
+三项同时成立则接受``$d$ 在槽 $k$ 披露过原像''这一结论（不可否认的是原像来源，并不蕴含任务状态为真）。
+
+\textbf{伪造游戏。}
+敌手 $\mathcal{A}$ 不持有随机种子与私钥 $sk$，但可自适应地观察截止时刻之前的合法披露 $\{h_j\}_{j<k}$，并输出 $(k^\star,h^\star)$。
+若该输出通过验证，且 $h^\star$ 并非 $d$ 在槽 $k^\star$ 的合法原像，则 $\mathcal{A}$ 获胜。
+以下分两种类型讨论。
+
+\emph{类型 I（原像）。}
+绑定字段与 $R_d$ 一致，但 $h^\star$ 满足 $H^{(k^\star)}(h^\star)=h_0$ 且 $h^\star\neq h_{k^\star}$。
+此时 $h^\star$ 构成对 $H^{(k^\star)}(\cdot)=h_0$ 的第二原像（或在已知后缀 $h_j$、$j<k^\star$ 的情况下构成对下一步 $H$ 的原像）。
+由 $H$ 的单向性，该事件的发生概率可忽略。
+已披露的 $h_j$（$j<k^\star$）无法前向推出 $h_{k^\star}$，因为哈希链按反向生成；而提前披露 $h_{k^\star+1}$ 会被协议拒绝，故攻击者无法为未来的槽预先取得凭证。
+
+\emph{类型 II（篡改绑定）。}
+$\mathcal{A}$ 输出对应另一身份、或另一组 $(N,t_0,T_{\mathrm{hb}})$ 的承诺根 $R'$，并使验证通过。
+此时 $\mathcal{A}$ 即给出了对 Ed25519 的 EUF-CMA 伪造。
+
+与 TESLA~\cite{tesla2001,rfc4082} 的差别在于：TESLA 将链元素用作 MAC 密钥，密钥披露后任何人均可重算 MAC；而此处的凭证本身即为原像，其披露不会产生可用于冒充消息源的对称密钥。
+因此，在条件（i）--（iii）下，在截止时刻之后伪造合法的 $h_k$ 可归约为打破 $H$ 的单向性或伪造 Ed25519 签名。
+\end{proof}
 
 由于心跳与调度队列相互解耦，$T_{\mathrm{detect}}\le r\,T_{\mathrm{hb}}$ 是\textbf{无条件}上界（在检测回放口径下，时延中位数约为 1.8\,s）；该上界即定理~\ref{thm:bw} 所使用的时延约束。
 
@@ -656,7 +684,7 @@ P4 仅延迟判定时刻，详见覆盖矩阵。
   \centering
   \includegraphics[width=\columnwidth]{fig/fig_collusion_CN.pdf}
   \Description{Histogram of collusion bound k over in-scope chains.}
-  \caption{串谋界 $k$ 的分布（前向可达闭包；数据由原型 \texttt{tessera} 导出）。}
+  \caption{串谋界 $k$ 的分布（前向可达闭包）。}
   \label{fig:collusion}
 \end{figure}
 
@@ -677,7 +705,7 @@ P4 仅延迟判定时刻，详见覆盖矩阵。
   \label{fig:budget-chain}
 \end{figure}
 
-若直接沿用汽车领域的故障处理时间间隔（fault handling interval, FHI）取值 $\mathrm{FHI}{=}2.43$\,s（DLR 算例~\cite{ase2023fhi}，其中反应段为 $0.25$\,s），将导致\textbf{虚假合规}：该口径留给检测的时间为 $2.18$\,s，而速度为 $1.5$\,m/s 的低速 AGV 在此期间将行驶 $3.27$\,m，达到 ISO~3691-4 算例中防护场 $1.275$\,m 的 $256\%$——此时车辆早已越出防护包络，而预算判据仍判定为满足。
+若直接沿用汽车领域的故障处理时间间隔（fault handling interval, FHI）取值 $\mathrm{FHI}{=}2.43$\,s（DLR 算例~\cite{ase2023fhi}），并扣除本文 AGV 算例的反应段 $0.25$\,s，将导致\textbf{虚假合规}：该口径留给检测的时间为 $2.18$\,s，而速度为 $1.5$\,m/s 的低速 AGV 在此期间将行驶 $3.27$\,m，达到 ISO~3691-4 算例中防护场 $1.275$\,m 的 $256\%$——此时车辆早已越出防护包络，而预算判据仍判定为满足。
 防护场距离由 ISO~13855 的 $S{=}KT{+}C$ 与 ISO~3691-4 给出首段输入~\cite{iso13855,iso3691}（扫描仪响应 $0.10$\,s 与制动器响应 $0.15$\,s，对应反应距离 $0.375$\,m；叠加制动距离 $0.65$\,m 与安全裕度 $0.25$\,m，合计 $1.275$\,m）。
 正确的衔接方式是由危害模型反推：$\mathrm{FHI}{=}\mathrm{field}/v{=}0.85$\,s，留给检测的时间为 $0.60$\,s，对应行驶距离 $0.90$\,m（为防护场的 $71\%$）。
 当主要威胁为调度损害时，该换算仅用于校准预算量级，\textbf{不}构成本文的安全论断。
@@ -737,13 +765,13 @@ P4 仅延迟判定时刻，详见覆盖矩阵。
 \label{sec:setup}
 
 \textbf{主数据集：}Fischertechnik Trier IoT 事件日志与配套的 16 个 BPMN 模型~\cite{trier2022}，并自建 P1--P4 攻击注入器（默认注入率 0.2，随机种子 42）。
-注入器的知识等级固定为 \texttt{ledger}：攻击者可见发往本机的命令，在伪造时如实回答与账本一致的字段，仅将结果位篡改为真；不设置更弱的知识等级，因为过弱的注入会使第一档的结构性零检出结论失真。
+注入器的知识等级固定为``账本可见''：攻击者可见发往本机的命令，在伪造时如实回答与账本一致的字段，仅将结果位篡改为真；不设置更弱的知识等级，因为过弱的注入会使第一档的结构性零检出结论失真。
 \textbf{场景、数据与参数的分离：}AGV 场景仅用于威胁说明；心跳参数、FHI 与丢包率均非本日志的实测值，其来源见表~\ref{tab:params}。
 \textbf{评价指标：}检出率（DR）、误报率（FAR）、判别力（DR${-}${FAR}）、检测时延、见证集规模、串谋界 $k$、带宽以及未结算活动条数。
 \textbf{对比公平性：}直接性能对比（第三档 H1）在等带宽或等误报率条件下进行；第二档实验保持协议其余部分一致、仅替换见证选取策略，不要求等带宽或等 FAR。
 各基线按其\textbf{所消耗的信息}划分为四档（第一档至第四档），而非按文献出处分组。
 W1 行中的 $\overline{|W|}$ 与本文相同，均为协议见证集均值 2.18，\textbf{不含}共识副本；其额外代价是全网共识消息带宽。
-协议与各基线均实现于开源原型 TESSERA，复现入口见文末的数据与代码可用性说明。
+\textbf{致谢：}感谢 Fischertechnik Trier 事件日志的维护者提供公开数据~\cite{trier2022}。
 
 \begin{table}[t]
   \centering
@@ -756,7 +784,7 @@ W1 行中的 $\overline{|W|}$ 与本文相同，均为协议见证集均值 2.18
     $n$ & 28 & 引导示例规模，用于带宽对照 \\
     $L$ & 16\,B & 截断后的原像长度（实现取值） \\
     防护场 / $v$ & $1.275$\,m / $1.5$\,m/s & ISO~3691-4 算例~\cite{iso3691} \\
-    汽车 FHI / $T_{\mathrm{react}}$ & $2.43$\,s / $0.25$\,s & ASE 算例~\cite{ase2023fhi} \\
+    汽车 FHI / $T_{\mathrm{react}}$ & $2.43$\,s / $0.25$\,s & ASE 算例~\cite{ase2023fhi} / ISO~3691-4 算例 \\
     运动危害 FHI & $0.85$\,s & 由 $\mathrm{field}/v$ 得出（仅校准量级） \\
     $p$, $\rho$ & $1\%$, $0.3$ & 仿真设定，对应工业无线的成簇丢包 \\
     $\Lambda$ & 1 次/h & 误报预算（人为设定） \\
@@ -805,7 +833,7 @@ R0 是告警率与上述基线相匹配的随机指控，用作性能下界参�
 \subsection{第二档：见证选取原则（主结果）}
 \label{sec:tier2}
 
-本档实验采用同一互证协议、同一密码学构件、同一窗口与 260\,s 容差，仅替换见证选取策略 \texttt{WitnessPolicy}（图~\ref{fig:witness}、表~\ref{tab:tier2}）。
+本档实验采用同一互证协议、同一密码学构件、同一窗口与 260\,s 容差，仅替换见证选取策略（图~\ref{fig:witness}、表~\ref{tab:tier2}）。
 攻击参数与覆盖矩阵保持一致（攻击类型 P1，注入率 0.2，随机种子 42）。
 
 \begin{figure*}[t]
@@ -907,7 +935,7 @@ H2/H3 与本文在归责能力上的差别见表~\ref{tab:h23}：GOOSE 式心跳
   \centering
   \includegraphics[width=\columnwidth]{fig/fig_loss_sweep_CN.pdf}
   \Description{Required bandwidth versus packet loss probability.}
-  \caption{所需带宽随丢包率的变化（数据来源：\texttt{tessera/experiments/loss\_sweep.csv}）。}
+  \caption{所需带宽随丢包率的变化。}
   \label{fig:loss}
 \end{figure}
 
@@ -950,183 +978,8 @@ $29.95\%$ 的覆盖缺口并非实现上的缺陷：每个流程实例的末位�
 
 针对上述局限，后续工作包括：在柔性车间中引入低成本的可观测动作，以弥补缺乏对端设备的覆盖缺口并提高 $k_{\min}$；在真实网络环境中标定丢包率与时间同步精度；对注入率与随机种子开展参数扫描实验。
 
-\begin{acks}
-感谢 Fischertechnik Trier 事件日志的维护者提供公开数据~\cite{trier2022}。
-原型 TESSERA 与配套断言集随本文开源。
-\end{acks}
-
-\paragraph{数据与代码可用性。}
-协议、各基线与攻击注入器均实现于开源原型 TESSERA（\texttt{paper03/tessera}）。
-复现入口为 \texttt{py main.py}；断言集 \texttt{tests/test\_all.py}（共 63 条）用于锚定本文主表结果。
-主数据为公开的 Trier IoT 事件日志与配套的 16 个 BPMN 模型~\cite{trier2022}。
-
 %=============================================================================
-\appendix
-\section{命题~\ref{prop:nr} 的归约证明}
-\label{app:nr}
-
-记单向哈希函数为 $H:\{0,1\}^\ast\to\{0,1\}^\lambda$（实现中取 $\lambda{=}128$，要求原像抗性；域分离标签 $\mathsf{tessera}|\mathrm{id}|\mathrm{session}$ 参与每一步哈希计算）。
-设备 $d$ 抽取随机种子并构造反向哈希链，令 $h_0$ 为承诺根，再用 Ed25519 私钥计算
-$\sigma\leftarrow\mathrm{Sign}_{sk}(\langle\mathrm{id},\,\mathrm{session},\,h_0,\,N,\,t_0,\,T_{\mathrm{hb}}\rangle)$，
-并以 $R_d=(h_0,\sigma)$ 完成注册。
-槽 $k$ 的合法凭证是满足 $H^{(k)}(h_k)=h_0$ 的 $h_k$；验证者拒绝在槽 $k$ 尚未截止时到达的 $h_{k'}$（$k'>k$）。
-
-\textbf{验证过程。}
-第三方在持有 $R_d$ 与 $h_k$ 时检查如下三项：（i）$\sigma$ 在公钥 $pk$ 下对上述绑定内容验证通过；（ii）带域分离的 $H^{(k)}(h_k)=h_0$ 成立；（iii）披露时刻 $\le t_k^\star=t_0+k T_{\mathrm{hb}}+\varepsilon$。
-三项同时成立则接受``$d$ 在槽 $k$ 披露过原像''这一结论（不可否认的是原像来源，并不蕴含任务状态为真）。
-
-\textbf{伪造游戏。}
-敌手 $\mathcal{A}$ 不持有随机种子与私钥 $sk$，但可自适应地观察截止时刻之前的合法披露 $\{h_j\}_{j<k}$，并输出 $(k^\star,h^\star)$。
-若该输出通过验证，且 $h^\star$ 并非 $d$ 在槽 $k^\star$ 的合法原像，则 $\mathcal{A}$ 获胜。
-以下分两种类型讨论：
-
-\emph{类型 I（原像）。}
-绑定字段与 $R_d$ 一致，但 $h^\star$ 满足 $H^{(k^\star)}(h^\star)=h_0$ 且 $h^\star\neq h_{k^\star}$。
-此时 $h^\star$ 构成对 $H^{(k^\star)}(\cdot)=h_0$ 的第二原像（或在已知后缀 $h_j$、$j<k^\star$ 的情况下构成对下一步 $H$ 的原像）。
-由 $H$ 的单向性，该事件的发生概率可忽略。
-已披露的 $h_j$（$j<k^\star$）无法前向推出 $h_{k^\star}$，因为哈希链按反向生成；而提前披露 $h_{k^\star+1}$ 会被协议拒绝，故攻击者无法为未来的槽预先取得凭证。
-
-\emph{类型 II（篡改绑定）。}
-$\mathcal{A}$ 输出对应另一身份、或另一组 $(N,t_0,T_{\mathrm{hb}})$ 的承诺根 $R'$，并使验证通过。
-此时 $\mathcal{A}$ 即给出了对 Ed25519 的 EUF-CMA 伪造。
-
-与 TESLA~\cite{tesla2001,rfc4082} 的差别在于：TESLA 将链元素用作 MAC 密钥，密钥披露后任何人均可重算 MAC；而此处的凭证本身即为原像，其披露不会产生可用于冒充消息源的对称密钥。
-因此，在条件（i）--（iii）下，在截止时刻之后伪造合法的 $h_k$ 可归约为打破 $H$ 的单向性或伪造 Ed25519 签名。
-
-%=============================================================================
-\begin{thebibliography}{99}
-
-\bibitem{pistis2021}
-D.~Kozhaya, J.~Decouchant, and P.~Esteves-Verissimo,
-``PISTIS: An Event-Triggered Real-Time Byzantine-Resilient Protocol Suite,''
-\textit{IEEE Trans. Parallel Distrib. Syst.}, vol.~32, no.~9, pp.~2271--2286, 2021.
-
-\bibitem{tac2025el}
-``Event-Triggered Resilient Consensus of Networked Euler--Lagrange Systems Under Byzantine Attacks,''
-\textit{IEEE Trans. Autom. Control}, 2025, doi:10.1109/TAC.2025.3582531.
-
-\bibitem{hdetm2024}
-``A robust control framework for multi-agent systems under Byzantine attacks using hybrid event-triggered techniques,''
-\textit{Ain Shams Eng. J.}, 2024, doi:10.1016/j.asej.2024.103149.
-
-\bibitem{ccgridw2023pbft}
-``An Improved PBFT-Based Consensus Protocol for Industrial IoT,''
-in \textit{Proc. CCGridW}, 2023, doi:10.1109/CCGridW59191.2023.00068.
-
-\bibitem{sensors2024aloha}
-``Slotted ALOHA Based PBFT Blockchain Networks: Performance Analysis and Optimization,''
-\textit{Sensors}, vol.~24, no.~23, p.~7688, 2024.
-
-\bibitem{nontrigger2022}
-``Performance Analysis of Event-Triggered Consensus Control for Multi-agent Systems under Cyber-Physical Attacks,''
-\textit{arXiv:2201.02997}, 2022.
-
-\bibitem{asjc2023contain}
-``Event-triggered containment control for multi-agent systems under hybrid cyber attacks,''
-\textit{Asian J. Control}, 2023, doi:10.1002/asjc.3180.
-
-\bibitem{ijrnc2023deception}
-``Event-triggered control of Takagi--Sugeno fuzzy systems under deception attacks,''
-\textit{Int. J. Robust Nonlinear Control}, 2023, doi:10.1002/rnc.6760.
-
-\bibitem{peerreview2007}
-A.~Haeberlen, P.~Kuznetsov, and P.~Druschel,
-``PeerReview: Practical Accountability for Distributed Systems,''
-in \textit{Proc. SOSP}, 2007, pp.~175--188.
-
-\bibitem{polygraph2021}
-P.~Civit, S.~Gilbert, and V.~Gramoli,
-``Polygraph: Accountable Byzantine Agreement,''
-in \textit{Proc. ICDCS}, 2021, pp.~403--413.
-
-\bibitem{abc2023}
-P.~Civit, S.~Gilbert, V.~Gramoli, et~al.,
-``As easy as ABC: Optimal Accountable Byzantine Consensus is easy!,''
-\textit{J. Parallel Distrib. Comput.}, vol.~181, 2023.
-
-\bibitem{tesla2001}
-A.~Perrig, R.~Canetti, J.~D.~Tygar, and D.~Song,
-``Efficient Authentication and Signing of Multicast Streams over Lossy Channels,''
-in \textit{Proc. IEEE Symp. Security and Privacy}, 2000.
-
-\bibitem{rfc4082}
-A.~Perrig, D.~Song, R.~Canetti, J.~D.~Tygar, and B.~Briscoe,
-``Timed Efficient Stream Loss-Tolerant Authentication (TESLA),''
-RFC~4082, 2005.
-
-\bibitem{inftesla2022}
-``Enhanced Inf-TESLA Protocol,''
-\textit{IEEE Access}, 2022, doi:10.1109/ACCESS.2022.3177268.
-
-\bibitem{goose615}
-ABB,
-``IEC 61850 Engineering Guide: 615 series,''
-technical manual (GOOSE MaxTime / TAL heartbeat semantics).
-
-\bibitem{diat2019}
-T.~Abera, R.~Bahmani, F.~Brasser, et~al.,
-``DIAT: Data Integrity Attestation for Resilient Collaboration of Autonomous Systems,''
-in \textit{Proc. NDSS}, 2019.
-
-\bibitem{colaw2020}
-P.~Barabas, E.~Regnath, and S.~Steinhorst,
-``COLAW: Cooperative Location Proof Architecture for VANETs based on Witnessing,''
-in \textit{Proc. COINS}, 2020, doi:10.1109/COINS49042.2020.9191402.
-
-\bibitem{vouch2019}
-F.~Boeira, M.~Asplund, and M.~Barcellos,
-``Decentralized proof of location in vehicular ad hoc networks,''
-\textit{Comput. Commun.}, vol.~147, pp.~98--110, 2019.
-
-\bibitem{etsi460}
-ETSI,
-``Intelligent Transport Systems; Security; Pre-standardization study on Misbehaviour Detection,''
-ETSI TR 103 460 V2.1.1.
-
-\bibitem{ditof2024}
-J.~Bahrami, M.~Ebrahimabadi, M.~Younis, and N.~Karimi,
-``Digital Twin Based Topology Fingerprinting for Detecting False Data Injection Attacks in Cyber-Physical Systems,''
-in \textit{Proc. IEEE ICC}, 2024, pp.~2053--2058.
-
-\bibitem{dtmpc2025}
-``Digital Twin-Based Resilient Model Predictive Control for Industrial Cyber-Physical Systems,''
-\textit{IEEE J. Emerg. Sel. Topics Ind. Electron.}, 2025, doi:10.1109/JESTIE.2025.3528881.
-
-\bibitem{agvkpi2022}
-``Detecting and Processing Anomalies in a Factory of the Future,''
-\textit{Appl. Sci.}, vol.~12, no.~16, p.~8181, 2022.
-
-\bibitem{fdi2024frontiers}
-``An evaluation of methods for detecting false data injection attacks in the smart grid,''
-\textit{Frontiers Comput. Sci.}, 2024.
-
-\bibitem{cn120578205b}
-``一种抗虚假数据注入攻击的多 AGV 事件触发安全路径跟踪方法,''
-中国专利 CN120578205B.
-
-\bibitem{usaid}
-A.~Ibrahim, A.-R.~Sadeghi, and G.~Tsudik,
-``US-AID: Unattended Scalable Attestation of IoT Devices,''
-in \textit{Proc. IEEE SRDS}, 2018, pp.~21--30.
-
-\bibitem{trier2022}
-L.~Malburg, J.~Gr\"uger, and R.~Bergmann,
-``An IoT-Enriched Event Log for Process Mining in Smart Factories,''
-\textit{arXiv:2209.02702}, 2022.
-
-\bibitem{iso13855}
-ISO~13855,
-``Safety of machinery --- Positioning of safeguards with respect to the approach speeds of parts of the human body.''
-
-\bibitem{iso3691}
-ISO~3691-4:2023,
-``Industrial trucks --- Safety requirements and verification --- Part~4: Driverless industrial trucks.''
-
-\bibitem{ase2023fhi}
-J.~S.~Becker, B.~Koopmann, I.~Stierand, and L.~Westhofen,
-``Providing Evidence for Correct and Timely Functioning of Software Safety Mechanisms,''
-in \textit{Proc. Software Engineering 2023 Workshops}, 2023, pp.~66--77, doi:10.18420/se2023-ws-09.
-
-\end{thebibliography}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{reference-base}
 
 \end{document}
