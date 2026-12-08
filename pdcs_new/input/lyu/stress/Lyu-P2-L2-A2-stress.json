@@ -1,0 +1,340 @@
+{
+  "name": "Lyu-P2-L2-A2-stress",
+  "delta_return": 1,
+  "jobs": [
+    {
+      "id": 1,
+      "num_ops": 4
+    },
+    {
+      "id": 2,
+      "num_ops": 1
+    },
+    {
+      "id": 3,
+      "num_ops": 4
+    },
+    {
+      "id": 4,
+      "num_ops": 2
+    }
+  ],
+  "machines": [
+    {
+      "id": 1,
+      "node": "r1"
+    },
+    {
+      "id": 2,
+      "node": "r2"
+    },
+    {
+      "id": 3,
+      "node": "r3"
+    },
+    {
+      "id": 4,
+      "node": "r4"
+    }
+  ],
+  "proc_time": {
+    "(1,1)": {
+      "3": 4.0
+    },
+    "(1,2)": {
+      "2": 4.0,
+      "4": 5.0
+    },
+    "(1,3)": {
+      "1": 6.0,
+      "3": 8.0
+    },
+    "(1,4)": {
+      "2": 5.0
+    },
+    "(2,1)": {
+      "1": 9.0,
+      "3": 10.0
+    },
+    "(3,1)": {
+      "2": 7.0
+    },
+    "(3,2)": {
+      "1": 10.0
+    },
+    "(3,3)": {
+      "2": 9.0,
+      "4": 12.0
+    },
+    "(3,4)": {
+      "3": 8.0
+    },
+    "(4,1)": {
+      "4": 8.0
+    },
+    "(4,2)": {
+      "1": 12.0,
+      "3": 10.0
+    }
+  },
+  "num_agvs": 2,
+  "network": {
+    "lu_node": "v0",
+    "out_node": "w0",
+    "nodes": [
+      "v0",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g7",
+      "g8",
+      "g9",
+      "g10",
+      "g11",
+      "g12",
+      "g13",
+      "g14",
+      "g15",
+      "g16",
+      "w0",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "corridors": [
+      {
+        "u": "g1",
+        "v": "g2",
+        "time": 7.5
+      },
+      {
+        "u": "g1",
+        "v": "g5",
+        "time": 7.5
+      },
+      {
+        "u": "g2",
+        "v": "g3",
+        "time": 7.5
+      },
+      {
+        "u": "g2",
+        "v": "g6",
+        "time": 7.5
+      },
+      {
+        "u": "g3",
+        "v": "g4",
+        "time": 7.5
+      },
+      {
+        "u": "g3",
+        "v": "g7",
+        "time": 7.5
+      },
+      {
+        "u": "g4",
+        "v": "g8",
+        "time": 7.5
+      },
+      {
+        "u": "g5",
+        "v": "g6",
+        "time": 7.5
+      },
+      {
+        "u": "g5",
+        "v": "g9",
+        "time": 7.5
+      },
+      {
+        "u": "g6",
+        "v": "g7",
+        "time": 7.5
+      },
+      {
+        "u": "g6",
+        "v": "g10",
+        "time": 7.5
+      },
+      {
+        "u": "g7",
+        "v": "g8",
+        "time": 7.5
+      },
+      {
+        "u": "g8",
+        "v": "g12",
+        "time": 7.5
+      },
+      {
+        "u": "g9",
+        "v": "g10",
+        "time": 7.5
+      },
+      {
+        "u": "g9",
+        "v": "g13",
+        "time": 7.5
+      },
+      {
+        "u": "g10",
+        "v": "g11",
+        "time": 7.5
+      },
+      {
+        "u": "g10",
+        "v": "g14",
+        "time": 7.5
+      },
+      {
+        "u": "g11",
+        "v": "g12",
+        "time": 7.5
+      },
+      {
+        "u": "g11",
+        "v": "g15",
+        "time": 7.5
+      },
+      {
+        "u": "g12",
+        "v": "g16",
+        "time": 7.5
+      },
+      {
+        "u": "g13",
+        "v": "g14",
+        "time": 7.5
+      },
+      {
+        "u": "g14",
+        "v": "g15",
+        "time": 7.5
+      },
+      {
+        "u": "g15",
+        "v": "g16",
+        "time": 7.5
+      },
+      {
+        "u": "g1",
+        "v": "v0",
+        "time": 3.5
+      },
+      {
+        "u": "g16",
+        "v": "w0",
+        "time": 3.5
+      },
+      {
+        "u": "g4",
+        "v": "r1",
+        "time": 3.5
+      },
+      {
+        "u": "g6",
+        "v": "r2",
+        "time": 3.5
+      },
+      {
+        "u": "g11",
+        "v": "r3",
+        "time": 3.5
+      },
+      {
+        "u": "g13",
+        "v": "r4",
+        "time": 3.5
+      }
+    ],
+    "node_model": {
+      "machine_capacity": 2,
+      "headway": 0.5
+    }
+  },
+  "_spec": {
+    "num_jobs": 4,
+    "num_machines": 4,
+    "num_agvs": 2,
+    "ops_per_job": 4,
+    "layout": "pubgrid",
+    "lu_exits": 2,
+    "mid_lanes": 1,
+    "mid_time": 6.0,
+    "far_frac": 0.5,
+    "spur_time": 2.0,
+    "grid_rows": 4,
+    "grid_cols": 4,
+    "grid_time": 1.0,
+    "heterogeneity": null,
+    "flexibility": null,
+    "proc_lo": 8.0,
+    "proc_hi": 24.0,
+    "tt_tp_target": 4.0,
+    "delta_return": 1,
+    "seed": 0,
+    "tag": "lyu-stress",
+    "pub_source": "Lyu2019-P2-L2",
+    "grid_lu_node": 1,
+    "grid_out_node": 16,
+    "grid_machine_nodes": [
+      4,
+      6,
+      11,
+      13
+    ],
+    "grid_removed_edges": [
+      [
+        7,
+        11
+      ]
+    ],
+    "grid_spur_time": 0.5,
+    "machine_capacity": 2,
+    "node_headway": 0.5,
+    "transport_scale": 7.326923076923077
+  },
+  "_source": {
+    "dataset": "Lyu et al. (2019) IEEE Access 7, doi:10.1109/ACCESS.2019.2919109, second set of computational experiments (Table 6/7, Figures 10-15)",
+    "encoding": "TUE-EE-ES/TJSP-toolset@db90a81258e5fa297980da32812eafeba43d3908",
+    "jobs_file": "database/raw/tjsp_toolset/data/benchmarks/lyu2019/jobs/4machines/2.data",
+    "layout_file": "database/raw/tjsp_toolset/data/benchmarks/lyu2019/layouts/4machines/2.data",
+    "problem": 2,
+    "layout": 2,
+    "tier": "stress",
+    "header_machines": 4,
+    "kept": "jobs, operations, eligible machines, processing times, layout topology, fleet size",
+    "added": "unit grid edges (van Os convention), 0.5 spurs to machines and stores, node capacities, whole-corridor interlock; corridor times scaled to T̄t/T̄p≈4.0, c=2, h=0.5"
+  },
+  "_features": {
+    "Tt_over_Tp": 4.0315,
+    "heterogeneity": 0.0491,
+    "flexibility": 0.3636,
+    "NA_over_NM": 0.5,
+    "num_jobs": 4,
+    "num_machines": 4,
+    "num_agvs": 2,
+    "num_real_ops": 11,
+    "num_nodes": 22,
+    "num_corridors": 29,
+    "funnel_share": 0.1186,
+    "lu_min_cut": 1,
+    "lu_cut_corridors": [
+      "g1|v0"
+    ],
+    "far_group_cut": 1,
+    "corridors_per_node": 1.3182,
+    "job_chain": 93.0,
+    "machine_load": 20.0,
+    "lu_cut": 14.0,
+    "lower_bound": 93.0,
+    "target_heterogeneity": null,
+    "target_flexibility": null,
+    "congestion_tag": "lyu-stress"
+  }
+}
