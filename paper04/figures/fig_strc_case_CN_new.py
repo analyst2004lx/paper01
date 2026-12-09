@@ -57,7 +57,7 @@ def _draw_panel(ax, result, closed_ops, *, t_now, block, title, show_legend=Fals
 
     cid, t0, t1 = block
     ax.axvspan(t0, t1, color="#e8a0a0", alpha=0.35, zorder=0)
-    ax.text((t0 + t1) / 2, -0.95, f"被阻断走廊 {cid.replace('|', '–')}",
+    ax.text((t0 + t1) / 2, -0.95, "被阻断走廊",
             ha="center", va="top", fontsize=6.5, color="#8b1e1e")
 
     ax.set_yticks(list(ymap.values()))
@@ -71,7 +71,7 @@ def _draw_panel(ax, result, closed_ops, *, t_now, block, title, show_legend=Fals
     ax.spines["right"].set_visible(False)
     if show_legend:
         ax.legend(handles=[
-            Patch(facecolor="#1f4e79", edgecolor="#222222", label="影响集内工序（改路）"),
+            Patch(facecolor="#1f4e79", edgecolor="#222222", label="影响集内工序（改写）"),
             Patch(facecolor="#b0b8c0", edgecolor="#222222", label="影响集外工序（保持原计划）"),
             Patch(facecolor="#e8a0a0", alpha=0.5, label="走廊阻断时段"),
         ], loc="lower right", fontsize=6.5, frameon=False)

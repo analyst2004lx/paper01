@@ -189,7 +189,7 @@ def main() -> None:
         Line2D([], [], marker="s", ls="", ms=6, mfc=C_MACH, mec="black",
                label="机器节点（容量 $c$）"),
         Line2D([], [], marker="s", ls="", ms=7, mfc=C_STORE, mec="black",
-               label="库区（不限）"),
+               label="毛坯库、成品库（不限）"),
         Line2D([], [], color=C_EDGE, lw=1.1, label="走廊（数字为通行时间）"),
         Line2D([], [], color=C_ADD1, lw=1.1, ls="--", label="S21、S22 增加的两端通道"),
         Line2D([], [], color=C_ADD2, lw=1.4, ls=":", label="S22 另增的中段走廊"),

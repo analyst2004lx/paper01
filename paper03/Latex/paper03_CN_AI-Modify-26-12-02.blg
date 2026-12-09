@@ -1,0 +1,58 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: paper03_CN_AI-Modify-26-12-02.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: reference-base.bib
+Database file #2: reference-suggested.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--page numbers missing in both pages and numpages fields in diat2019
+You've used 31 entries,
+            6273 wiz_defined-function locations,
+            1882 strings with 28087 characters,
+and the built_in function-call counts, 37366 in all, are:
+= -- 5022
+> -- 1271
+< -- 1
++ -- 435
+- -- 410
+* -- 2790
+:= -- 3534
+add.period$ -- 154
+call.type$ -- 31
+change.case$ -- 254
+chr.to.int$ -- 31
+cite$ -- 32
+duplicate$ -- 3190
+empty$ -- 2203
+format.name$ -- 522
+if$ -- 9239
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 114
+newline$ -- 312
+num.names$ -- 217
+pop$ -- 1165
+preamble$ -- 1
+purify$ -- 502
+quote$ -- 0
+skip$ -- 1208
+stack$ -- 0
+substring$ -- 2801
+swap$ -- 381
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 706
+warning$ -- 1
+while$ -- 170
+width$ -- 0
+write$ -- 665
+(There was 1 warning)

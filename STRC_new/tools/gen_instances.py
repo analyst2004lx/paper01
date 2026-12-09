@@ -34,6 +34,8 @@ from algorithm.clbs_bridge import (  # noqa: E402
 )
 
 OLD_INPUT = os.path.join(os.path.dirname(ROOT), "clbs", "input")
+# 文件中写 c=2(沿用 paper01);STRC 加载时由 clbs_bridge 覆盖为 c=3,见 AGENTS.md。
+# Files carry c=2 (paper01's setting); STRC overrides it to c=3 on load via clbs_bridge, see AGENTS.md.
 NODE_MODEL = {"machine_capacity": 2, "headway": 0.5}
 
 HAND_LAYOUTS = {

@@ -1,0 +1,55 @@
+% Candidate entries from F-REF (B16), 2026-12-07.
+% Only yang2024poa (B16, record 98) and trier2024data (9B, dataset licensor's requested citation) are cited; lamport1981password and jin2019poa are kept but not cited. reference-base.bib is unchanged.
+% Every field below was checked against the publisher page or DBLP; the author must still open each paper before use.
+
+% Marker: §2.2 [ref_insert] type=source, n=1 (hash-chain one-time passwords)
+% Supports: "以哈希链逐个披露原像作一次性凭证，可追溯至 Lamport 的一次性口令方案"
+% Quote (p. 770): "Our solution is to let the ith password x_i equal F^{1000-i}(x) for some fixed word x, where F^n denotes n successive applications of F."
+@article{lamport1981password,
+  author  = {Lamport, Leslie},
+  title   = {Password Authentication with Insecure Communication},
+  journal = {Communications of the ACM},
+  volume  = {24},
+  number  = {11},
+  pages   = {770--772},
+  year    = {1981},
+  doi     = {10.1145/358790.358797}
+}
+
+% Marker: §2.2 [ref_insert] type=contrast, n=2 (hash-chain heartbeat / liveness for CPS devices)
+% Supports: chain nodes revealed periodically in reverse order as aliveness proofs; missing proof within T_att => device declared dead.
+% Quote (abstract): "the prover sends every node on the OWF chain in a reverse order periodically, and it can be verified by a verifier with the possession of the tail (last node) of the OWF chain."
+% Quote (Sec. 3): "if the server idS fails to receive a valid proof from the client idC within T_att, then idS would declare the death of idC."
+@inproceedings{jin2019poa,
+  author    = {Jin, Chenglu and Yang, Zheng and van Dijk, Marten and Zhou, Jianying},
+  title     = {Proof of Aliveness},
+  booktitle = {Proceedings of the 35th Annual Computer Security Applications Conference (ACSAC '19)},
+  pages     = {1--16},
+  year      = {2019},
+  publisher = {ACM},
+  address   = {San Juan, Puerto Rico, USA},
+  doi       = {10.1145/3359789.3359827}
+}
+
+% Same marker; journal extension (Bloom-filter storage, commitment-based replenishment in the random oracle model).
+% Quote (Sec. 3): "Let T_att be the aliveness tolerance time, which determines the aliveness of a client device. That is, if the server idS fails to receive a valid proof from the client idC within T_att, then idS would declare the death of idC."
+@article{yang2024poa,
+  author  = {Yang, Zheng and Jin, Chenglu and Cao, Xuelian and van Dijk, Marten and Zhou, Jianying},
+  title   = {Optimizing Proof of Aliveness in Cyber-Physical Systems},
+  journal = {IEEE Transactions on Dependable and Secure Computing},
+  volume  = {21},
+  number  = {4},
+  pages   = {3610--3628},
+  year    = {2024},
+  doi     = {10.1109/TDSC.2023.3335188}
+}
+
+% 9B, 2026-12-07: dataset citation requested by the Trier dataset README (CC BY 4.0).
+% Fields checked against DataCite (api.datacite.org/dois/10.6084/m9.figshare.20130794).
+@misc{trier2024data,
+  author       = {Malburg, Lukas and Gr{\"u}ger, Joscha and Bergmann, Ralph},
+  title        = {Dataset: An {IoT}-Enriched Event Log for Process Mining in Smart Factories},
+  howpublished = {figshare},
+  year         = {2024},
+  doi          = {10.6084/m9.figshare.20130794}
+}
