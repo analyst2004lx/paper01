@@ -260,7 +260,7 @@
     ],
     "node_model": {
       "machine_capacity": 2,
-      "headway": 0.5
+      "headway": 0.0
     }
   },
   "_spec": {
@@ -302,7 +302,7 @@
     ],
     "grid_spur_time": 0.5,
     "machine_capacity": 2,
-    "node_headway": 0.5,
+    "node_headway": 0.0,
     "transport_scale": 6.230769230769231
   },
   "_source": {
@@ -315,7 +315,7 @@
     "tier": "stress",
     "header_machines": 4,
     "kept": "jobs, operations, eligible machines, processing times, layout topology, fleet size",
-    "added": "unit grid edges (van Os convention), 0.5 spurs to machines and stores, node capacities, whole-corridor interlock; corridor times scaled to T̄t/T̄p≈4.0, c=2, h=0.5"
+    "added": "unit grid edges (van Os convention), 0.5 spurs to machines and stores, node capacities, whole-corridor interlock; corridor times scaled to T̄t/T̄p≈4.0, c=2, h=0"
   },
   "_features": {
     "Tt_over_Tp": 3.8519,

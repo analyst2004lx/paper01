@@ -8,7 +8,7 @@
 
 扫描设计。每族只动一个因素,其余固定在同一基点(J12 / M8 / tt=4.0 / funnel / A12 / F0.6),
 故族内差异可归因:
-  A 布局    funnel < high < mid < low < scatter,出口与车道数递增、直至换成网格与错落网格
+  A 布局    funnel < high < mid < scatter,出口与车道数递增、直至换成网格(论文 v3 起删去 low,scatter 改为机器接在格边中点的网格)
   B 车臂比  NA/NM = 0.5 / 1.0 / 1.5 / 2.0
   C 柔性    F = 0.3 / 0.6 / 1.0(部分柔性到全柔性)
 
@@ -28,7 +28,7 @@ Orthogonal sweep of parameters A/B/C: in which parameter region does closed-loop
 Why sweep only dispatch. Of the three contributions, only reservation-table probe dispatch was shown to have a net gain (after the cost reduction, high-contention instances, same wall-clock -4.01%, 12 wins 2 losses, p=0.0372; see tools/dispatch_ab.py). Pricing plus multi-label routing is a controlled negative result (+0.47%, p=0.70; see tools/price_matrix.py). Conflict-certificate-guided reassignment has a real opportunity (converged-phase oracle 17.4%), but a cheap score captures only about 26–29% of the gap from random to the oracle, and truly decoding every candidate is 2.49% worse under the same wall-clock. So the "parameter region" question is meaningful only for dispatch.
 
 Sweep design. Each family moves one factor; the rest stay at one base point (J12 / M8 / tt=4.0 / funnel / A12 / F0.6), so within-family differences can be attributed:
-  A layout     funnel < high < mid < low < scatter, more exits and lanes, then a grid and a staggered grid
+  A layout     funnel < high < mid < scatter, more exits and lanes, then a grid (paper v3 drops low; scatter is now a grid with machines at edge midpoints)
   B fleet ratio  NA/NM = 0.5 / 1.0 / 1.5 / 2.0
   C flexibility  F = 0.3 / 0.6 / 1.0 (partial flexibility to full flexibility)
 
@@ -66,7 +66,6 @@ CASES: List[dict] = [
     dict(fam="A 布局", name="A funnel",  tag="funnel"),
     dict(fam="A 布局", name="A high",    tag="high"),
     dict(fam="A 布局", name="A mid",     tag="mid"),
-    dict(fam="A 布局", name="A low",     tag="low"),
     dict(fam="A 布局", name="A scatter", tag="scatter"),
     dict(fam="B 车臂比", name="B NA/NM 0.5", na=4),
     dict(fam="B 车臂比", name="B NA/NM 1.0", na=8),

@@ -79,7 +79,7 @@ def main() -> None:
     arrow(ax, (-3.7, 28.5), (1.4, 28.5), lw=1.2, ms=9)
 
     box(ax, 109.5, 13, 15, 31,
-        "输出\n\n无冲突时间表\n（工序起止时刻、\n各车任务与轨迹）\n及 $C_{\\max}$",
+        "输出\n\n无冲突时间表\n（工序起止时刻、\n各车任务与路径）\n及 $C_{\\max}$",
         fc=C_BOX, lw=1.0, fs=7.9, style="round,pad=0.3")
 
     # ---------------- 加工调度器 ----------------
@@ -147,18 +147,18 @@ def main() -> None:
             va="center", fontsize=8.6, fontweight="bold", color=C_INNO1,
             zorder=6)
     box(ax, 69.6, 32.5, 32.0, 15.8,
-        "· 按下界 $\\mathrm{lb}$ 升序考察各候选 AGV\n"
+        "· 按送达时刻下界 $\\mathrm{lb}$ 升序考察各候选 AGV\n"
         "· $\\mathrm{lb}$ 已不可能胜出 → 跳过（下界剪枝）\n"
         "· 否则为其规划路径，得实际送达时刻\n"
         "· 选送达最早者，重放其路径写入预约表\n"
         "   （胜者路径复用，不重新搜索）",
         fs=7.4, ha="left", zorder=3)
 
-    # 创新点 2：轨迹规划
+    # 创新点 2：路径规划
     box(ax, 68, 15, 35.2, 12.6, "", fc=F_INNO2, ec=C_INNO2, lw=1.6,
         style="round,pad=0.2", zorder=1.5)
     badge(ax, 70.6, 25.4, 2, C_INNO2)
-    ax.text(72.9, 25.4, "轨迹规划：容量感知安全区间搜索",
+    ax.text(72.9, 25.4, "路径规划：容量感知安全区间搜索",
             ha="left", va="center", fontsize=8.2, fontweight="bold",
             color=C_INNO2, zorder=6)
     box(ax, 69.6, 15.9, 32.0, 7.4,
@@ -168,24 +168,24 @@ def main() -> None:
         fs=7.3, ha="left", zorder=3)
 
     box(ax, 68, 5, 35.2, 6.8,
-        "预约表：走廊整段互锁（含净空时距 $h$）\n节点容量：路口 1、机器 $c$、毛坯库与成品库不限",
+        "预约表：走廊整段互锁\n节点容量：路口 1、机器 $c$、毛坯库与成品库不限",
         fs=7.4, zorder=3)
 
-    # 选车 <-> 轨迹规划
+    # 选车 <-> 路径规划
     arrow(ax, (78.0, 31.0), (78.0, 27.9), lw=1.0)
     ax.text(77.2, 29.5, "为候选 AGV 规划", ha="right", va="center",
             fontsize=6.6, color=C_EDGE)
     arrow(ax, (90.0, 27.9), (90.0, 31.0), lw=1.0)
     ax.text(90.8, 29.5, "送达时刻", ha="left", va="center", fontsize=6.6,
             color=C_EDGE)
-    # 轨迹规划 <-> 预约表
+    # 路径规划 <-> 预约表
     arrow(ax, (78.0, 12.0), (78.0, 15.0), lw=1.0)
     ax.text(77.2, 13.5, "查询", ha="right", va="center", fontsize=6.6,
             color=C_EDGE)
     arrow(ax, (90.0, 15.0), (90.0, 12.0), lw=1.0)
     ax.text(90.8, 13.5, "试写占用，规划后恢复", ha="left", va="center", fontsize=6.6,
             color=C_EDGE)
-    # 胜者轨迹写入预约表
+    # 胜者路径写入预约表
     ax.plot([103.4, 104.3, 104.3], [36.0, 36.0, 8.4], color=C_INNO1, lw=1.0,
             zorder=5)
     arrow(ax, (104.3, 8.4), (103.4, 8.4), color=C_INNO1, ms=6)

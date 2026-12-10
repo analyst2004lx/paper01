@@ -63,7 +63,7 @@ from algorithm.validator import validate
 from tools.abc_matrix import CASES, build
 from tools.price_matrix import instance_contention
 
-DEFAULT_CASES = ["A funnel", "A high", "A low",
+DEFAULT_CASES = ["A funnel", "A high", "A scatter",
                  "B NA/NM 0.5", "B NA/NM 1.0", "B NA/NM 2.0"]
 ARMS = [("开", "exact"), ("关", "exact_noopt")]
 

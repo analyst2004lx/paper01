@@ -7,7 +7,7 @@ Holm 校正的族为全部 10 格;合计按(算例,种子)配对。
 Summary of the equal-generation contrast of B1 and B2. Per-cell Holm over the 10 cells;
 the pooled test pairs by (case, seed).
 
-  py -3 -m tools.samegen_summary [--tex]   # --tex 写 paper01_SCI/CAIE/tab/samegen_macros.tex
+  py -3 -m tools.samegen_summary [--tex]   # --tex 写 paper01_SCI/CAIE/tab/v3/samegen_macros.tex
 """
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ from algorithm.stats import hodges_lehmann, holm, mean, wilcoxon_signed_rank
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "output")
 FILES = ("samegen_full.csv", "samegen_full_BC.csv")
-TAB_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "paper01_SCI", "CAIE", "tab")
-ORDER = ["A funnel", "A high", "A mid", "A low", "A scatter",
+TAB_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "paper01_SCI", "CAIE", "tab", "v3")
+ORDER = ["A funnel", "A high", "A mid", "A scatter",
          "B NA/NM 0.5", "B NA/NM 1.0", "B NA/NM 2.0", "C F=0.3", "C F=1.0"]
 
 

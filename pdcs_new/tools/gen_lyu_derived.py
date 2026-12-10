@@ -23,7 +23,7 @@
   (与 Lyu 约束 (11)"一个节点同时只容一辆车"一致),净空 h=0(原文无此项)。
 - 加压档 stress:工件数据与布局同 raw,**只放大运输时间**(全部走廊乘同一系数,
   按 0.5 取整),使 T̄t/T̄p 落在 4.0 附近,与主实验受控算例同一标定值;节点模型取
-  主实验默认 c=2、h=0.5。加工时间不缩放:Lyu 的工时多在 4--18 之间,缩到
+  主实验默认 c=2、h=0。加工时间不缩放:Lyu 的工时多在 4--18 之间,缩到
   T̄t/T̄p=4.0 会被取整成 1--2,备选机之间的工时差就丢了。
 
 两档都**不可**与 Lyu 或 van Os 的参照值比较:边权、支线、节点容量与走廊整段互锁
@@ -43,7 +43,7 @@ Data sources (read-only) are the machine-readable encodings of Lyu et al. (2019)
 Tiers:
 
 - raw: jobs, operations, eligible machines and processing times are taken entry for entry from Lyu; the layout is Lyu's; fleet sizes are Lyu's. Per-segment times were never published, so grid edges take 1 time unit as in van Os; machines and both stores hang off grid nodes on spurs (assumption 6 of the paper) of 0.5. Node capacity c=1 (Lyu's constraint (11): one vehicle per node), clearance h=0 (not in the source).
-- stress: same jobs and layout as raw; **only transport times are scaled** (every corridor by one factor, rounded to 0.5) so that T̄t/T̄p is near 4.0, the calibration value of the controlled instances of the main experiment; node model c=2, h=0.5 as in the main experiment. Processing times are not scaled: Lyu's times are mostly 4--18, and scaling them to T̄t/T̄p=4.0 would round them to 1--2 and erase the time differences between alternative machines.
+- stress: same jobs and layout as raw; **only transport times are scaled** (every corridor by one factor, rounded to 0.5) so that T̄t/T̄p is near 4.0, the calibration value of the controlled instances of the main experiment; node model c=2, h=0 as in the main experiment. Processing times are not scaled: Lyu's times are mostly 4--18, and scaling them to T̄t/T̄p=4.0 would round them to 1--2 and erase the time differences between alternative machines.
 
 Neither tier may be compared with the reference values of Lyu or van Os: edge weights, spurs, node capacities and whole-corridor interlock all differ from their models (see database/README.md Section 8). delta_return=1 (Lyu counts the delivery to the finished-goods store; the last node of a van Os layout is the unloading station).
 """
@@ -90,7 +90,7 @@ TIERS = {
     "raw":    dict(grid_time=1.0, grid_spur_time=0.5, machine_capacity=1,
                    node_headway=0.0, tt_tp_target=None),
     "stress": dict(grid_time=1.0, grid_spur_time=0.5, machine_capacity=2,
-                   node_headway=0.5, tt_tp_target=4.0),
+                   node_headway=0.0, tt_tp_target=4.0),
 }
 
 
@@ -220,7 +220,7 @@ def build(p: int, num_agvs: int, tier: str) -> dict:
             "kept": "jobs, operations, eligible machines, processing times, layout topology, fleet size",
             "added": ("unit grid edges (van Os convention), 0.5 spurs to machines and stores, "
                       "node capacities, whole-corridor interlock"
-                      + ("; corridor times scaled to T̄t/T̄p≈4.0, c=2, h=0.5" if target
+                      + ("; corridor times scaled to T̄t/T̄p≈4.0, c=2, h=0" if target
                          else "; c=1, h=0")),
         },
     }

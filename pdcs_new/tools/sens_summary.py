@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""敏感性批次汇总:机器节点容量 c 与异构度 H,PDCS 相对 OL / TS / AE 的逐格差。
+"""敏感性实验汇总:机器节点容量 c 与异构度 H,PDCS 相对 OL / TS / AE 的逐格差。
 
 读 output/sens_*.csv(由 baseline_ladder --cap/--het/--out 写出)。Holm 校正的族为
 同一对比、同一敏感性因素下的全部格(c 族 6 格,H 族 4 格)。
@@ -7,7 +7,7 @@
 Summary of the sensitivity batches (machine-node capacity c and heterogeneity H):
 per-cell gains of PDCS over OL / TS / AE, Holm-corrected within each factor.
 
-  py -3 -m tools.sens_summary [--tex]   # --tex 写 paper01_SCI/CAIE/tab/tab_sens.tex 与 sens_macros.tex
+  py -3 -m tools.sens_summary [--tex]   # --tex 写 paper01_SCI/CAIE/tab/v3/tab_sens.tex 与 sens_macros.tex
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def load(fn: str):
     return by, meta
 
 
-TAB_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "paper01_SCI", "CAIE", "tab")
+TAB_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "paper01_SCI", "CAIE", "tab", "v3")
 # 宏名只能用字母:格 -> 宏后缀
 # Macro names must be letters only: cell -> macro suffix
 MAC_SUFFIX = {("A funnel", "1"): "FunnelOne", ("A funnel", "2"): "FunnelTwo",
@@ -77,7 +77,7 @@ def write_tex(fams: dict) -> None:
              r"%% 数据源:pdcs_new/output/sens_*.csv",
              r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
              r"& & \multicolumn{4}{c}{$C_{\max}$(时间单位)} & "
-             r"\multicolumn{3}{c}{本文相对对比方法的逐对相对差} \\",
+             r"\multicolumn{3}{c}{本文相对对比方法的逐次相对差} \\",
              r"\cmidrule(lr){3-6}\cmidrule(lr){7-9}",
              r"算例 & 争用强度 & OL & TS & AE & \textbf{PDCS} & OL$\rightarrow$PDCS & "
              r"TS$\rightarrow$PDCS & AE$\rightarrow$PDCS \\"]

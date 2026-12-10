@@ -1,6 +1,51 @@
 # ToDoList（pdcs_new，原 clbs_new 节点排他模型改造）
 
-最后更新：2026-12-08 16:10
+最后更新：2026-12-10 15:20
+
+## 补充口径：各方法跑到早停后比较 $C_{\max}$（不计时间代价）——脚本已支持，实验未跑，论文暂不引用（2026-12-10）
+
+- **目的**：论文主口径是「相同运行时间」。另备一个口径：各方法各自跑到连续 400 代无改进（或 2000 代上限）为止，不设挂钟上限，再比较可实现的 $C_{\max}$，用来回答「不给时间限制时差距还在不在」。**先不写入论文。**
+- **代码（已改，2026-12-10）**：
+  - `tools/baseline_ladder.py` 新增 `--protocol budget|converge`，**缺省 `budget`**（与改动前完全相同）；另加 `--max-gen`（缺省 2000）、`--stall-gen`（缺省 400），两种口径都生效。
+  - `converge` 时 `time_budget_sec=None`；CSV 固定带 `suite,case,cap,het,contention,arm,seed,makespan,runtime_sec,generations,stopped_by`，缺省文件名追加 `_converge`（主批次即 `output/baseline_ladder_converge.csv`），不覆盖主批次。B0宽松、B0+ 与 B0 共用一次搜索，记同一组耗时与代数。运行结束打印各档平均耗时、平均代数与「代数上限截断」次数。
+  - `paper01_SCI/CAIE/tab/gen_tables_ladder_v3.py` 新增 `tab_converge()`：若 `pdcs_new/output/baseline_ladder_converge.csv` 存在，写出 `tab/v3/tab_converge.tex`（版式同 `tab_main`，表底另加「平均搜索耗时」「平均代数」「代数上限截断」三行），不存在则跳过；**不生成宏、不 `--apply`，正文不 `\input`**。`tab_main` 的输出不变（`tab_compare()` 只加了带缺省值的参数）。
+  - 冒烟测试已过（S11、1 个种子、`--max-gen 3`，2026-12-10），测试输出已删除。
+- **耗时警告**：冒烟测试中 PDCS 每代约 8–9 s（OL 每代 < 0.1 s）。即使最短的「400 代无改进」，单次 PDCS 也约 1 h；跑满 2000 代约 4–5 h。9 组 × 10 种子仅 PDCS 一档就可能需 90–400 h。跑之前先决定是否缩小：减少种子或实例（`--seeds`、`--only`）、调小 `--stall-gen`、或分档并行（`--arms`，各写不同 `--out` 后合并）。
+- [ ] 决定规模后运行，例如：`py -u -m tools.baseline_ladder --protocol converge --seeds 42,7,2024,13,1,8,99,123,777,31415`
+- [ ] 检查 `stopped_by`：若有 `max_gen`，说明 2000 代仍截断了搜索，需加大 `--max-gen` 重跑或在表注说明
+- [ ] 运行 `py -3 paper01_SCI/CAIE/tab/gen_tables_ladder_v3.py`（不加 `--apply`）生成 `tab/v3/tab_converge.tex`；是否写入论文另行决定
+
+## ⚠ 布局改版（脊式机器沿主干接入、网格合并为 G）：代码已改，全部实验尚未重跑（2026-12-09）
+
+- 论文 v3 图 `fig:layouts` 由五种路网改为四种：脊式 S11/S21/S22 + 网格 G；原网格 GC（`low`）删去，GD（`scatter`）改为新网格 G。机器一律经直支线接到走廊上的**接入路口**（容量 1，与普通路口相同），不再挂在枢纽或网格交点上。
+- 代码改动：
+  - `algorithm/generator.py`：新增 `_spine`（每个加工区为主干上间隔 `zone_step`=1 的接入路口 a1..a4 / b1..b4，机器经 2 的支线接入；两端通道接在区端，中段通道接在两区之间）与 `_checker`（4×4 网格，8 条内部格边在中点拆成 1.5+1.5，分点为接入路口，机器经 1 的支线接入；位置 `CHECKER_SITES_4x4`，其他规模用最远点采样 `_spread_edge_sites`）。预设 funnel/high/mid → `spine`，scatter → `checker`；旧拓扑保留在 `LEGACY_PRESETS` 与 `dumbbell/grid/mesh`，复现旧结果用 `make_spec(..., layout="dumbbell")` 等。新实例文件名为 `LS..`、`LC..`，与旧 `LD..`、`LM..` 不冲突。
+  - `algorithm/network.py` `far_group_cut`：远端组取“不低于中位数”，近端组并入源侧（脊式布局近端区主干是单条走廊，只以 LU 为源会被卡成 1）。旧哑铃布局上取值不变（已核对 funnel/high/mid = 1/1/2）。
+  - `tools/abc_matrix.py`：删去 `A low`，算例 10 → 9 组；`tools/prune_ablation.py` 默认格 `A low` → `A scatter`；`tools/samegen_summary.py` 删去 `A low`。
+  - 单元测试 17/17 通过。
+- 结构量（不依赖实验，已算出）：节点/走廊 S11 21/20、S21 23/24、S22 24/26、G 34/42；毛坯库到最远机器的无干扰行程 脊式 16、G 15.5（已写入 `\LegDumbbell`、`\LegGrid`，并改了正文“行程由 10 增至 20”的论述）。
+- [ ] 与 h=0 重跑**合并执行**：主批次、加速开关、开销诊断、同代数对照、敏感性（S11/S21）、收敛与案例分析全部要在新布局上重跑
+- [x] v3 与 v2 的表、图已分开（2026-12-09）：v3 专用出表脚本 `tab/gen_tables_ladder_v3.py`（读 `pdcs_new/output`，写 `tab/v3/`，`--apply` 写回 `paper01_CN_v3.tex`；标签 scatter→G、删 low；表头措辞 两两比较 / 逐次相对差 / 合计(n 次比较)）；`pdcs_new/tools/sens_summary.py`、`samegen_summary.py` 改写到 `tab/v3/`；v3 正文 `\input` 改指 `tab/v3/`。v3 专用图 `fig/fig_layouts_v3_CN`、`fig_case_gantt_v3_CN`、`fig_case_chain_v3_CN`、`fig_convergence_v3_CN.py`（输出 `fig_convergence_closedloop_v3_CN`）。`tab/` 下共用表、`gen_tables_ladder.py` 与上述四张共用图已从 git 恢复为 v2 原样
+- [x] v3 删去案例分析一节（2026-12-10）：甘特图 `fig_case_gantt_v3_CN`、关键链图 `fig_case_chain_v3_CN` 与 `\Case*` 宏不再使用，重跑后**无需**重画这两张图、无需跑 `--case-study`（脚本保留）
+- [x] 收敛图重画（2026-12-10）：`fig/fig_convergence_v3_CN.py` 只画可实现 $C_{\max}$，删去 OL 代理目标虚线；OL/TS 标在早停时刻并以点线延伸；曲线自各种子都完成首代起绘制。正文删去术语「乐观幅度」。重跑后核对图注中的「约 20 s」「约 33 s」
+- [ ] `tab/v3/` 中的表目前仍是旧布局数据，含 `GC`、`GD` 行；重跑后用 `gen_tables_ladder_v3.py` 重新生成即消失
+- [x] v3 表格重组（2026-12-10）：原 `tab_main`（逐组 $C_{\max}$ + 合计对比 + 消融）、`tab_bytag`、`tab_prune` 三表合为两表——`tab_main`（与基线比较：逐组各行 + 表底合计块，Holm 族 = 三个基线对比）与 `tab_ablation`（上部五个合计消融对比，含相同代数一行；下部加速开关逐组；Holm 族 = 三个同运行时间消融，同代数与加速两行各为单次检验）。脚本函数 `tab_compare()`、`tab_ablation()`；现有 `tab/v3/` 两表是用 `LADDER_LEGACY_LABELS=1` 在旧 CSV 上生成的，数字与原表逐项一致
+- [ ] `fig/_style.py` 第 131 行标签映射（low:GC、scatter:GD）与 v2 共用；重画 `fig_prediction3`、`fig_protocol`、`fig_sens_capacity` 前先做 v3 专用映射与 `_v3_CN` 输出名（同上，v3 正文引用一并改）
+- [ ] 重新生成：`tab_instances`、`tab_main`、`tab_ablation`、`tab_sens`、`fig_prediction3`、收敛图、甘特图与案例链图；宏 `\Contention*`（`\ContentionALow` 已不再引用，可删）、`\GainLoop*`/`\GainProbe*`（`\GainLoopLow`、`\GainProbeLow` 已不再引用，可删）、`\Scn*`、`\Sens*`、`\SameGen*`、`\LBGap*`、`\CellsSig*` 等；`\NCases` 已改为 9
+- [ ] 核对正文中带 `%% !!` 注释的句子：争用排序 S11 > S21 > S22 > G、“九组实例中取到最大的都是 LB_chain”、“派遣九组中六组为负”、四种布局上的降幅区间与派遣收益方向
+
+## ⚠ 节点净空时距 h 改为 0：代码已改，全部实验尚未重跑（2026-12-09）
+
+- 论文 v3 已删去净空时距 $h$（正文、公式、算法伪代码、参数表、框架图），模型按 $h=0$ 叙述。
+- **现有全部结果都是在 $h=0.5$ 下得到的**：主批次、加速开关、开销诊断、同代数对照、$c$ 与 $H$ 敏感性、案例分析、收敛曲线等，包括 `clbs_new/output` 与本目录 `output/` 下的 CSV。论文中的数值宏、表、图目前仍来自这些旧结果，与正文模型不一致，须重跑后替换。
+- 代码改动（机制本身保留，只改取值）：
+  - `algorithm/instance.py`、`algorithm/generator.py` 中 `node_headway` 缺省值 0.5 → 0.0（受控算例在内存生成，因此也随之取 0）；
+  - `tools/baseline_ladder.py` 新增 `--headway`，缺省 0，对全部算例集生效并覆盖算例文件中的值；非 0 时缺省输出文件名追加 `_h<值>`，复现旧结果用 `--headway 0.5`；
+  - `tools/gen_lyu_derived.py` 加压档 h 0.5 → 0，`input/lyu/stress/` 的 57 个 JSON 已重新生成（只生成数据，未跑实验）；原样档本来就是 h=0。
+- [ ] 以 $h=0$ 重跑主批次：`py -u -m tools.baseline_ladder --seeds <10 个种子>`
+- [ ] 以 $h=0$ 重跑其余批次（加速开关、开销诊断、同代数对照、敏感性、收敛与案例分析等），这些脚本未加 `--headway` 参数，靠缺省值 0
+- [ ] 校验全部运行通过校验器，重新生成论文的表、图与数值宏
+- [ ] 逐条核对正文中依赖具体数值的论述，例如显著组数、「加速前无净收益」、争用强度区间、各降幅
 
 ## ⚠ 改名说明：本目录代码尚未重新运行（2026-12-08）
 
@@ -10,8 +55,8 @@
 - `tools/_time_cmp.py` 中指向旧模型文件夹 `clbs` 的路径有意保留（该文件夹真实存在，用于新旧模型耗时对比）。
 - **`output/`、`database/`、`input/` 下的 CSV、JSON、日志均是 `clbs_new` 改名前跑出的结果，未在本目录重跑。** 下文的历史记录也保留原名 CLBS、`clbs_new`，未改。
 - [ ] 在本目录重跑主批次与所需对照，确认结果与 `clbs_new/output` 一致后，再以本目录为准
-- [ ] `paper01_SCI/CAIE/tab/gen_tables_ladder.py` 等论文侧脚本仍读取 `clbs_new/output`，重跑后改为读取 `pdcs_new/output`
-- [ ] 论文正文、图、表中的 CLBS / CLBS-R 尚未改为 PDCS / PDCS-R（作者决定稍后统一改）
+- [x] v3 出表脚本 `tab/gen_tables_ladder_v3.py` 已改读 `pdcs_new/output`（v2 的 `gen_tables_ladder.py` 仍读 `clbs_new/output`，不动）；公开基准 `gap_ideal.csv` 仍取自 `clbs_new`
+- [x] 中文 v3 正文、中文图（框架、案例甘特、案例链、收敛）与中文表中的 CLBS / CLBS-R 已改为 PDCS / PDCS-R（2026-12-09）；这些改动现只在 v3 专用文件（`*_v3_CN`、`tab/v3/`）中，共用文件已恢复，v2 仍为 CLBS；英文版与 fig/_style.py 的英文图例未改
 
 ## ⚠ 新增 Lyu 2019 衍生算例集：已生成数据，实验尚未运行（2026-12-08）
 
@@ -54,7 +99,7 @@
 
 ## 论文中的新名称（代码、CSV、日志保留旧名）
 
-- 方法：B0→OL，B0宽松→OL-RD，B0+→TS，BL→AE，B1→PDCS-R，B2→PDCS（论文现稿仍写 CLBS-R / CLBS，待同步）
+- 方法：B0→OL，B0宽松→OL-RD，B0+→TS，BL→AE，B1→PDCS-R，B2→PDCS（中文 v3 已同步，2026-12-09）
 - 布局：funnel→S11，high→S21，mid→S22，low→GC，scatter→GD
 - 车臂比/车机比 → AGV 配比（$N_A/N_M$）
 - 对照写在 `tools/baseline_ladder.py`、`algorithm/generator.py`、`paper01_SCI/CAIE/tab/gen_tables_ladder.py`、`fig/_style.py` 的注释里
@@ -77,7 +122,7 @@
    - 或用加速后的解码器在 90 s 下重跑 CLBS-R/CLBS
    - 或 180 s 预算重跑 CLBS-R/CLBS
 4. **[已完成] 降本对照重跑**(−6.48%,44/0;加速 2.30×;已回填 `tab_prune` 与宏。开销诊断 `ladder_diag` 已用新解码器重跑:`\CostMultAfter` 4.54、`\CostMultBefore` 10.4,`\MsOpen/\MsLoopRule/\MsLoopProbe` 手工更新为 0.74/18.5/83.9 ms;收敛图、开销图、案例图已重画;案例算例两档 C_max 不变(91.0/54.5)。旧结果备份为 `*_v1`)（解码器已改为按下界升序试探，`tab_prune`、`\RouteCallCut*`、§4.4.4 的扫描顺序描述需更新）
-5. **其余旧模型批次**：附加代价扫描（θ，节点模型下暂不支持定价）、同代数口径图 `fig_protocols`、动机算例图 `fig_motivating`；重跑或从论文中删去
+5. **其余旧模型批次**：附加代价扫描（θ，节点模型下暂不支持定价）——[中文 v3 已从论文中删去，无需重跑]、同代数口径图 `fig_protocols`、动机算例图 `fig_motivating`；重跑或从论文中删去
    - 公开基准无需重跑：删去争用约束后与模型改造无关
 
 ## 当前进度（执行到哪里了）
@@ -141,3 +186,4 @@ py -3 -m tools.node_smoke
 - **独立算例批次（matrix，16 组）、附加代价扫描、同代数口径（fig_protocols）、公开基准**仍是旧模型结果，正文已注明或未改动，必要时在节点模型下重跑。
 - **c 敏感性实验**：已列入"待补跑实验"第 1 条。
 - **第 5 章结构（2026-11-08）**：5.1 实验设置与对比方法（含公开基准）→ 5.2 与对比方法的比较 → 5.3 敏感性分析（CLBS 对 OL/TS/AE 逐组）→ 5.4 消融（含各组成部分在不同场景下的作用）→ 5.5 案例分析。`tab_bytag` 现为 CLBS 对三种对比方法的逐组表，逐组消融效应见 `fig_prediction3`。
+- **v3 节点模型对比的手算数（2026-12-10）**：摘要、第 5.2 节「机器节点容量」与结论 (4) 中「$c=1$ 相对 $c=2$ 的 $C_{\max}$ 偏高约 26%–42%」由 `tab/v3/tab_sens.tex` 的 PDCS 列手算（S11 82.10/57.70、S21 70.15/55.65），重跑后核对或改为宏。
