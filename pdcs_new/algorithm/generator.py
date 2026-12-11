@@ -60,6 +60,8 @@ class InstanceSpec:
     # Share of robotic arms placed at the far end
     spur_time: float = 2.0            # 枢纽到 RA 的支线时间
     # Spur time from a hub to a robotic arm
+    zone_step: float = 1.0            # layout=spine 时加工区内相邻接入路口的间隔
+    # Spacing between neighbouring access junctions inside a machining zone (layout=spine)
     grid_rows: int = 3                # layout=grid 时的网格规模
     # Grid size when layout=grid
     grid_cols: int = 3
@@ -94,7 +96,7 @@ class InstanceSpec:
     grid_spur_time: float = 1.0
     machine_capacity: Optional[int] = 2   # 机器节点容量 c(含交接中的车);None = 不限
     # Machine-node capacity c (including the vehicle in handover); None = unlimited
-    node_headway: float = 0.5             # 节点净空时距 h / Node clearance headway h
+    node_headway: float = 0.0             # 节点净空时距 h;论文 v3 起取 0(旧结果为 0.5) / Node clearance headway h; 0 since paper v3 (old results used 0.5)
 
     def base_name(self) -> str:
         return f"S{self.num_jobs}x{self.num_machines}x{self.num_agvs}"
@@ -179,6 +181,139 @@ def _dumbbell(spec: InstanceSpec) -> Layout:
         corridors.append({"u": hub, "v": node, "time": spec.spur_time})
         machine_nodes.append(node)
     return nodes, corridors, machine_nodes, RAW_STORE, OUT_STORE
+
+
+def _spine(spec: InstanceSpec) -> Layout:
+    """脊式布局(论文 v3):机器沿主干接入,而不是集中挂在两个枢纽上。
+
+    毛坯库 --(lu_exits 条)--> 近端加工区 --(mid_lanes 条)--> 远端加工区
+    --(lu_exits 条)--> 成品库。每个加工区是主干上依次相连的若干接入路口
+    a1..ak(或 b1..bk),相邻间隔 zone_step;每台机器由一条支线(spur_time)
+    接在各自的接入路口上。接入路口就是主干上的 T 字口,容量与路口相同。
+    并行通道仍接在加工区两端,故增删通道只改容量、不改路程(同 _dumbbell)。
+
+    Spine layout (paper v3): machines are attached along the trunk instead of being
+    clustered on two hubs. Each machining zone is a chain of access junctions a1..ak
+    (or b1..bk) spaced zone_step apart; every machine hangs off its own access
+    junction on a spur of spur_time. An access junction is a T-junction on the trunk
+    and has junction capacity. Parallel lanes still attach at the zone ends, so adding
+    or removing a lane changes capacity only, not distance (as in _dumbbell).
+    """
+    num_far = max(1, min(spec.num_machines - 1,
+                         int(round(spec.num_machines * spec.far_frac))))
+    num_near = spec.num_machines - num_far
+    near = [f"a{k}" for k in range(1, num_near + 1)]
+    far = [f"b{k}" for k in range(1, num_far + 1)]
+    nodes = [RAW_STORE] + near + far + [OUT_STORE]
+    corridors: List[dict] = []
+    for zone in (near, far):
+        for u, v in zip(zone, zone[1:]):
+            corridors.append({"u": u, "v": v, "time": spec.zone_step})
+
+    for i in range(1, spec.lu_exits + 1):
+        e, f = f"e{i}", f"f{i}"
+        nodes += [e, f]
+        corridors.append({"u": RAW_STORE, "v": e, "time": 1})
+        corridors.append({"u": e, "v": near[0], "time": 1})
+        corridors.append({"u": far[-1], "v": f, "time": 1})
+        corridors.append({"u": f, "v": OUT_STORE, "time": 1})
+
+    half = spec.mid_time / 2.0
+    for i in range(1, spec.mid_lanes + 1):
+        g = f"g{i}"
+        nodes.append(g)
+        corridors.append({"u": near[-1], "v": g, "time": half})
+        corridors.append({"u": g, "v": far[0], "time": half})
+
+    machine_nodes = [_attach(nodes, corridors, a, f"r{m}", spec.spur_time)
+                     for m, a in enumerate(near + far, start=1)]
+    return nodes, corridors, machine_nodes, RAW_STORE, OUT_STORE
+
+
+# layout=checker 的机器位置:(行, 列) 坐标取在格边中点,关于网格中心对称、均匀散布,
+# 两库所在的对角 (0,0) 与 (rows-1, cols-1) 附近不放机器。仅对 4x4 网格定义。
+# Machine sites for layout=checker: (row, col) at edge midpoints, centrally symmetric
+# and evenly spread, none next to the store corners. Defined for a 4x4 grid only.
+CHECKER_SITES_4x4: List[Tuple[float, float]] = [
+    (0, 1.5), (1, 0.5), (1, 2.5), (1.5, 1), (1.5, 2), (2, 0.5), (2, 2.5), (3, 1.5)]
+
+
+def _spread_edge_sites(rows: int, cols: int, k: int) -> List[Tuple[float, float]]:
+    """在格边中点上做确定性最远点采样,避开与两库角点相连的边。
+
+    Deterministic farthest-point sampling over edge midpoints, skipping edges that touch
+    either store corner.
+    """
+    corners = {(0, 0), (rows - 1, cols - 1)}
+    cand = []
+    for r in range(rows):
+        for c in range(cols):
+            if c + 1 < cols and not ({(r, c), (r, c + 1)} & corners):
+                cand.append((float(r), c + 0.5))
+            if r + 1 < rows and not ({(r, c), (r + 1, c)} & corners):
+                cand.append((r + 0.5, float(c)))
+    if k > len(cand):
+        raise ValueError(f"checker 布局 {rows}x{cols} 至多放 {len(cand)} 台机器")
+    cr, cc = (rows - 1) / 2.0, (cols - 1) / 2.0
+    chosen = [min(cand, key=lambda p: (abs(p[0] - cr) + abs(p[1] - cc), p))]
+    while len(chosen) < k:
+        chosen.append(max((p for p in cand if p not in chosen),
+                          key=lambda p: (min(abs(p[0] - q[0]) + abs(p[1] - q[1])
+                                             for q in chosen), p)))
+    return chosen
+
+
+def _checker(spec: InstanceSpec) -> Layout:
+    """网格布局(论文 v3):机器接在格边中点,均匀散布。
+
+    每个机器位置把一条格边一分为二(各 grid_time/2),分点是一个接入路口
+    (T 字口),机器经一条支线(grid_spur_time)接在其上。两库位于对角,
+    仍经短支线挂在角点路口上。
+
+    Grid layout (paper v3): machines attach at edge midpoints and are evenly spread.
+    Each machine site splits one grid edge into two halves (grid_time/2 each); the split
+    point is an access junction (a T-junction) and the machine hangs off it on a spur of
+    grid_spur_time. The two stores sit at opposite corners on short spurs.
+    """
+    rows, cols = spec.grid_rows, spec.grid_cols
+    if (rows, cols) == (4, 4) and spec.num_machines == len(CHECKER_SITES_4x4):
+        sites = list(CHECKER_SITES_4x4)
+    else:
+        sites = _spread_edge_sites(rows, cols, spec.num_machines)
+
+    def gid(r: int, c: int) -> str:
+        return f"n{r}_{c}"
+
+    split = {}
+    for k, (r, c) in enumerate(sites, start=1):
+        if r != int(r):
+            a, b = gid(int(r), int(c)), gid(int(r) + 1, int(c))
+        else:
+            a, b = gid(int(r), int(c)), gid(int(r), int(c) + 1)
+        split[frozenset((a, b))] = f"m{k}"
+
+    nodes = [gid(r, c) for r in range(rows) for c in range(cols)]
+    corridors: List[dict] = []
+    half = spec.grid_time / 2.0
+    for r in range(rows):
+        for c in range(cols):
+            nbrs = []
+            if c + 1 < cols:
+                nbrs.append(gid(r, c + 1))
+            if r + 1 < rows:
+                nbrs.append(gid(r + 1, c))
+            for v in nbrs:
+                u = gid(r, c)
+                mid = split.get(frozenset((u, v)))
+                if mid is None:
+                    corridors.append({"u": u, "v": v, "time": spec.grid_time})
+                else:
+                    nodes.append(mid)
+                    corridors.append({"u": u, "v": mid, "time": half})
+                    corridors.append({"u": mid, "v": v, "time": half})
+    anchors = list(split.values())
+    return _grid_with_spurs(spec, nodes, corridors, gid(0, 0),
+                            gid(rows - 1, cols - 1), anchors)
 
 
 def _grid_with_spurs(spec: InstanceSpec, nodes: List[str], corridors: List[dict],
@@ -354,7 +489,7 @@ def _pubgrid(spec: InstanceSpec) -> Layout:
 
 
 _LAYOUTS = {"dumbbell": _dumbbell, "grid": _grid, "mesh": _mesh,
-            "pubgrid": _pubgrid}
+            "pubgrid": _pubgrid, "spine": _spine, "checker": _checker}
 
 
 # --------------------------------------------------------------------------
@@ -552,10 +687,21 @@ def measure(data: dict) -> dict:
 #   funnel  -> S11  spine: 1 lane at each store, 1 mid corridor  (file tag LD11)
 #   high    -> S21  spine: 2 lanes at each store, 1 mid corridor (LD21)
 #   mid     -> S22  spine: 2 lanes at each store, 2 mid corridors (LD22)
-#   low     -> GC   grid, machines clustered far from the raw store (LG..)
-#   scatter -> GD   grid, machines dispersed by farthest-point sampling
+#   low     -> GC   grid, machines clustered far from the raw store (LG..; dropped in paper v3)
+#   scatter -> G    grid, machines at edge midpoints, evenly spread (LC..; was GD / mesh before v3)
+# 论文 v3 起 funnel/high/mid 改用 spine(机器沿主干接入,文件名 LS..)、scatter 改用
+# checker;旧结果所用的 dumbbell/mesh 拓扑见 LEGACY_PRESETS,仅供复现旧结果。
+# Since paper v3, funnel/high/mid use spine (machines attached along the trunk, files LS..)
+# and scatter uses checker. The dumbbell/mesh topologies of the old results are kept in
+# LEGACY_PRESETS for reproducing them only.
 CONGESTION_PRESETS: Dict[str, dict] = {
     "low":     {"layout": "grid", "grid_rows": 3, "grid_cols": 3, "grid_time": 3.0},
+    "mid":     {"layout": "spine", "lu_exits": 2, "mid_lanes": 2, "mid_time": 6.0},
+    "high":    {"layout": "spine", "lu_exits": 2, "mid_lanes": 1, "mid_time": 6.0},
+    "funnel":  {"layout": "spine", "lu_exits": 1, "mid_lanes": 1, "mid_time": 6.0},
+    "scatter": {"layout": "checker", "grid_rows": 4, "grid_cols": 4, "grid_time": 3.0},
+}
+LEGACY_PRESETS: Dict[str, dict] = {
     "mid":     {"layout": "dumbbell", "lu_exits": 2, "mid_lanes": 2, "mid_time": 6.0},
     "high":    {"layout": "dumbbell", "lu_exits": 2, "mid_lanes": 1, "mid_time": 6.0},
     "funnel":  {"layout": "dumbbell", "lu_exits": 1, "mid_lanes": 1, "mid_time": 6.0},

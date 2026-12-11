@@ -1,0 +1,61 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: paper01_CN_v3.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: reference-base.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--no number and no volume in klancar2026elevating
+Warning--page numbers missing in both pages and numpages fields in klancar2026elevating
+Warning--empty publisher in phillips2011sipp
+Warning--empty address in phillips2011sipp
+Warning--empty address in schwenke2018transport
+You've used 26 entries,
+            6273 wiz_defined-function locations,
+            1777 strings with 25464 characters,
+and the built_in function-call counts, 32955 in all, are:
+= -- 5192
+> -- 966
+< -- 0
++ -- 345
+- -- 329
+* -- 2300
+:= -- 2914
+add.period$ -- 130
+call.type$ -- 26
+change.case$ -- 195
+chr.to.int$ -- 26
+cite$ -- 31
+duplicate$ -- 2676
+empty$ -- 1850
+format.name$ -- 433
+if$ -- 8634
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 106
+newline$ -- 271
+num.names$ -- 182
+pop$ -- 906
+preamble$ -- 1
+purify$ -- 403
+quote$ -- 0
+skip$ -- 983
+stack$ -- 0
+substring$ -- 2544
+swap$ -- 343
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 444
+warning$ -- 5
+while$ -- 161
+width$ -- 0
+write$ -- 556
+(There were 5 warnings)

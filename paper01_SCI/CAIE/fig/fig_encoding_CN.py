@@ -77,7 +77,7 @@ def main() -> None:
     ax.text(4.2, 45.2, "机器指派", ha="left", va="center",
             fontsize=7.4, color=C_MS, fontweight="bold")
     genes(ax, 4.0, 41.6, ["M1", "M2", "M2", "M1"], C_MS)
-    ax.text(16, 40.4, r"固定枚举 $O_{11},O_{12},O_{21},O_{22}$",
+    ax.text(16, 40.4, r"固定枚举 $O_{1,1},O_{1,2},O_{2,1},O_{2,2}$",
             ha="center", va="top", fontsize=6.4, color=C_MS)
 
     ax.text(4.2, 37.0, "工序序列", ha="left", va="center",

@@ -241,7 +241,8 @@ class Network:
         return t_common / t_mean if t_mean > 0 else 0.0
 
     def lu_cut(self, machine_nodes: Sequence[str],
-               source: Optional[str] = None) -> Tuple[int, List[str]]:
+               source: Optional[str] = None,
+               co_sources: Sequence[str] = ()) -> Tuple[int, List[str]]:
         """**漏斗**:使 LU 与全部 RA 失联所需的最小走廊集合,返回 (宽度, 走廊列表)。
 
         = LU 到"全体 RA 超汇"的走廊连通度(单位容量最大流 / 最小割)。宽度给出
@@ -269,6 +270,11 @@ class Network:
             cap[(m, sink)] = big                               # 汇侧不设限
             # The sink side is not capacity-limited.
             cap[(sink, m)] = 0
+        for s in co_sources:                                   # 与源同侧的节点(源侧不设限)
+            # Nodes forced onto the source side (not capacity-limited).
+            if s != src and s not in targets:
+                cap[(src, s)] = big
+                cap[(s, src)] = 0
         adj: Dict[str, set] = {}
         for (u, v) in cap:
             adj.setdefault(u, set()).add(v)
@@ -363,11 +369,14 @@ class Network:
 
         `lu_min_cut` 只看 LU 出口,看不到路网深处的争用;而单台 RA 的连通度恒被
         它自己那条支线卡成 1,也没有区分力。故取"到 LU 的理想距离高于中位数"的
-        RA 作为一组求最小割:哑铃布局下它恰等于中段并行通道数。
+        RA 作为远端组,其余 RA 与 LU 同置源侧,求两侧之间的最小割:哑铃布局与脊式
+        布局下它恰等于中段并行通道数。取"不低于中位数"而非"高于":脊式布局远端区
+        的机器到 LU 的距离各不相同,严格大于会只剩最远的一台;近端组置于源侧:脊式
+        布局 LU 出口经近端区主干(单条走廊)才到中段,只以 LU 为源会被主干卡成 1。
 
         Deep-bottleneck capacity: the minimum number of corridors needed to isolate the "far robotic-arm group".
 
-        `lu_min_cut` only sees the LU exits and misses contention deep in the road network. A single robotic arm's connectivity is always pinned at 1 by its own spur, which has no discriminating power. The robotic arms whose ideal distance to the LU is above the median are therefore taken as one group and a min cut is computed. On a dumbbell layout this equals the number of parallel mid-segment lanes.
+        `lu_min_cut` only sees the LU exits and misses contention deep in the road network. A single robotic arm's connectivity is always pinned at 1 by its own spur, which has no discriminating power. The robotic arms whose ideal distance to the LU is at least the median are therefore taken as the far group, the remaining arms are put on the source side with the LU, and the min cut between the two sides is computed. On the dumbbell and spine layouts this equals the number of parallel mid-segment lanes. "At least" rather than "above": far-zone machines on the spine layout all lie at different distances from the LU, so a strict comparison would keep only the farthest one. The near group sits on the source side because on the spine layout the LU exits reach the mid segment only through the near-zone trunk (a single corridor), so a cut from the LU alone would be pinned at 1 by the trunk.
         """
         ds = {m: self.ideal_dist[self.lu_node].get(m, float("inf"))
               for m in dict.fromkeys(machine_nodes) if m != self.lu_node}
@@ -375,12 +384,9 @@ class Network:
             return 0
         vals = sorted(ds.values())
         mid = vals[len(vals) // 2]
-        far = [m for m, d in ds.items() if d > mid]
-        if not far:                                   # 全等距时退化为取最远的一组
-            # When all distances are equal, fall back to the farthest group.
-            mx = max(vals)
-            far = [m for m, d in ds.items() if d >= mx]
-        k, _cut = self.lu_cut(far)
+        far = [m for m, d in ds.items() if d >= mid]
+        near = [m for m in ds if m not in far]
+        k, _cut = self.lu_cut(far, co_sources=near)
         return k
 
     def structural_features(self, machine_nodes: Sequence[str]) -> dict:

@@ -43,7 +43,7 @@ class Instance:
     # Whether the node model is on (stores unlimited, machine capacity c, junction capacity 1).
     node_model: bool = False
     machine_capacity: Optional[int] = 2     # 机器节点容量 c(含交接中的车);None = 不限
-    node_headway: float = 0.5               # 节点净空时距 h
+    node_headway: float = 0.0               # 节点净空时距 h;论文 v3 起取 0(旧结果为 0.5)
 
     def __post_init__(self) -> None:
         if self.out_node is None:
@@ -126,7 +126,7 @@ def parse_instance(data: dict) -> Instance:
         out_node=net.get("out_node"),
         node_model=node_cfg is not None,
         machine_capacity=None if cap is None else int(cap),
-        node_headway=float(node_cfg.get("headway", 0.5)) if node_cfg else 0.5,
+        node_headway=float(node_cfg.get("headway", 0.0)) if node_cfg else 0.0,
     )
 
 
