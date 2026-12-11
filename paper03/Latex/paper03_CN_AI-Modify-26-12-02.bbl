@@ -1,0 +1,471 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{31}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Abera et~al\mbox{.}(2019)]%
+        {diat2019}
+\bibfield{author}{\bibinfo{person}{Tigist Abera}, \bibinfo{person}{Raad
+  Bahmani}, \bibinfo{person}{Ferdinand Brasser}, \bibinfo{person}{Ahmad
+  Ibrahim}, \bibinfo{person}{Ahmad-Reza Sadeghi}, {and}
+  \bibinfo{person}{Matthias Schunter}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{{DIAT}: Data Integrity Attestation for Resilient
+  Collaboration of Autonomous Systems}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 Network and Distributed
+  System Security Symposium (NDSS)}}. \bibinfo{publisher}{Internet Society},
+  \bibinfo{address}{San Diego, CA, USA}.
+\newblock
+\href{https://doi.org/10.14722/ndss.2019.23420}{doi:\nolinkurl{10.14722/ndss.2019.23420}}
+
+
+\bibitem[Bahrami et~al\mbox{.}(2024)]%
+        {ditof2024}
+\bibfield{author}{\bibinfo{person}{Javad Bahrami}, \bibinfo{person}{Mohammad
+  Ebrahimabadi}, \bibinfo{person}{Mohamed Younis}, {and}
+  \bibinfo{person}{Naghmeh Karimi}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Digital Twin Based Topology Fingerprinting for
+  Detecting False Data Injection Attacks in Cyber-Physical Systems}. In
+  \bibinfo{booktitle}{\emph{ICC 2024 -- IEEE International Conference on
+  Communications}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway,
+  NJ, USA}, \bibinfo{pages}{2053--2058}.
+\newblock
+\href{https://doi.org/10.1109/ICC51166.2024.10622750}{doi:\nolinkurl{10.1109/ICC51166.2024.10622750}}
+
+
+\bibitem[Bao et~al\mbox{.}(2024)]%
+        {etpf2024}
+\bibfield{author}{\bibinfo{person}{Yuangui Bao}, \bibinfo{person}{Guanghui
+  Wen}, \bibinfo{person}{Yuezu Lv}, \bibinfo{person}{Jialing Zhou}, {and}
+  \bibinfo{person}{Qi Xuan}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Event-Triggered Path Following of Autonomous
+  Vehicles Under False Data Injection Attacks: A Try-Once-Discard
+  Protocol-Based Transmission Scheme}.
+\newblock \bibinfo{journal}{\emph{IEEE Systems, Man, and Cybernetics Magazine}}
+  \bibinfo{volume}{10}, \bibinfo{number}{4} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{15--24}.
+\newblock
+\href{https://doi.org/10.1109/MSMC.2024.3404359}{doi:\nolinkurl{10.1109/MSMC.2024.3404359}}
+
+
+\bibitem[Barabas et~al\mbox{.}(2020)]%
+        {colaw2020}
+\bibfield{author}{\bibinfo{person}{Philippos Barabas}, \bibinfo{person}{Emanuel
+  Regnath}, {and} \bibinfo{person}{Sebastian Steinhorst}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{COLAW}: Cooperative Location Proof Architecture
+  for {VANETs} based on Witnessing}. In \bibinfo{booktitle}{\emph{2020
+  International Conference on Omni-layer Intelligent Systems (COINS)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{1--8}.
+\newblock
+\href{https://doi.org/10.1109/COINS49042.2020.9191402}{doi:\nolinkurl{10.1109/COINS49042.2020.9191402}}
+
+
+\bibitem[Becker et~al\mbox{.}(2023)]%
+        {ase2023fhi}
+\bibfield{author}{\bibinfo{person}{Jan~Steffen Becker},
+  \bibinfo{person}{Bj{\"o}rn Koopmann}, \bibinfo{person}{Ingo Stierand}, {and}
+  \bibinfo{person}{Lukas Westhofen}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Providing Evidence for Correct and Timely
+  Functioning of Software Safety Mechanisms}. In
+  \bibinfo{booktitle}{\emph{Software Engineering 2023 Workshops}}.
+  \bibinfo{publisher}{Gesellschaft f{\"u}r Informatik}, \bibinfo{address}{Bonn,
+  Germany}, \bibinfo{pages}{66--77}.
+\newblock
+\href{https://doi.org/10.18420/se2023-ws-09}{doi:\nolinkurl{10.18420/se2023-ws-09}}
+
+
+\bibitem[Boeira et~al\mbox{.}(2019)]%
+        {vouch2019}
+\bibfield{author}{\bibinfo{person}{Felipe Boeira}, \bibinfo{person}{Mikael
+  Asplund}, {and} \bibinfo{person}{Marinho Barcellos}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Decentralized proof of location in vehicular {Ad
+  Hoc} networks}.
+\newblock \bibinfo{journal}{\emph{Computer Communications}}
+  \bibinfo{volume}{147} (\bibinfo{year}{2019}), \bibinfo{pages}{98--110}.
+\newblock
+\href{https://doi.org/10.1016/j.comcom.2019.07.024}{doi:\nolinkurl{10.1016/j.comcom.2019.07.024}}
+
+
+\bibitem[Bouchouia et~al\mbox{.}(2023)]%
+        {mbd2023}
+\bibfield{author}{\bibinfo{person}{Mohammed~Lamine Bouchouia},
+  \bibinfo{person}{Houda Labiod}, \bibinfo{person}{Ons Jelassi},
+  \bibinfo{person}{Jean-Philippe Monteuuis}, \bibinfo{person}{Wafa
+  Ben~Jaballah}, \bibinfo{person}{Jonathan Petit}, {and}
+  \bibinfo{person}{Zonghua Zhang}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{A survey on misbehavior detection for connected and
+  autonomous vehicles}.
+\newblock \bibinfo{journal}{\emph{Vehicular Communications}}
+  \bibinfo{volume}{41} (\bibinfo{year}{2023}), \bibinfo{pages}{100586}.
+\newblock
+\href{https://doi.org/10.1016/j.vehcom.2023.100586}{doi:\nolinkurl{10.1016/j.vehcom.2023.100586}}
+
+
+\bibitem[Civit et~al\mbox{.}(2021)]%
+        {polygraph2021}
+\bibfield{author}{\bibinfo{person}{Pierre Civit}, \bibinfo{person}{Seth
+  Gilbert}, {and} \bibinfo{person}{Vincent Gramoli}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Polygraph: Accountable {Byzantine} Agreement}. In
+  \bibinfo{booktitle}{\emph{2021 IEEE 41st International Conference on
+  Distributed Computing Systems (ICDCS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{403--413}.
+\newblock
+\href{https://doi.org/10.1109/ICDCS51616.2021.00046}{doi:\nolinkurl{10.1109/ICDCS51616.2021.00046}}
+
+
+\bibitem[Civit et~al\mbox{.}(2023)]%
+        {abc2023}
+\bibfield{author}{\bibinfo{person}{Pierre Civit}, \bibinfo{person}{Seth
+  Gilbert}, \bibinfo{person}{Vincent Gramoli}, \bibinfo{person}{Rachid
+  Guerraoui}, {and} \bibinfo{person}{Jovan Komatovic}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{As easy as {ABC}: Optimal ({A})ccountable
+  ({B})yzantine ({C})onsensus is easy!}
+\newblock \bibinfo{journal}{\emph{J. Parallel and Distrib. Comput.}}
+  \bibinfo{volume}{181} (\bibinfo{year}{2023}), \bibinfo{pages}{104743}.
+\newblock
+\href{https://doi.org/10.1016/j.jpdc.2023.104743}{doi:\nolinkurl{10.1016/j.jpdc.2023.104743}}
+
+
+\bibitem[Eledlebi et~al\mbox{.}(2022)]%
+        {inftesla2022}
+\bibfield{author}{\bibinfo{person}{Khouloud Eledlebi},
+  \bibinfo{person}{Ahmed~Adel Alzubaidi}, \bibinfo{person}{Chan~Yeob Yeun},
+  \bibinfo{person}{Ernesto Damiani}, \bibinfo{person}{Victor Mateu}, {and}
+  \bibinfo{person}{Yousof Al-Hammadi}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Enhanced {Inf-TESLA} Protocol: A Continuous
+  Connectivity and Low Overhead Authentication Protocol via {IoT} Devices}.
+\newblock \bibinfo{journal}{\emph{IEEE Access}}  \bibinfo{volume}{10}
+  (\bibinfo{year}{2022}), \bibinfo{pages}{54912--54921}.
+\newblock
+\href{https://doi.org/10.1109/ACCESS.2022.3177268}{doi:\nolinkurl{10.1109/ACCESS.2022.3177268}}
+
+
+\bibitem[Feeken et~al\mbox{.}(2022)]%
+        {agvkpi2022}
+\bibfield{author}{\bibinfo{person}{Linda Feeken}, \bibinfo{person}{Esther
+  Kern}, \bibinfo{person}{Alexander Szanto}, \bibinfo{person}{Alexander
+  Winnicki}, \bibinfo{person}{Ching-Yu Kao}, \bibinfo{person}{Bj{\"o}rn Wudka},
+  \bibinfo{person}{Matthias Glawe}, \bibinfo{person}{Elham Mirzaei},
+  \bibinfo{person}{Philipp Borchers}, {and} \bibinfo{person}{Christian
+  Burghardt}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Detecting and Processing Anomalies in a Factory of
+  the Future}.
+\newblock \bibinfo{journal}{\emph{Applied Sciences}} \bibinfo{volume}{12},
+  \bibinfo{number}{16} (\bibinfo{year}{2022}), \bibinfo{pages}{8181}.
+\newblock
+\href{https://doi.org/10.3390/app12168181}{doi:\nolinkurl{10.3390/app12168181}}
+
+
+\bibitem[Fu et~al\mbox{.}(2025)]%
+        {tac2025el}
+\bibfield{author}{\bibinfo{person}{Yuliang Fu}, \bibinfo{person}{Guanghui Wen},
+  \bibinfo{person}{Dan Zhao}, \bibinfo{person}{Wei~Xing Zheng}, {and}
+  \bibinfo{person}{Xiaolei Li}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Event-Triggered Resilient Consensus of Networked
+  {Euler--Lagrange} Systems Under {Byzantine} Attacks}.
+\newblock \bibinfo{journal}{\emph{IEEE Trans. Automat. Control}}
+  \bibinfo{volume}{70}, \bibinfo{number}{12} (\bibinfo{year}{2025}),
+  \bibinfo{pages}{8282--8289}.
+\newblock
+\href{https://doi.org/10.1109/TAC.2025.3582531}{doi:\nolinkurl{10.1109/TAC.2025.3582531}}
+
+
+\bibitem[Haeberlen et~al\mbox{.}(2007)]%
+        {peerreview2007}
+\bibfield{author}{\bibinfo{person}{Andreas Haeberlen}, \bibinfo{person}{Petr
+  Kouznetsov}, {and} \bibinfo{person}{Peter Druschel}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{{PeerReview}: Practical Accountability for
+  Distributed Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the 21st
+  ACM SIGOPS Symposium on Operating Systems Principles (SOSP)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{175--188}.
+\newblock
+\href{https://doi.org/10.1145/1294261.1294279}{doi:\nolinkurl{10.1145/1294261.1294279}}
+
+
+\bibitem[Ibrahim et~al\mbox{.}(2018)]%
+        {usaid}
+\bibfield{author}{\bibinfo{person}{Ahmad Ibrahim}, \bibinfo{person}{Ahmad-Reza
+  Sadeghi}, {and} \bibinfo{person}{Gene Tsudik}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{US-AID}: Unattended Scalable Attestation of {IoT}
+  Devices}. In \bibinfo{booktitle}{\emph{2018 IEEE 37th Symposium on Reliable
+  Distributed Systems (SRDS)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{21--30}.
+\newblock
+\href{https://doi.org/10.1109/SRDS.2018.00013}{doi:\nolinkurl{10.1109/SRDS.2018.00013}}
+
+
+\bibitem[{International Organization for Standardization}(2023)]%
+        {iso3691}
+\bibfield{author}{\bibinfo{person}{{International Organization for
+  Standardization}}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{ISO 3691-4:2023} Industrial trucks -- Safety
+  requirements and verification -- Part 4: Driverless industrial trucks and
+  their systems}.
+\newblock
+\urldef\tempurl%
+\url{https://www.iso.org/standard/83545.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{International Organization for Standardization}(2024)]%
+        {iso13855}
+\bibfield{author}{\bibinfo{person}{{International Organization for
+  Standardization}}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{ISO 13855:2024} Safety of machinery -- Positioning
+  of safeguards with respect to the approach of the human body}.
+\newblock
+\urldef\tempurl%
+\url{https://www.iso.org/standard/80590.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Khan et~al\mbox{.}(2024)]%
+        {hdetm2024}
+\bibfield{author}{\bibinfo{person}{Asad Khan}, \bibinfo{person}{Muhammad~Awais
+  Javeed}, \bibinfo{person}{Azmat Ullah~Khan Niazi}, \bibinfo{person}{Saadia
+  Rehman}, \bibinfo{person}{Waqar~Ul Hassan}, {and} \bibinfo{person}{Yubin
+  Zhong}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{A robust control framework for multi-agent systems
+  under {Byzantine} attacks using hybrid event-triggered techniques}.
+\newblock \bibinfo{journal}{\emph{Ain Shams Engineering Journal}}
+  \bibinfo{volume}{15}, \bibinfo{number}{12} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{103149}.
+\newblock
+\href{https://doi.org/10.1016/j.asej.2024.103149}{doi:\nolinkurl{10.1016/j.asej.2024.103149}}
+
+
+\bibitem[Kozhaya et~al\mbox{.}(2021)]%
+        {pistis2021}
+\bibfield{author}{\bibinfo{person}{David Kozhaya},
+  \bibinfo{person}{J{\'e}r{\'e}mie Decouchant}, \bibinfo{person}{Vincent
+  Rahli}, {and} \bibinfo{person}{Paulo Esteves-Verissimo}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{PISTIS}: An Event-Triggered Real-Time
+  {Byzantine}-Resilient Protocol Suite}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Parallel and Distributed
+  Systems}} \bibinfo{volume}{32}, \bibinfo{number}{9} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{2277--2290}.
+\newblock
+\href{https://doi.org/10.1109/TPDS.2021.3056718}{doi:\nolinkurl{10.1109/TPDS.2021.3056718}}
+
+
+\bibitem[Malburg et~al\mbox{.}(2022)]%
+        {trier2022}
+\bibfield{author}{\bibinfo{person}{Lukas Malburg}, \bibinfo{person}{Joscha
+  Gr{\"u}ger}, {and} \bibinfo{person}{Ralph Bergmann}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \bibinfo{title}{An {IoT}-Enriched Event Log for Process Mining in
+  Smart Factories}.
+\newblock \bibinfo{howpublished}{arXiv:2209.02702}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2209.02702}{doi:\nolinkurl{10.48550/arXiv.2209.02702}}
+
+
+\bibitem[Malburg et~al\mbox{.}(2024)]%
+        {trier2024data}
+\bibfield{author}{\bibinfo{person}{Lukas Malburg}, \bibinfo{person}{Joscha
+  Gr{\"u}ger}, {and} \bibinfo{person}{Ralph Bergmann}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Dataset: An {IoT}-Enriched Event Log for Process
+  Mining in Smart Factories}.
+\newblock \bibinfo{howpublished}{figshare}.
+\newblock
+\href{https://doi.org/10.6084/m9.figshare.20130794}{doi:\nolinkurl{10.6084/m9.figshare.20130794}}
+
+
+\bibitem[Paudel(2024)]%
+        {fdi2024frontiers}
+\bibfield{author}{\bibinfo{person}{Sarita Paudel}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{An evaluation of methods for detecting false data
+  injection attacks in the smart grid}.
+\newblock \bibinfo{journal}{\emph{Frontiers in Computer Science}}
+  \bibinfo{volume}{6} (\bibinfo{year}{2024}), \bibinfo{pages}{1504548}.
+\newblock
+\href{https://doi.org/10.3389/fcomp.2024.1504548}{doi:\nolinkurl{10.3389/fcomp.2024.1504548}}
+
+
+\bibitem[Peixoto et~al\mbox{.}(2023)]%
+        {ijrnc2023deception}
+\bibfield{author}{\bibinfo{person}{M{\'a}rcia L.~C. Peixoto},
+  \bibinfo{person}{Pedro H.~S. Coutinho}, \bibinfo{person}{Iury Bessa},
+  \bibinfo{person}{Paulo S.~P. Pessim}, {and} \bibinfo{person}{Reinaldo~M.
+  Palhares}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Event-triggered control of {Takagi--Sugeno} fuzzy
+  systems under deception attacks}.
+\newblock \bibinfo{journal}{\emph{International Journal of Robust and Nonlinear
+  Control}} \bibinfo{volume}{33}, \bibinfo{number}{13} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{7471--7487}.
+\newblock
+\href{https://doi.org/10.1002/rnc.6760}{doi:\nolinkurl{10.1002/rnc.6760}}
+
+
+\bibitem[Perrig et~al\mbox{.}(2000)]%
+        {tesla2001}
+\bibfield{author}{\bibinfo{person}{Adrian Perrig}, \bibinfo{person}{Ran
+  Canetti}, \bibinfo{person}{J.~D. Tygar}, {and} \bibinfo{person}{Dawn Song}.}
+  \bibinfo{year}{2000}\natexlab{}.
+\newblock \showarticletitle{Efficient Authentication and Signing of Multicast
+  Streams over Lossy Channels}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2000 IEEE Symposium on Security and Privacy (S\&P)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{56--73}.
+\newblock
+\href{https://doi.org/10.1109/SECPRI.2000.848446}{doi:\nolinkurl{10.1109/SECPRI.2000.848446}}
+
+
+\bibitem[Perrig et~al\mbox{.}(2005)]%
+        {rfc4082}
+\bibfield{author}{\bibinfo{person}{Adrian Perrig}, \bibinfo{person}{Dawn Song},
+  \bibinfo{person}{Ran Canetti}, \bibinfo{person}{J.~D. Tygar}, {and}
+  \bibinfo{person}{Bob Briscoe}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Timed Efficient Stream Loss-Tolerant
+  Authentication ({TESLA}): Multicast Source Authentication Transform
+  Introduction}}.
+\newblock \bibinfo{type}{RFC} 4082. \bibinfo{institution}{Internet Engineering
+  Task Force}.
+\newblock
+\href{https://doi.org/10.17487/RFC4082}{doi:\nolinkurl{10.17487/RFC4082}}
+
+
+\bibitem[Silveira et~al\mbox{.}(2023)]%
+        {goose2023}
+\bibfield{author}{\bibinfo{person}{Pedro Silveira},
+  \bibinfo{person}{Edelberto~Franco Silva}, \bibinfo{person}{Antonino
+  Galletta}, {and} \bibinfo{person}{Yona Lopes}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Security analysis of digitized substations: A
+  systematic review of {GOOSE} messages}.
+\newblock \bibinfo{journal}{\emph{Internet of Things}}  \bibinfo{volume}{22}
+  (\bibinfo{year}{2023}), \bibinfo{pages}{100760}.
+\newblock
+\href{https://doi.org/10.1016/j.iot.2023.100760}{doi:\nolinkurl{10.1016/j.iot.2023.100760}}
+
+
+\bibitem[Singh and Nandi(2023)]%
+        {ccgridw2023pbft}
+\bibfield{author}{\bibinfo{person}{Roshan Singh} {and} \bibinfo{person}{Sukumar
+  Nandi}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{An Improved {PBFT}-Based Consensus Protocol for
+  Industrial {IoT}}. In \bibinfo{booktitle}{\emph{2023 IEEE/ACM 23rd
+  International Symposium on Cluster, Cloud and Internet Computing Workshops
+  (CCGridW)}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ,
+  USA}, \bibinfo{pages}{311--312}.
+\newblock
+\href{https://doi.org/10.1109/CCGridW59191.2023.00068}{doi:\nolinkurl{10.1109/CCGridW59191.2023.00068}}
+
+
+\bibitem[Tatari et~al\mbox{.}(2022)]%
+        {nontrigger2022}
+\bibfield{author}{\bibinfo{person}{Farzaneh Tatari}, \bibinfo{person}{Aquib
+  Mustafa}, \bibinfo{person}{Majid Mazouchi}, \bibinfo{person}{Hamidreza
+  Modares}, \bibinfo{person}{Christos~G. Panayiotou}, {and}
+  \bibinfo{person}{Marios~M. Polycarpou}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Performance Analysis of Event-Triggered Consensus
+  Control for Multi-agent Systems under Cyber-Physical Attacks}. In
+  \bibinfo{booktitle}{\emph{2022 American Control Conference (ACC)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{310--315}.
+\newblock
+\href{https://doi.org/10.23919/ACC53348.2022.9867757}{doi:\nolinkurl{10.23919/ACC53348.2022.9867757}}
+
+
+\bibitem[Yang et~al\mbox{.}(2024)]%
+        {yang2024poa}
+\bibfield{author}{\bibinfo{person}{Zheng Yang}, \bibinfo{person}{Chenglu Jin},
+  \bibinfo{person}{Xuelian Cao}, \bibinfo{person}{Marten van Dijk}, {and}
+  \bibinfo{person}{Jianying Zhou}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Optimizing Proof of Aliveness in Cyber-Physical
+  Systems}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Dependable and Secure
+  Computing}} \bibinfo{volume}{21}, \bibinfo{number}{4} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{3610--3628}.
+\newblock
+\href{https://doi.org/10.1109/TDSC.2023.3335188}{doi:\nolinkurl{10.1109/TDSC.2023.3335188}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2025)]%
+        {dtmpc2025}
+\bibfield{author}{\bibinfo{person}{Yichi Zhang}, \bibinfo{person}{Chenglong
+  Du}, \bibinfo{person}{Zhengganzhe Chen}, \bibinfo{person}{Zhenxiang Feng},
+  {and} \bibinfo{person}{Weihua Gui}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Digital Twin-Based Resilient Model Predictive
+  Control for Industrial Cyber-Physical Systems}.
+\newblock \bibinfo{journal}{\emph{IEEE Journal of Emerging and Selected Topics
+  in Industrial Electronics}} \bibinfo{volume}{6}, \bibinfo{number}{4}
+  (\bibinfo{year}{2025}), \bibinfo{pages}{1853--1862}.
+\newblock
+\href{https://doi.org/10.1109/JESTIE.2025.3528881}{doi:\nolinkurl{10.1109/JESTIE.2025.3528881}}
+
+
+\bibitem[Zhou et~al\mbox{.}(2024)]%
+        {sensors2024aloha}
+\bibfield{author}{\bibinfo{person}{Ziyi Zhou}, \bibinfo{person}{Oluwakayode
+  Onireti}, \bibinfo{person}{Lei Zhang}, {and} \bibinfo{person}{Muhammad~Ali
+  Imran}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Slotted {ALOHA} Based Practical {Byzantine} Fault
+  Tolerance ({PBFT}) Blockchain Networks: Performance Analysis and
+  Optimization}.
+\newblock \bibinfo{journal}{\emph{Sensors}} \bibinfo{volume}{24},
+  \bibinfo{number}{23} (\bibinfo{year}{2024}), \bibinfo{pages}{7688}.
+\newblock
+\href{https://doi.org/10.3390/s24237688}{doi:\nolinkurl{10.3390/s24237688}}
+
+
+\bibitem[Zhu et~al\mbox{.}(2024)]%
+        {asjc2023contain}
+\bibfield{author}{\bibinfo{person}{Hongfei Zhu}, \bibinfo{person}{Jinhai Liu},
+  \bibinfo{person}{Shuo Zhang}, {and} \bibinfo{person}{Zhigang Zhang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Event-triggered containment control for multi-agent
+  systems under hybrid cyber attacks}.
+\newblock \bibinfo{journal}{\emph{Asian Journal of Control}}
+  \bibinfo{volume}{26}, \bibinfo{number}{1} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{114--125}.
+\newblock
+\href{https://doi.org/10.1002/asjc.3180}{doi:\nolinkurl{10.1002/asjc.3180}}
+
+
+\end{thebibliography}

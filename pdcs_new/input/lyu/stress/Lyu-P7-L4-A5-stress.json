@@ -1,0 +1,488 @@
+{
+  "name": "Lyu-P7-L4-A5-stress",
+  "delta_return": 1,
+  "jobs": [
+    {
+      "id": 1,
+      "num_ops": 3
+    },
+    {
+      "id": 2,
+      "num_ops": 3
+    },
+    {
+      "id": 3,
+      "num_ops": 1
+    },
+    {
+      "id": 4,
+      "num_ops": 2
+    },
+    {
+      "id": 5,
+      "num_ops": 3
+    },
+    {
+      "id": 6,
+      "num_ops": 5
+    },
+    {
+      "id": 7,
+      "num_ops": 2
+    }
+  ],
+  "machines": [
+    {
+      "id": 1,
+      "node": "r1"
+    },
+    {
+      "id": 2,
+      "node": "r2"
+    },
+    {
+      "id": 3,
+      "node": "r3"
+    },
+    {
+      "id": 4,
+      "node": "r4"
+    },
+    {
+      "id": 5,
+      "node": "r5"
+    },
+    {
+      "id": 6,
+      "node": "r6"
+    }
+  ],
+  "proc_time": {
+    "(1,1)": {
+      "3": 10.0
+    },
+    "(1,2)": {
+      "1": 6.0
+    },
+    "(1,3)": {
+      "4": 5.0,
+      "6": 7.0
+    },
+    "(2,1)": {
+      "6": 8.0
+    },
+    "(2,2)": {
+      "4": 5.0
+    },
+    "(2,3)": {
+      "1": 9.0,
+      "3": 12.0
+    },
+    "(3,1)": {
+      "1": 5.0,
+      "3": 6.0,
+      "4": 8.0
+    },
+    "(4,1)": {
+      "2": 10.0,
+      "3": 12.0
+    },
+    "(4,2)": {
+      "5": 14.0
+    },
+    "(5,1)": {
+      "2": 8.0
+    },
+    "(5,2)": {
+      "4": 11.0,
+      "6": 10.0
+    },
+    "(5,3)": {
+      "1": 9.0
+    },
+    "(6,1)": {
+      "4": 8.0
+    },
+    "(6,2)": {
+      "2": 10.0
+    },
+    "(6,3)": {
+      "1": 11.0,
+      "6": 13.0
+    },
+    "(6,4)": {
+      "5": 7.0
+    },
+    "(6,5)": {
+      "3": 14.0
+    },
+    "(7,1)": {
+      "3": 5.0
+    },
+    "(7,2)": {
+      "4": 9.0
+    }
+  },
+  "num_agvs": 5,
+  "network": {
+    "lu_node": "v0",
+    "out_node": "w0",
+    "nodes": [
+      "v0",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g7",
+      "g8",
+      "g9",
+      "g10",
+      "g11",
+      "g12",
+      "g13",
+      "g14",
+      "g15",
+      "g16",
+      "g17",
+      "g18",
+      "g19",
+      "g20",
+      "g21",
+      "g22",
+      "g23",
+      "g24",
+      "g25",
+      "w0",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+    ],
+    "corridors": [
+      {
+        "u": "g1",
+        "v": "g2",
+        "time": 7.0
+      },
+      {
+        "u": "g1",
+        "v": "g6",
+        "time": 7.0
+      },
+      {
+        "u": "g2",
+        "v": "g3",
+        "time": 7.0
+      },
+      {
+        "u": "g2",
+        "v": "g7",
+        "time": 7.0
+      },
+      {
+        "u": "g3",
+        "v": "g4",
+        "time": 7.0
+      },
+      {
+        "u": "g3",
+        "v": "g8",
+        "time": 7.0
+      },
+      {
+        "u": "g4",
+        "v": "g5",
+        "time": 7.0
+      },
+      {
+        "u": "g4",
+        "v": "g9",
+        "time": 7.0
+      },
+      {
+        "u": "g5",
+        "v": "g10",
+        "time": 7.0
+      },
+      {
+        "u": "g6",
+        "v": "g7",
+        "time": 7.0
+      },
+      {
+        "u": "g6",
+        "v": "g11",
+        "time": 7.0
+      },
+      {
+        "u": "g7",
+        "v": "g8",
+        "time": 7.0
+      },
+      {
+        "u": "g7",
+        "v": "g12",
+        "time": 7.0
+      },
+      {
+        "u": "g8",
+        "v": "g9",
+        "time": 7.0
+      },
+      {
+        "u": "g9",
+        "v": "g10",
+        "time": 7.0
+      },
+      {
+        "u": "g9",
+        "v": "g14",
+        "time": 7.0
+      },
+      {
+        "u": "g10",
+        "v": "g15",
+        "time": 7.0
+      },
+      {
+        "u": "g11",
+        "v": "g12",
+        "time": 7.0
+      },
+      {
+        "u": "g11",
+        "v": "g16",
+        "time": 7.0
+      },
+      {
+        "u": "g12",
+        "v": "g13",
+        "time": 7.0
+      },
+      {
+        "u": "g12",
+        "v": "g17",
+        "time": 7.0
+      },
+      {
+        "u": "g13",
+        "v": "g14",
+        "time": 7.0
+      },
+      {
+        "u": "g13",
+        "v": "g18",
+        "time": 7.0
+      },
+      {
+        "u": "g14",
+        "v": "g15",
+        "time": 7.0
+      },
+      {
+        "u": "g14",
+        "v": "g19",
+        "time": 7.0
+      },
+      {
+        "u": "g15",
+        "v": "g20",
+        "time": 7.0
+      },
+      {
+        "u": "g16",
+        "v": "g17",
+        "time": 7.0
+      },
+      {
+        "u": "g16",
+        "v": "g21",
+        "time": 7.0
+      },
+      {
+        "u": "g17",
+        "v": "g18",
+        "time": 7.0
+      },
+      {
+        "u": "g17",
+        "v": "g22",
+        "time": 7.0
+      },
+      {
+        "u": "g18",
+        "v": "g19",
+        "time": 7.0
+      },
+      {
+        "u": "g18",
+        "v": "g23",
+        "time": 7.0
+      },
+      {
+        "u": "g19",
+        "v": "g24",
+        "time": 7.0
+      },
+      {
+        "u": "g20",
+        "v": "g25",
+        "time": 7.0
+      },
+      {
+        "u": "g21",
+        "v": "g22",
+        "time": 7.0
+      },
+      {
+        "u": "g22",
+        "v": "g23",
+        "time": 7.0
+      },
+      {
+        "u": "g23",
+        "v": "g24",
+        "time": 7.0
+      },
+      {
+        "u": "g24",
+        "v": "g25",
+        "time": 7.0
+      },
+      {
+        "u": "g1",
+        "v": "v0",
+        "time": 3.5
+      },
+      {
+        "u": "g25",
+        "v": "w0",
+        "time": 3.5
+      },
+      {
+        "u": "g3",
+        "v": "r1",
+        "time": 3.5
+      },
+      {
+        "u": "g10",
+        "v": "r2",
+        "time": 3.5
+      },
+      {
+        "u": "g11",
+        "v": "r3",
+        "time": 3.5
+      },
+      {
+        "u": "g14",
+        "v": "r4",
+        "time": 3.5
+      },
+      {
+        "u": "g17",
+        "v": "r5",
+        "time": 3.5
+      },
+      {
+        "u": "g23",
+        "v": "r6",
+        "time": 3.5
+      }
+    ],
+    "node_model": {
+      "machine_capacity": 2,
+      "headway": 0.0
+    }
+  },
+  "_spec": {
+    "num_jobs": 7,
+    "num_machines": 6,
+    "num_agvs": 5,
+    "ops_per_job": 5,
+    "layout": "pubgrid",
+    "lu_exits": 2,
+    "mid_lanes": 1,
+    "mid_time": 6.0,
+    "far_frac": 0.5,
+    "spur_time": 2.0,
+    "grid_rows": 5,
+    "grid_cols": 5,
+    "grid_time": 1.0,
+    "heterogeneity": null,
+    "flexibility": null,
+    "proc_lo": 8.0,
+    "proc_hi": 24.0,
+    "tt_tp_target": 4.0,
+    "delta_return": 1,
+    "seed": 0,
+    "tag": "lyu-stress",
+    "pub_source": "Lyu2019-P7-L4",
+    "grid_lu_node": 1,
+    "grid_out_node": 25,
+    "grid_machine_nodes": [
+      3,
+      10,
+      11,
+      14,
+      17,
+      23
+    ],
+    "grid_removed_edges": [
+      [
+        8,
+        13
+      ],
+      [
+        19,
+        20
+      ]
+    ],
+    "grid_spur_time": 0.5,
+    "machine_capacity": 2,
+    "node_headway": 0.0,
+    "transport_scale": 7.241917502787068
+  },
+  "_source": {
+    "dataset": "Lyu et al. (2019) IEEE Access 7, doi:10.1109/ACCESS.2019.2919109, second set of computational experiments (Table 6/7, Figures 10-15)",
+    "encoding": "TUE-EE-ES/TJSP-toolset@db90a81258e5fa297980da32812eafeba43d3908",
+    "jobs_file": "database/raw/tjsp_toolset/data/benchmarks/lyu2019/jobs/6machines/7.data",
+    "layout_file": "database/raw/tjsp_toolset/data/benchmarks/lyu2019/layouts/6machines/4.data",
+    "problem": 7,
+    "layout": 4,
+    "tier": "stress",
+    "header_machines": 6,
+    "kept": "jobs, operations, eligible machines, processing times, layout topology, fleet size",
+    "added": "unit grid edges (van Os convention), 0.5 spurs to machines and stores, node capacities, whole-corridor interlock; corridor times scaled to T̄t/T̄p≈4.0, c=2, h=0"
+  },
+  "_features": {
+    "Tt_over_Tp": 3.8664,
+    "heterogeneity": 0.0383,
+    "flexibility": 0.2281,
+    "NA_over_NM": 0.8333,
+    "num_jobs": 7,
+    "num_machines": 6,
+    "num_agvs": 5,
+    "num_real_ops": 19,
+    "num_nodes": 33,
+    "num_corridors": 46,
+    "funnel_share": 0.1,
+    "lu_min_cut": 1,
+    "lu_cut_corridors": [
+      "g1|v0"
+    ],
+    "far_group_cut": 1,
+    "corridors_per_node": 1.3939,
+    "job_chain": 141.0,
+    "machine_load": 27.1667,
+    "lu_cut": 24.5,
+    "lower_bound": 141.0,
+    "target_heterogeneity": null,
+    "target_flexibility": null,
+    "congestion_tag": "lyu-stress"
+  }
+}

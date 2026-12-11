@@ -1,0 +1,1043 @@
+% AI-Modify: source=paper03_CN.tex; copied=2026-12-02; protocol=论文打磨执行手册（可执行版 v3）
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,bibtex,manuscript')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-manuscript.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[manuscript,screen,review]{acmart}
+% Chinese body (compile with XeLaTeX / LuaLaTeX)
+\usepackage[UTF8,scheme=plain]{ctex}
+
+
+\usepackage{algorithm}
+% Use algorithmicx + algpseudocode: provides \Require, \Ensure, \State, and \Comment
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+% Provide compatibility shims for uppercase macros used in the document
+% Some authors use \REQUIRE/\ENSURE/\UPON/\ENDUPON (uppercase) — map them to algpseudocode
+\providecommand{\REQUIRE}[1]{\Require{#1}}
+\providecommand{\ENSURE}[1]{\Ensure{#1}}
+% \UPON{<cond>} will render as a bold 'Upon <cond>' state line inside algorithmic blocks
+\providecommand{\UPON}[1]{\State\textbf{Upon}~#1}
+\providecommand{\ENDUPON}{}
+\providecommand{\Upon}[1]{\State\textbf{Upon}~#1}
+\providecommand{\EndUpon}{}
+% Provide uppercase aliases commonly used in algorithm blocks
+\providecommand{\STATE}{\State}
+\providecommand{\COMMENT}[1]{\Comment{#1}}
+% Map common uppercase algorithmic keywords to algorithmicx/algpseudocode commands
+\providecommand{\IF}{\If}
+\providecommand{\ELSE}{\Else}
+\providecommand{\ELSIF}{\ElsIf}
+\providecommand{\ENDIF}{\EndIf}
+\providecommand{\FOR}{\For}
+\providecommand{\ENDFOR}{\EndFor}
+\providecommand{\WHILE}{\While}
+\providecommand{\ENDWHILE}{\EndWhile}
+\providecommand{\RETURN}{\State\textbf{return}~}
+\usepackage{tikz}
+% Load common tikz libraries used in figures (positioning provides the "of" syntax)
+\usetikzlibrary{positioning,arrows.meta,calc,shapes,shadows}
+% color support for \textcolor used inside algorithms
+\usepackage{xcolor}
+% Math packages required for \text and bold symbols inside math
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{adjustbox}
+% Define common math operators used in the document
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\usepackage{multirow}
+\usepackage{booktabs}
+% Enable list customization (leftmargin, itemsep, etc.) used in the document
+\usepackage{enumitem}
+\newlength{\tblwidth}
+\setlength{\tblwidth}{\linewidth}
+% Ensure header height is sufficient for fancyhdr
+\setlength{\headheight}{20.48303pt}
+% theorem environments used in the document
+\usepackage{amsthm}
+\newtheorem{theorem}{定理}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\newtheorem{proposition}{命题}
+\newtheorem{problem}{问题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{remark}{注}
+
+\newenvironment{tablenotes}{%
+    \par\footnotesize
+    \begin{list}{}{% 
+        \setlength{\leftmargin}{1.5em}%
+        \setlength{\labelsep}{0.5em}%
+        \setlength{\itemsep}{0pt}%
+        \setlength{\parsep}{0pt}%
+    }%
+}{%
+    \end{list}%
+}
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{none}
+\copyrightyear{2026}
+\acmYear{2026}
+% \acmDOI{XXXXXXX.XXXXXXX}
+
+%% These commands are for a PROCEEDINGS abstract or paper.
+%%  \acmConference[Conference acronym 'XX]{Make sure to enter the correct
+%% 	conference title from your rights confirmation email}{June 03--05,
+%% 	2018}{Woodstock, NY}
+
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+%%\acmISBN{978-1-4503-XXXX-X/2018/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%
+\renewcommand{\tablename}{表}
+\renewcommand{\proofname}{证明}
+\floatname{algorithm}{算法}
+
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+% acmart 在 \begin{document} 时把图名固定为 Fig.，须在此之后覆盖
+\captionsetup[figure]{name={图}}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Qi Yu}
+%%\authornote{.}
+%%\authornotemark[1]
+\email{230240012@seu.edu.cn}
+%%\orcid{1234-5678-9012}
+\affiliation{%
+	\institution{School of Cyber Science and Engineering, Southeast University}
+	\city{Nanjing}
+	\state{Jiangsu}
+	\country{PR China}
+}
+
+
+\author{Wei Li}
+%%\orcid{1234-5678-9012}
+\email{xchlw@seu.edu.cn}
+\authornote{corresponding author}
+%%\authornotemark[1]
+\affiliation{%
+	\institution{School of Computer Science and Engineering, Southeast University}
+	\city{Nanjing}
+	\state{Jiangsu}
+	\country{PR China}
+}
+
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+
+%%\renewcommand{\shortauthors}{Yu et al.}
+
+\title{基于耦合互证与可问责沉默的被劫持设备任务状态伪造检测}
+\subtitle{Detecting Task-State Falsification by Compromised Devices via Coupled Corroboration and Accountable Silence}
+
+\renewcommand{\shortauthors}{Yu and Li}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10003006.10003013</concept_id>
+  <concept_desc>Security and privacy~Intrusion detection systems</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010583.10010662.10010674</concept_id>
+  <concept_desc>Hardware~Safety critical systems</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003033.10003083.10003095</concept_id>
+  <concept_desc>Networks~Cyber-physical networks</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Intrusion detection systems}
+\ccsdesc[300]{Hardware~Safety critical systems}
+\ccsdesc[300]{Networks~Cyber-physical networks}
+
+\begin{abstract}
+被劫持的现场设备可以如实上报物理量，而仅伪造离散的任务状态；此类伪造不产生物理残差，因而残差检测、过程一致性检验与虚假数据注入检测等以单一观测者为前提的方法，在原理上即无法将其检出（看门狗只能发现完全沉默，无法判别内容真伪）。
+已有文献指出了事件触发通信下的沉默攻击面；见证式位置证明多按地理邻居选取见证者，工业心跳机制则仅表征通信活性。现有工作仍缺少两项能力：一是借助任务耦合的对端设备否证完成类虚假声明，二是在不依赖共识分歧的前提下对沉默行为作出确定性归责。
+本文提出两条互补的检测通道：在任务图导出的小规模见证集上进行耦合互证，以及由哈希链与调度器签名回执锚定的可问责沉默（accountable silence，即将设备``停止上报''这一行为本身变为可确定性归因的事件）。若交接的对端设备诚实、具备到料与取件传感且未与声明方串谋，两通道合用后攻击策略 P1--P3 均不存在可行的获胜分支；在缺乏对端设备的覆盖缺口上，维持心跳的 P3 仍可规避检测；一跳串谋（P4）仅延迟判定时刻。
+串谋代价由互证超图上前向可达闭包的基数量化（中位数为 5，最坏情形为 1）；沉默通道的检测时延上界不受派发排队影响，心跳间隔据此由危害模型导出的时间预算反向求解，并给出最小心跳带宽的闭式解（运动危害仅用于校准预算量级）。
+在 Fischertechnik Trier 工业物联网事件日志上的实验表明：在协议其余部分不变、仅替换见证选取策略时，空间邻居策略只恢复约 51\% 的检出率（10 个种子）；对于伪报完成且维持心跳的 P3，仅耦合互证有效；在 $n{=}28$ 的对照规模下，最严格预算口径下的心跳带宽约为 7.7\,KB/s，约为 5\,Hz PBFT 正常路径带宽的 $1/131$。
+\end{abstract}
+
+\keywords{任务状态伪造, 耦合互证, 可问责沉默, 哈希链, 工业调度, 被劫持设备, 带宽--安全裕度权衡}
+
+\maketitle
+
+%=============================================================================
+\section{引言}
+\label{sec:introduction}
+
+\subsection{研究背景与动机}
+
+工业生产调度系统由中央调度器与一组异构现场设备构成：设备执行下行命令并上报上行状态，派工决策依赖调度器维护的\textbf{任务状态视图}。
+因此，攻击面在于污染该视图以诱导调度器派工，而非攻破设备的连续控制回路。
+被劫持设备可以如实上报位置与运动学量，仅将``完成''、``可用''等离散结果位篡改为真——此类\textbf{任务状态伪造}不产生物理残差，残差类虚假数据注入（false data injection, FDI）检测、数字孪生 KPI 异常检测与单观测者的计划一致性检验对其均在原理上失效。
+
+下面五点刻画了这一问题的结构：第一点解释伪造为何对单观测者不可见，其余四点给出可被检测机制利用、而攻击者难以同时伪造的结构。
+其一，离散任务状态可在不产生物理残差的情况下被伪造，单观测者可见的字段甚至能够与良性样本逐字段一致。
+其二，任务交接是由双方共同参与的物理事件：交付是否真实发生，其证据存在于诚实对端设备的到料、取件等本地传感中，攻击者无法控制。
+其三，合格见证者由任务图而非无线拓扑决定，在任务下发时即已确定，且规模很小（Trier 数据集上按活动计中位数为 1、最大值为 4）。
+其四，在事件触发语义下，``未收到完成消息''可被调度器按预测继续推进，沉默本身因而不产生代价——除非原像缺失被预先承诺为可归因事件（该承诺仅约束会话在线状态，不涉及结果位的真伪）。
+其五，互证的待决（pending）状态由下行命令打开，而非由完成声明打开；伪造的任务状态若要维持到物料被消耗，攻击者须控制任务链上的整个前向可达闭包。
+
+\subsection{与已有工作的差距}
+
+单观测者残差与 FDI 方向的工作假定伪造必然扰动连续物理量~\cite{ditof2024,dtmpc2025}；PeerReview 明确指出其无法对``应发送而未发送''作确定性归责~\cite{peerreview2007}；Polygraph 与 ABC 的归责以共识分歧已经发生为前提~\cite{polygraph2021,abc2023}；TESLA 声明其不提供不可否认性~\cite{tesla2001,rfc4082}；IEC 61850 GOOSE 心跳仅表征通信活性；COLAW 与 Vouch+ 等位置证明按地理邻居选取见证者~\cite{colaw2020,vouch2019}；DIAT 等方案依赖 TEE 与软件完整性度量~\cite{diat2019}。
+现有工作尚未解决的问题是：如何借助任务耦合的对端设备否证离散的完成声明，以及如何在不依赖共识分歧的前提下对沉默行为作出归责。
+
+\subsection{本文方法}
+
+考虑 AGV--机械臂车间场景：调度器命令 AGV-7 将工件运送至机械臂 R3 完成交接。
+AGV-7 已被劫持，其目标是伪报``任务已完成、当前空闲''，以持续获取派工。
+攻击者可选的策略共四类：（P1）伪报完成且不维持心跳；（P2）完全沉默，即不再发送任何上行消息；（P3）伪报完成但按时披露心跳原像；（P4）与下一跳对端设备串谋（collusion），使其为伪造的交接提供虚假确认。
+针对上述四类策略，本文设计两条互补的检测通道：耦合互证处理完成类声明，可问责沉默处理心跳原像。
+两条通道各自存在对方无法覆盖的缺口：仅使用沉默通道无法检出按时披露原像的伪报（P3）；仅使用互证通道虽可借助命令开启的互证窗口，对存在对端设备的沉默作超时检出，但其时延受派发排队支配（数十至数百秒），无法给出无条件的安全时延上界。
+两者合用后，若接手工件的对端设备诚实、具备到料与取件传感且已被派发，则 P1--P3 均不存在可行的获胜分支（命题~\ref{prop:p13}）：伪报被对端设备否证，沉默因原像缺失而在秒级内被判定；按时披露原像但仍伪报完成（P3）只能由耦合互证检出。
+在缺乏对端设备的覆盖缺口上互证通道失效，若 P3 同时维持心跳，则该分支仍可规避检测（第~\ref{sec:covdesign}~节）。
+一跳串谋（P4）仅延迟判定时刻，其代价由前向可达闭包的基数 $k$ 度量。
+本文以该场景阐明威胁模型；实验则在 Fischertechnik Trier 日志上实例化同一组形式化对象（该日志不含 AGV 与通信层数据，心跳与危害预算参数的来源另行标注）。
+图~\ref{fig:attack-tree} 概括了上述四类攻击策略及其对应的检出通道。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_attack_tree_CN.pdf}
+  \Description{Attacker decision tree with branches P1--P4 and detecting mechanisms.}
+  \caption{攻击者决策树（P1--P4）。存在诚实且具备传感的对端设备时，两通道合用后 P1--P3 均无可行的获胜分支（命题~\ref{prop:p13}）；在覆盖缺口上 P3 仍可规避检测；P4 仅延迟判定时刻。}
+  \label{fig:attack-tree}
+\end{figure}
+
+\subsection{主要结果}
+
+实验在 Fischertechnik Trier 工业物联网事件日志上进行（第~\ref{sec:setup}~节），主要发现有三点。
+见证选取：协议其余部分不变、仅替换见证选取策略时，10 个种子上本文的 P1 检出率均为 1.000，空间邻居策略为 $0.512\pm0.024$（第~\ref{sec:tier2}~节）。
+通道必要性：维持心跳的 P3 只能由耦合互证检出，单独使用沉默通道时检出率为 0（第~\ref{sec:ablation}~节）。
+带宽：在 $n{=}28$ 的对照规模下，最严格预算口径的心跳带宽为 7\,675\,B/s，约为 5\,Hz PBFT 正常路径带宽的 $1/131$（第~\ref{sec:tier34}~节）。
+
+\subsection{贡献}
+
+问题设定（无残差的任务状态伪造）用于界定研究范围，不单独计为技术贡献。本文的技术贡献有三点：
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{耦合互证的见证选取原则与串谋界。} 见证集由任务图诱导的互证超图导出；替换为空间邻居策略后检出率降至约一半，见证集规模反而多出 $34\%$，说明性能增量来自选取原则本身，而非仅仅``引入了见证者''；串谋代价以前向可达闭包的基数 $k$ 度量（定义~\ref{def:closure}）。
+  \item \textbf{可问责沉默。} 以一次签名锚定的哈希链与有界心跳相结合，并以调度器签名回执固定披露时刻，将原像缺失转化为不依赖共识分歧、可由第三方验证的确定性归因（命题~\ref{prop:nr}；所归责的是``应披露而未披露''，而非``结果位为真''）。
+  \item \textbf{带宽--安全裕度权衡。} 推导链条为：危害模型 $\to$ 时间预算 $\to$ 可行的 $(r,T_{\mathrm{hb}})$ $\to$ 带宽下界；定理~\ref{thm:bw} 给出最小心跳带宽的闭式解，且最优点恒在安全约束的边界上；该定理仅衔接沉默通道的无条件时延上界 $r\,T_{\mathrm{hb}}+\varepsilon$。运动碰撞危害仅用于校准预算量级，主要安全论断仍是调度损害下的可检测性。
+\end{enumerate}
+非对称密码开销的控制（高频路径使用 MAC 与哈希链，设备只在会话注册时签名，调度器回执可按槽批量签名）属于工程实现层面的附带结果，不作为主要创新点。
+
+本文余下部分安排如下：第~\ref{sec:related}~节界定相关工作的范围；第~\ref{sec:model}~节给出问题描述、威胁模型与覆盖矩阵；第~\ref{sec:method}~节描述方法（含串谋界与带宽定理）；第~\ref{sec:eval}~节报告实验结果；第~\ref{sec:conclusion}~节给出结论、局限与未来工作。
+
+%=============================================================================
+\section{相关工作}
+\label{sec:related}
+
+\subsection{事件触发通信与沉默攻击面}
+
+在 PISTIS 等事件触发的实时拜占庭协议中，``事件''指消息到达与连通性变化~\cite{pistis2021}；控制论方向的工作则以连续状态偏差超过阈值作为触发条件~\cite{tac2025el,hdetm2024}。
+工业领域的轻量 PBFT 工作多致力于压缩单轮消息数 $M$ 与协议阶段数~\cite{ccgridw2023pbft,sensors2024aloha}，而共识频率 $R$ 仍由外部周期决定。
+本文所指的事件位于工艺与任务语义层，不将``事件触发结合拜占庭容错''或降低共识频率 $R$ 作为创新点。
+PISTIS 并不以任务语义事件作为输入，不宜作为本数据集上的数值基线；因此，协议其余部分保持一致的对照实验改由见证选取策略族（第~\ref{sec:tier2}~节）实现。
+
+已有文献提出并分析了利用触发机制本身的非触发型恶意行为（non-triggering misbehavior）~\cite{nontrigger2022}：受损智能体虽已偏离期望状态，却不产生触发事件；相关工作亦在事件触发框架内开展抗欺骗控制器综合~\cite{asjc2023contain,ijrnc2023deception}。
+上述工作的目标分别是攻击影响分析与抗攻击控制器综合，不涉及对单段沉默是否合法的判定。
+非触发型恶意行为由上述文献提出；本文的贡献在于离散任务调度语境下的运行时检出与归责。
+
+\subsection{可问责性、哈希链与工业心跳}
+
+PeerReview 提供通用的可问责层，但其明确指出无法对``应发送而未发送''作确定性揭发~\cite{peerreview2007}。
+Polygraph 与 ABC 在分歧已经发生时输出不可反驳的证据~\cite{polygraph2021,abc2023}。
+TESLA 采用延迟密钥披露实现源认证，但声明不提供不可否认性~\cite{tesla2001,rfc4082}；后续的 Inf-TESLA 等工作仍沿用同一原语边界~\cite{inftesla2022}。
+IEC~61850 GOOSE 以 MaxTime 周期重传与 timeAllowedToLive（TAL）表征通信活性，其原生报文不含密码学认证，Silveira 等人的系统综述指出其易受重放与伪装攻击~\cite{goose2023}；心跳丢失仅触发失效安全（fail-safe）动作。
+US-AID 等设备在场证明所证明的是设备的物理在场~\cite{usaid}；本文沉默通道所证明的是会话仍然在线（原像按槽披露），并不证明任务状态处于可行域内。
+以单向函数链逆序披露节点作一次性凭证是经典构造；Yang 等人将其用于信息物理系统的设备在线证明（proof of aliveness），验证方在容忍时间内收不到有效证明即判定设备失活~\cite{yang2024poa}。
+这类方案证明设备仍在运行，验证在设备与验证方之间完成。
+本文的增量在于：把槽号、截止时刻与调度器签名回执绑定到链元素上，使``应披露而未披露''成为可由第三方核验的可归因事件（命题~\ref{prop:nr}），且不以共识分歧已经发生为前提。
+
+\subsection{见证选取与任务状态伪造}
+
+DIAT 等方案依赖 TEE 与软件完整性度量~\cite{diat2019}；COLAW 与 Vouch+ 由地理邻居为位置作见证~\cite{colaw2020,vouch2019}；车联网误行为检测同样以多源数据交叉验证（如协同感知）作为主要手段~\cite{mbd2023}；DiToF 利用数字孪生偏差的相关性对 FDI 作分类~\cite{ditof2024}。
+本文的见证者是任务耦合的物理对端设备，见证内容是离散状态迁移是否真实发生；见证集由任务图预先确定，串谋代价由前向可达闭包的基数量化。
+
+AGV 数字孪生 KPI 检测、基于 LSTM 孪生的模型预测控制与电网 FDI 检测等工作~\cite{dtmpc2025,agvkpi2022,fdi2024frontiers}的共同前提，是由单一观测者对连续物理量作残差检测；Bao 等人将事件触发机制与自动驾驶车辆的抗 FDI 路径跟踪相结合~\cite{etpf2024}，但其目标是控制补偿而非归责。
+如实上报位置、仅伪造任务状态的攻击不产生残差，上述方法族因而在原理上无法检出（单观测者方法对 P1/P3 的检出率为 0，第~\ref{sec:tier1}~节）。
+
+表~\ref{tab:rw} 汇总了上述各类方法的核心前提及其不适用的情形。
+
+\begin{table}[t]
+  \centering
+  \caption{相关工作定位（摘要）}
+  \label{tab:rw}
+  \begin{tabular}{@{}llp{0.38\columnwidth}@{}}
+    \toprule
+    方法类 & 核心前提 & 不适用的情形 \\
+    \midrule
+    残差 / FDI / 数字孪生 & 连续物理量出现异常 & 对无残差的任务伪造失效 \\
+    GOOSE 式心跳 & 通信活性 & 无身份绑定，不支持归责 \\
+    Polygraph / ABC & 共识分歧已发生 & 沉默而无分歧时不适用 \\
+    地理邻居见证 & 按无线拓扑选取见证者 & 非任务耦合，$|W|$ 不可预知 \\
+    \textbf{本文} & 任务图见证与原像心跳归责 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%=============================================================================
+\section{问题描述与威胁模型}
+\label{sec:model}
+
+\subsection{系统构成与形式化对象}
+\label{sec:sys}
+
+中央调度器 $S$ 与现场设备集 $\mathcal{D}=\{d_1,\dots,d_n\}$ 经工业网络互联。
+设备之间不进行自治协商：仅执行下行命令 $u$，并上报上行声明 $m$。
+$S$ 维护命令账本 $c$（记录已下发且未撤销的命令）；该账本是调度器本身已有的产物，不属于本文贡献。
+活动（即任务实例）记为 $a$；由工艺模型导出任务图 $G=(V,E)$，进而导出互证超图 $H$（其超边为跨设备类、同位置的交付--取件对），见证集 $W(a)$ 由 $H$ 唯一确定。
+互证窗口 $\Delta$ 须足以容纳派发排队时延；心跳间隔 $T_{\mathrm{hb}}$ 与触发判定所需的连续缺失槽数 $r$ 由安全时间预算反向求解确定。
+
+引导示例以 AGV 与机械臂的交接阐明语义，实验则以 Trier 数据集中的工位交接实例化同一组对象（表~\ref{tab:symbols}，图~\ref{fig:system}）；二者对应同一形式化系统，而非两套不同的系统。
+
+\begin{table}[t]
+  \centering
+  \caption{形式化对象及其 Trier 实例化}
+  \label{tab:symbols}
+  \begin{tabular}{@{}llp{0.42\columnwidth}@{}}
+    \toprule
+    符号 & 含义 & Trier 数据集上的实例化 \\
+    \midrule
+    $S$ & 调度器 & 日志中的派工时刻 \\
+    $\mathcal{D}$ & 设备实例 & \texttt{vgr\_1}、\texttt{hbw\_2}、\texttt{mm\_1} 等（共 15 个资源；带宽对照另取 $n{=}28$，见表~\ref{tab:params}） \\
+    $u$ & 下行命令 & \texttt{assigned} 字段、计划时长与起止位置 \\
+    $c$ & 命令账本 & 由派工字段重建（非本文贡献） \\
+    $a$ & 活动实例 & 合并后的活动记录 \\
+    $G,H$ & 任务图 / 互证超图 & 16 个 BPMN 模型；185 条见证边 \\
+    $W(a)$ & 见证集 & 按活动计（非空）中位数 1、均值 2.18、最大值 4 \\
+    $\Delta$ & 互证窗口 & 260\,s（排队时延 p95 ${\approx}218$\,s） \\
+    $T_{\mathrm{hb}},r$ & 心跳参数 & 由安全预算反向求解；检测回放口径为 $0.2$\,s / $9$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_system_CN.pdf}
+  \Description{Scheduler issues commands that open corroboration pending; devices send completion reports and heartbeat preimages; counterparts confirm or refute.}
+  \caption{系统构成与消息回环：下行命令打开互证待决项；完成类声明由耦合互证通道处理，心跳原像由可问责沉默通道处理。}
+  \label{fig:system}
+\end{figure}
+
+\subsection{消息回环}
+\label{sec:msg}
+
+下行 $S\!\to\!d$：命令 $u$ 一经入账即打开互证待决项——即使设备此后完全沉默，命令的下发时刻依然被记录在案。
+上行 $d\!\to\!S$ 的两类载荷分开处理：
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{任务完成类}（结果位、起止位置、时长）$\to$ 由耦合互证通道处理；
+  \item \textbf{心跳原像类}（槽 $k$ 对应的哈希链元素）$\to$ 由可问责沉默通道处理。
+\end{enumerate}
+在事件触发语义下，``未收到完成消息''并不等于``未下发命令''；看门狗可以发现``应上报而未上报''，却无法判别``已上报但内容为伪造''。
+
+\subsection{威胁模型}
+\label{sec:threat}
+
+\textbf{攻击者}为被劫持的现场设备 $d\in\mathcal{D}$，调度器 $S$ 本身不被攻破。
+攻击者\textbf{能够}：任意伪造或扣留上行声明；如实使用物理定位结果（因而不产生残差）；掌握过程模型以及发往本机的命令（命令账本对接收方可见）；与其他设备串谋；造成随机丢包或突发丢包（影响误报统计口径，但不改变判定语义）。
+攻击者\textbf{不能}：攻破 $S$（含其回执签名密钥）或篡改命令账本；在物理世界中制造未发生的交接，使诚实对端设备``观测到''该事件；伪造其他设备的哈希链原像或承诺根；在松散时间同步成立的前提下否认槽截止时刻的判定结果。
+
+\textbf{攻击目标}是使 $S$ 的任务状态视图与物理现实脱节（伪报完成或空闲、造成下游工位饥饿等）。本文考虑的主要危害是调度损害；运动碰撞仅用于校准危害预算的量级。
+
+\textbf{根本的非对称性在于：}攻击者可以控制上行声明的内容及是否发送，但无法控制物理交接是否真实发生，也无法控制其他设备的原像披露与 $S$ 侧的证据归档。
+
+\begin{assumption}[显式假设]
+系统满足松散时间同步（同步误差计入时钟偏移上界 $\varepsilon$）；参与交接的设备默认具备到料、取件一类的本地传感能力（覆盖矩阵与第一档实验的互证列均按此口径统计）；``缺乏传感能力''与``缺乏对端设备''是两类不同的覆盖缺口（第~\ref{sec:corr}~节）；诚实对端设备对未到达的工件如实否证（实验中按物理后果生成，第~\ref{sec:setup}~节）；不假设可信执行环境（TEE）；发往本机的命令默认对该设备可见，即不考虑更弱的攻击者知识等级。
+\end{assumption}
+
+\subsection{攻击类型与检测通道覆盖矩阵}
+\label{sec:coverage}
+
+表~\ref{tab:coverage} 同时给出威胁分类、方法必要性论证与消融实验的设计依据。
+表中数值来自 Trier 数据集上的注入实验，注入方式与统计口径见第~\ref{sec:setup}~节（互证窗口 $\Delta{=}260$\,s）。
+各行的分母不同：P1/P3/P4 仅从存在实测对端设备的活动中抽取（分别为 363 / 363 / 375 条），因此合用通道的 DR${=}1.000$ 是条件检出率，而非系统覆盖率；P2 从全部活动中抽取（527 条），故仅互证通道的 DR 为 $0.746$（种子 42）。
+互证列默认对端设备具备显式否证能力（即具备到料、取件传感）；不具备该传感能力时的统计口径见第~\ref{sec:corr}~节，不应与本表的 $1.000/54.6$ 混用。
+表中沉默通道的时延采用检测回放口径 $r{=}9,\,T_{\mathrm{hb}}{=}0.2$\,s（中位数约 1.8\,s），该口径只满足突发丢包下的误报预算，不满足运动危害对应的 $0.60$\,s 检测预算；若需满足该预算，应改用表~\ref{tab:budget} 中最严格的参数点 $(r,T_{\mathrm{hb}})=(10,0.058\,\mathrm{s})$。
+第~\ref{sec:bw}~节的预算求解给出另一组可行的 $(r,T_{\mathrm{hb}})$，两组口径不可混用。
+表~\ref{tab:coverage} 及其解读见第~\ref{sec:ablation}~节。
+
+%=============================================================================
+\section{耦合互证与可问责沉默}
+\label{sec:method}
+
+\subsection{框架总览}
+\label{sec:arch}
+
+本文方法（TESSERA）由七个功能模块组成：M1 数据接入模块重建活动与命令账本；M2 任务图模块导出 $G\!\to\!H$ 与见证集 $W(a)$；M3 耦合互证模块执行在线互证；M4 可问责沉默模块负责承诺根管理、密码校验与心跳判定；M5 覆盖分析模块统计覆盖率与缺乏对端设备的区间；M6 串谋分析模块计算前向可达闭包；M7 预算求解模块求解可行的 $(r,T_{\mathrm{hb}})$。
+其中 M1--M2--M5--M6--M7 离线执行；设备注册时以一次数字签名锚定哈希链承诺根。
+在线阶段：命令打开待决项；完成类声明由 M3 处理，心跳槽由 M4 处理；任一通道告警即冻结相关派工。
+各基线方法与攻击注入器仅用于评估，不参与在线运行路径。
+总体数据流见图~\ref{fig:architecture}。
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig/fig_architecture_CN.pdf}
+  \Description{Offline modules M1--M7 and online corroboration parallel silence pipeline.}
+  \caption{方法总体框架（M1--M7）。离线阶段导出见证集与参数 $(r,T_{\mathrm{hb}})$；在线阶段 M3 与 M4 并行运行、合用判定。}
+  \label{fig:architecture}
+\end{figure*}
+
+\subsection{耦合互证}
+\label{sec:corr}
+
+由 BPMN 模型导出任务图 $G$：每个服务任务的 HTTP 连接器地址给出（设备，操作，起点，终点），原地操作的起止位置取设备的固定位置。
+若同一模型中活动 $b$ 可由 $a$ 到达、二者属于不同设备类、且 $a$ 的交付位置与 $b$ 的取件位置相同（分拣机各出口位置视为同一别名类），则该交付--取件对构成互证超图 $H$ 的一条超边；同一设备类的连续操作没有独立的第二方传感证据，不互证。
+活动 $a$ 的见证集定义为
+\[
+  W(a)=\{d'\in\mathcal{D}: d'\text{ 与 }a\text{ 在 }H\text{ 上物理耦合}\}.
+\]
+在 Trier 数据集上共有 185 条见证边；按活动计，非空见证集的规模 $|W(a)|$ 中位数为 1、均值为 2.18、最大值为 4（按（设备类，操作）计，一种交付最多对应 6 种消费方操作）。
+协议采用双截止时刻：看门狗截止时刻（自命令下发时刻起算）与互证截止时刻（对端设备确认窗口的终点），时序见图~\ref{fig:protocol}，判定过程见算法~\ref{alg:corr}。
+判定结果为确认、显式否证或逾窗未决三者之一，相关证据连同调度器签名归档，可交第三方验证（与命题~\ref{prop:nr} 的回执同一机制）。
+主表口径假定对端设备具备显式否证能力：种子 42 下 P1/P3 中有 $361/363$ 条判定在取件时刻即已产生（10 个种子为 $0.993\pm0.003$），时延中位数为 $54.6$\,s，远早于窗口到期。
+互证匹配遵循两条规则：日志未记录取件位置时，只有 $H$ 上消费该交付的操作才按设备固定位置补全；否证引用调度器为目标交付下发的取件命令，不按位置配对。
+首轮实验未采用这两条规则：P1 检出率在 10 个种子上为 $0.998\pm0.003$，取件时刻即否证的比例为 $0.963$；种子 42 下 16 条否证错配，其中 13 条记到良性声明上，而汇总误报率不受影响，看不出这一错误。
+采用后 P1 在 30 次运行中均为 $1.000$，良性流结果不变。
+若对端设备不具备到料、取件传感（棕地改造场景），则只能等待窗口超时，此时 P1 的检出率降至 $0.860$（$312/363$），时延中位数约为 $365$\,s。
+可见传感覆盖度只影响互证时延，不改变见证选取原则。
+协议其余部分与见证选取相互独立，因此第二档只替换见证选取策略即可作对照，性能差异可归因于选取原则（第~\ref{sec:eval}~节）。
+
+互证时延受派发排队支配（本日志的排队时延 p95 约为 218\,s，故 $\Delta$ 取 260\,s），因而该通道只能给出条件上界，其条件是对端设备已被派发；该上界不可代入功能安全时间预算。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_protocol_CN.pdf}
+  \Description{Timeline of command-opened dual deadlines and heartbeat preimage slots.}
+  \caption{协议时序：下行命令打开带双截止时刻的互证窗口；心跳槽与调度队列相互解耦。}
+  \label{fig:protocol}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{耦合互证（调度器侧）}
+\label{alg:corr}
+\begin{algorithmic}[1]
+\Require 命令账本 $c$，互证超图 $H$，互证窗口 $\Delta$
+\Upon{收到下行派工 $u$ 并写入 $c$}
+  \State 打开待决项 pending$(u)$；$W\!\leftarrow\!W(u)$；设定双截止时刻 $t_{\mathrm{wd}},t_{\mathrm{corr}}$
+\EndUpon
+\Upon{收到完成声明 $m$，或对端设备的确认或否证}
+  \If{对端设备 $d'\!\in\!W$ 给出显式否证}
+    \State 归档为 \textsc{Refuted}；冻结相关派工
+  \ElsIf{在 $t_{\mathrm{corr}}$ 前收齐确认}
+    \State 归档为 \textsc{Confirmed}
+  \ElsIf{已超过 $t_{\mathrm{wd}}$ 或 $t_{\mathrm{corr}}$ 且声明已到达}
+    \State 归档为 \textsc{Expired}（误报率分母仅统计此类）
+  \EndIf
+\EndUpon
+\Upon{已超过 $t_{\mathrm{wd}}$ 且未收到完成声明}
+  \State 归档为看门狗超时（计入 P2 检出；不计入互证误报率分母）
+\EndUpon
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{可问责沉默}
+\label{sec:silence}
+
+本文所称``沉默''，指设备在应当披露心跳原像的槽上持续不发送上行消息；由链路故障引起的偶发丢包，则通过连续缺失阈值 $r$ 与误报预算加以区分。
+
+设备以 Ed25519 签名注册承诺根 $R_d$，其绑定内容为 $\langle\mathrm{id},\,\mathrm{session},\,h_0,\,N,\,t_0,\,T_{\mathrm{hb}}\rangle$（其中 $t_0$ 与 $T_{\mathrm{hb}}$ 纳入签名范围，以防止设备事后修改心跳间隔而否认槽缺失）；哈希链满足 $h_k=\mathsf{H}(h_{k+1})$，槽号与链元素一一对应，且协议拒绝提前披露 $h_{k+1}$（否则可由其推出 $h_k$，相当于为未来的沉默预先取得凭证）。
+链元素截断为 16\,B（$\lambda{=}128$ 位）；链长 $N$ 等于一个会话内的心跳槽数，链耗尽前设备须以新的 session 重新签名注册，由于域分离标签含 session，不同会话的原像不能互用。
+设备须在槽 $k$ 的截止时刻之前披露原像 $h_k$，其语义为``该设备在槽 $k$ 时刻仍维持本会话''（该凭证仅表示在线状态，不编码任务状态；见算法~\ref{alg:silence}）。
+若连续 $r$ 个槽的原像缺失，即可确定性地判定为沉默。
+完成类声明的真伪由耦合互证判定；原像仅证明消息来源，不证明结果位为真。
+与 TESLA 的关键差别在于：链上原像直接作为一次性在线凭证使用，而非作为披露后即失效的 MAC 密钥。
+
+\begin{algorithm}[t]
+\caption{可问责沉默（调度器侧）}
+\label{alg:silence}
+\begin{algorithmic}[1]
+\Require 已注册的承诺根 $R_d$，心跳间隔 $T_{\mathrm{hb}}$，判定阈值 $r$，时钟偏移上界 $\varepsilon$
+\State 槽 $k$ 的截止时刻 $t_k^\star \leftarrow t_0 + k T_{\mathrm{hb}}+\varepsilon$
+\Upon{到达时刻 $t_k^\star$}
+  \If{已收到通过 $R_d$ 验证的原像 $h_k$}
+    \State 重置缺失计数
+  \Else
+    \State 缺失计数 ${+}\!1$；若其 $\ge r$，则判定为可问责沉默并冻结派工
+  \EndIf
+\EndUpon
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[原像披露的不可否认性]
+\label{prop:nr}
+设（i）$R_d$ 由设备私钥对 $\langle\mathrm{id},\,\mathrm{session},\,h_0,\,N,\,t_0,\,T_{\mathrm{hb}}\rangle$ 签名锚定；（ii）槽号与链元素一一绑定，且协议拒绝提前披露；（iii）调度器对每个在截止时刻 $t_k^\star$ 前到达并通过验证的原像签发回执 $\rho_k=\mathrm{Sign}_{sk_S}(\langle\mathrm{id},\,\mathrm{session},\,k,\,h_k,\,t\rangle)$，其中 $t$ 为调度器时钟上的接收时刻。
+将 $\mathsf{H}$ 建模为随机预言机，敌手至多查询 $q$ 次。则（1）任何持有 $(R_d,h_k,\rho_k)$ 的第三方均可验证``$d$ 在 $t_k^\star$ 前披露了槽 $k$ 的原像''（不可否认的是原像来源与披露时刻，而非任务状态为真）；（2）不持有链种子的敌手使伪造原像通过验证的概率至多为 $q(N{+}1)/2^{\lambda}$ 加上伪造 Ed25519 签名的优势；（3）设备本身无法为没有回执的槽事后证明按时披露，除非伪造调度器签名。
+\end{proposition}
+\begin{proof}
+\textbf{构造。}
+记 $\mathsf{H}:\{0,1\}^\ast\to\{0,1\}^\lambda$（实现为截断至 $\lambda{=}128$ 位的 SHA-256，域分离标签 $\mathsf{tessera}|\mathrm{id}|\mathrm{session}$ 参与每一步哈希）。
+设备 $d$ 抽取随机种子 $h_N$，令 $h_k=\mathsf{H}(h_{k+1})$ 直至承诺根 $h_0$，再计算
+$\sigma\leftarrow\mathrm{Sign}_{sk}(\langle\mathrm{id},\,\mathrm{session},\,h_0,\,N,\,t_0,\,T_{\mathrm{hb}}\rangle)$，
+并以 $R_d=(h_0,\sigma)$ 完成注册。
+槽 $k$ 的合法凭证是满足 $\mathsf{H}^{(k)}(h_k)=h_0$ 的 $h_k$；验证者拒绝在槽 $k$ 尚未截止时到达的 $h_{k'}$（$k'>k$）。
+
+\textbf{验证过程。}
+第三方检查三项：（a）$\sigma$ 在设备公钥下对绑定内容验证通过；（b）带域分离的 $\mathsf{H}^{(k)}(h_k)=h_0$ 成立；（c）$\rho_k$ 在调度器公钥 $pk_S$ 下验证通过，且其中 $t\le t_0+k T_{\mathrm{hb}}+\varepsilon$。
+三项只用到公开量，故证据可转移；$S$ 不被攻破（第~\ref{sec:threat}~节），故（c）中的接收时刻可信，结论（1）成立。
+
+\textbf{伪造游戏。}
+敌手 $\mathcal{A}$ 不持有种子与私钥 $sk$，但可自适应地观察截止时刻之前的合法披露 $\{h_j\}_{j<k}$，并输出 $(k^\star,h^\star)$。
+若该输出通过（a）（b），且 $h^\star$ 并非 $d$ 在槽 $k^\star$ 的合法原像，则 $\mathcal{A}$ 获胜。
+
+\emph{类型 I（原像）。}
+绑定字段与 $R_d$ 一致。
+截止前 $h_{k^\star}$ 尚未披露，敌手看不到它，因此获胜所需的不是第二原像，而是给出一个经若干步 $\mathsf{H}$ 落到链值上的输入。
+随机预言机对每个新查询独立均匀地返回 $\lambda$ 位输出，一次查询命中链上 $N{+}1$ 个值之一的概率至多 $(N{+}1)/2^{\lambda}$，对 $q$ 次查询取联合界即得 $q(N{+}1)/2^{\lambda}$。
+已披露的 $h_j$（$j<k^\star$）无法前向推出 $h_{k^\star}$，而提前披露 $h_{k^\star+1}$ 会被协议拒绝。
+
+\emph{类型 II（篡改绑定）。}
+$\mathcal{A}$ 输出对应另一身份、或另一组 $(N,t_0,T_{\mathrm{hb}})$ 的承诺根并使（a）通过，即给出了对 Ed25519 的 EUF-CMA 伪造。
+两类合起来即得结论（2）。
+
+\emph{类型 III（设备自身否认）。}
+被劫持设备持有整条链，哈希假设约束不了它：它可以在截止后才披露 $h_k$，或声称披露在途中丢失。
+但（c）要求接收时刻不晚于 $t_k^\star$ 的调度器回执；没有回执即没有按时披露的证据，伪造回执即伪造调度器签名，得结论（3）。
+
+若把槽号也纳入域分离标签，每次查询只对应一个目标值，上界降为 $q/2^{\lambda}$；本实现未纳入。
+与 TESLA~\cite{tesla2001,rfc4082} 的差别在于：TESLA 将链元素用作 MAC 密钥，密钥披露后任何人均可重算 MAC；而此处的凭证本身即为原像，其披露不会产生可用于冒充消息源的对称密钥。
+\end{proof}
+
+由于心跳与调度队列相互解耦，$T_{\mathrm{detect}}\le r\,T_{\mathrm{hb}}+\varepsilon$ 是无条件上界（在检测回放口径下，时延中位数约为 1.8\,s）；该上界即定理~\ref{thm:bw} 所使用的时延约束。
+
+\subsection{两通道的合用与归因}
+\label{sec:compose}
+
+\begin{proposition}[两通道合用下 P1--P3 的检出]
+\label{prop:p13}
+设攻击者满足第~\ref{sec:threat}~节的威胁模型，被伪造的活动 $a$ 满足：（i）$W(a)\neq\emptyset$，实际接手该工件的对端设备 $d'\in W(a)$ 诚实且具备到料、取件传感；（ii）$d'$ 已被派发并执行取件；（iii）命题~\ref{prop:nr} 的条件成立；P2 的沉默持续不少于 $r$ 个槽。
+则 P1、P3 的伪报在 $d'$ 取件时被显式否证，P1、P2 在至多 $r\,T_{\mathrm{hb}}+\varepsilon$ 内被判定为可问责沉默；三者均不存在既不被否证、也不触发沉默判定的获胜分支。
+\end{proposition}
+\begin{proof}
+P1 与 P3 都在物理交付未发生时声明完成。
+由威胁模型，攻击者不能使诚实对端``观测到''未发生的交接；由（i）（ii），$d'$ 在取件时观测到工件缺失并发出否证，算法~\ref{alg:corr} 将其归档为 \textsc{Refuted}。
+该判定不依赖声明方是否披露原像，故对 P3 同样成立。
+P1 与 P2 都在至少 $r$ 个连续槽上不披露原像；由命题~\ref{prop:nr}，攻击者伪造原像的概率可忽略，也无法事后否认缺失，故算法~\ref{alg:silence} 在第 $r$ 个缺失槽的截止时刻作出判定，时延至多 $r\,T_{\mathrm{hb}}+\varepsilon$。
+（i）不成立时（覆盖缺口），维持心跳的 P3 两通道均不触发；$d'$ 与声明方串谋时（P4），否证改由前向可达闭包上的下一个诚实设备给出（定义~\ref{def:closure}）。
+\end{proof}
+
+仅使用互证通道时：对存在对端设备的 P2，仍可因命令所开启的互证窗口超时而被检出，但以全部活动为分母的 DR 仅为 $0.746$（种子 42；10 个种子为 $0.753\pm0.015$），时延中位数达数百秒，且无法代入无条件的安全时间预算。
+仅使用沉默通道时：P3 在按时披露原像的同时伪报完成，DR${=}0$——这直接说明耦合互证不可被替代。
+两者合用后，若交接在 $H$ 上存在对端设备、对端具备到料与取件传感且未与声明方串谋，则 P1--P3 均不存在可行的获胜分支（命题~\ref{prop:p13}）：P1/P2 的检测时延由沉默通道压缩至约 1.8\,s（检测回放口径，尚不满足运动危害对应的 $0.60$\,s）；P3 由耦合互证覆盖，其时延中位数 $54.6$\,s 来自互证检出，而非秒级的沉默判定界。
+P4 仅延迟判定时刻（表~\ref{tab:coverage}）；覆盖缺口上的情形见第~\ref{sec:covdesign}~节。
+两通道合用的第二个理由在于归因：沉默设备同时拒绝为上游设备提供确认，致使诚实上游的声明超时；沉默通道可直接判定出沉默设备，从而避免误冻结上游设备并对其重复核查（第~\ref{sec:ablation}~节给出 277/69 的实测结果）。
+
+\subsection{覆盖缺口与串谋界的设计含义}
+\label{sec:covdesign}
+
+缺乏对端设备的区间（入库后无设备接手、同一设备原地完成多道工步、流程实例的末位活动等）在互证超图 $H$ 上不存在超边。
+本实现不在在线运行路径中插入主动探测动作；这些区间的规模由理想传感预言机（sensing oracle，记为 U1，即假定任一交接均可被传感器观测）给出上界（第~\ref{sec:tier34}~节），它标识的是后续需要补足覆盖的目标区间，而非已部署的能力。
+在这些区间上，针对完成类伪造的互证通道失效，只能由沉默通道保障活性：P1/P2 仍可因原像缺失被检出，而 P3 若维持心跳则该分支获胜。
+
+串谋界 $k$（第~\ref{sec:collusion}~节）还可反向用作派工约束：通过避免由任务图上不相邻的设备重复承接同一工件来增大 $k$，但该约束无法改变相邻工步由同一设备承接的情形。
+该约束的效果见表~\ref{tab:dispatch}。
+
+\subsection{串谋界}
+\label{sec:collusion}
+
+\begin{definition}[下一跳对端设备与前向可达闭包]
+\label{def:closure}
+在互证超图 $H$ 上，活动 $a$ 的\textbf{下一跳对端设备}指与 $a$ 同处一条交付--取件超边、并实际接手该工件的设备。
+从被伪造的活动出发，沿该关系迭代扩展，直至工件离开可互证的任务链，所得设备集合称为该起点的\textbf{前向可达闭包}，其基数记为 $k$。
+由于闭包上任一诚实且具备传感的设备都会在取件时否证（命题~\ref{prop:p13}），伪造的任务状态能够维持到物料被消耗，当且仅当被劫持设备联盟覆盖了该闭包上的每一跳。
+此处的形式化对象是闭包基数 $k$，而非将伪造声明与诚实观测者隔离所需的最小顶点割。
+\end{definition}
+
+统计作用域包含由同一设备承接的 \textsc{SelfOnly} 链（228 条，全部 23 条 $k{=}1$ 的最坏链均在其中），不含同一流程实例内无设备接手的 \textsc{NoRealized} 链（183 条，属于覆盖缺口）。
+$k$ 的分布与一跳串谋的注入结果见表~\ref{tab:kdist}、图~\ref{fig:collusion}。
+
+\subsection{带宽--安全裕度权衡}
+\label{sec:bw}
+
+本节所界定的时延量取自沉默通道，即 $T_{\mathrm{detect}}\le r\,T_{\mathrm{hb}}+\varepsilon$（$\varepsilon$ 为时钟偏移上界，实现取 10\,ms；互证窗口 $\Delta$ 由派发排队支配且无通用上界，不得代入）。
+预算推导包含如下四个环节（图~\ref{fig:budget-chain}）：
+\[
+  \text{危害模型}\;\longrightarrow\;\text{时间预算}\;\longrightarrow\;(r,T_{\mathrm{hb}})\;\longrightarrow\;\text{带宽下界}.
+\]
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_budget_chain_CN.pdf}
+  \Description{Four-stage chain from hazard model to bandwidth lower bound.}
+  \caption{带宽--安全裕度的四环节推导链。相应定理仅衔接沉默通道的无条件时延上界。}
+  \label{fig:budget-chain}
+\end{figure}
+
+若直接沿用汽车领域的故障处理时间间隔（fault handling interval, FHI）取值 $\mathrm{FHI}{=}2.43$\,s（DLR 算例~\cite{ase2023fhi}），并扣除本文 AGV 算例的反应段 $0.25$\,s，将导致\textbf{虚假合规}：该口径留给检测的时间为 $2.18$\,s，而速度为 $1.5$\,m/s 的低速 AGV 在此期间将行驶 $3.27$\,m，达到 ISO~3691-4 算例中防护场 $1.275$\,m 的 $256\%$——此时车辆早已越出防护包络，而预算判据仍判定为满足。
+防护场距离由 ISO~13855 的 $S{=}KT{+}C$ 与 ISO~3691-4 给出首段输入~\cite{iso13855,iso3691}（扫描仪响应 $0.10$\,s 与制动器响应 $0.15$\,s，对应反应距离 $0.375$\,m；叠加制动距离 $0.65$\,m 与安全裕度 $0.25$\,m，合计 $1.275$\,m）。
+正确的衔接方式是由危害模型反推：$\mathrm{FHI}{=}\mathrm{field}/v{=}0.85$\,s，留给检测的时间为 $0.60$\,s，对应行驶距离 $0.90$\,m（为防护场的 $71\%$）。
+当主要威胁为调度损害时，该换算仅用于校准预算量级，不构成本文的安全论断。
+
+\begin{theorem}[带宽受安全约束限制]
+\label{thm:bw}
+给定设备数 $n$、单槽载荷 $L$、误报预算 $\Lambda$（单位：次/小时）、丢包率 $p\in(0,1)$ 与相关系数 $\rho\in[0,1)$；丢包过程为平稳丢包率 $p$、相邻槽条件丢包概率 $\gamma=p+\rho(1-p)$ 的两状态马尔可夫链（$\rho{=}0$ 即独立丢包）。
+记 $q_r=p\,\gamma^{\,r-1}$、$\tau_r=3600\,n\,q_r/\Lambda$，并设由危害模型导出的检测段预算 $T_{\mathrm{budget}}>\varepsilon$。
+在约束（a）$r\,T_{\mathrm{hb}}+\varepsilon\le T_{\mathrm{budget}}$ 与（b）$3600\,n\,q_r/T_{\mathrm{hb}}\le\Lambda$ 下，心跳带宽 $B=nL/T_{\mathrm{hb}}$ 的最小值为
+\[
+  B^\star=\frac{nL\,r^\dagger}{T_{\mathrm{budget}}-\varepsilon},\qquad
+  r^\dagger=\min\{r\ge 1: r\,\tau_r\le T_{\mathrm{budget}}-\varepsilon\},
+\]
+且该集合非空；最优点 $T_{\mathrm{hb}}^\star=(T_{\mathrm{budget}}-\varepsilon)/r^\dagger$ 使条件（a）取等号，即带宽始终受安全约束限制，丢包模型只经由 $r^\dagger$ 进入带宽。
+\end{theorem}
+\begin{proof}
+\textbf{条件（a）。}
+沉默判定在第 $r$ 个连续缺失槽的截止时刻作出（算法~\ref{alg:silence}），故 $T_{\mathrm{detect}}\le r\,T_{\mathrm{hb}}+\varepsilon$，要求其不超过 $T_{\mathrm{budget}}$ 即为（a）。
+\textbf{条件（b）。}
+在该马尔可夫链下，某一槽及其前 $r{-}1$ 槽全部丢包的概率为 $p\,\gamma^{\,r-1}=q_r$。
+良性流上的误判只发生在这类槽上，每设备每槽一次判决机会，由期望的线性性，全网每小时误报次数的期望至多为 $3600\,n\,q_r/T_{\mathrm{hb}}$，故（b）等价于 $T_{\mathrm{hb}}\ge\tau_r$。
+\textbf{最优点。}
+固定 $r$，可行的 $T_{\mathrm{hb}}$ 构成区间 $[\tau_r,(T_{\mathrm{budget}}-\varepsilon)/r]$，非空当且仅当 $r\,\tau_r\le T_{\mathrm{budget}}-\varepsilon$。
+$B$ 关于 $T_{\mathrm{hb}}$ 严格递减，故固定 $r$ 时最优点在区间右端，（a）取等号；右端点关于 $r$ 递减，故取最小的可行 $r$，即 $r^\dagger$。
+由 $\gamma<1$，$r\,\tau_r=3600\,n\,p\,r\,\gamma^{\,r-1}/\Lambda\to 0$（$r\to\infty$），可行集非空。
+\textbf{丢包模型的作用。}
+$r\,\tau_r$ 关于 $\gamma$ 递增，故 $\rho$ 增大时 $r^\dagger$ 不减，而 $B^\star$ 与 $r^\dagger$ 成正比。
+若最优点处（b）的相对余量 $1-\tau_{r^\dagger}/T_{\mathrm{hb}}^\star$ 也很小（本文以 $5\%$ 为界），称安全与误报两约束同时起作用。
+表~\ref{tab:budget} 的 $r$ 与 $r^\dagger$ 一致；其 $T_{\mathrm{hb}}$ 取自 400 点对数网格，故条件（a）留有不足 $1.5\%$ 的网格余量，带宽略高于 $B^\star$。
+互证窗口 $\Delta$ 不在本定理范围内，因为它由派发排队支配且无通用上界。
+\end{proof}
+
+表~\ref{tab:budget} 给出设备数 28、丢包率 $1\%$、误报预算 1 次/小时条件下的求解结果。
+四个口径的最优点均使安全约束取等（网格余量 ${<}1.5\%$）；``汽车口径 + 突发丢包''在最优点处的误报约束相对余量约为 $4.5\%$，低于 $5\%$ 的界，故两条约束同时起作用。
+运动危害口径下，容忍突发丢包的带宽约为独立丢包的 $3.32$ 倍；突发丢包口径下，预算由汽车口径收紧至运动危害口径时，带宽约为原来的 $4.59$ 倍。
+本文报告最严格预算口径（运动危害 + 突发丢包）下的 $7{,}675$\,B/s，该值约为 $n{=}28$、5\,Hz PBFT 正常路径带宽的 $1/131$（模型见第~\ref{sec:tier34}~节）；PBFT 提供的是状态一致性而非活性检测，此处只作带宽量级参照。
+参数来源见表~\ref{tab:params}：FHI、反应时间与丢包率均来自文献引用或仿真设定（Trier 日志不含 AGV 与通信层数据）。
+
+\begin{table}[t]
+  \centering
+  \caption{带宽--安全裕度的可行参数点（$n{=}28$，$L{=}16$\,B，$\Lambda{=}1$ 次/h）}
+  \label{tab:budget}
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    危害口径 & 丢包模型 & $T_{\mathrm{hb}}$ & $r$ & 带宽 & 起作用的约束 \\
+    \midrule
+    汽车 $2.43$\,s & 独立 & $0.722$\,s & 3 & $621$\,B/s & 安全预算 \\
+    汽车 $2.43$\,s & 突发 $\rho{=}0.3$ & $0.268$\,s & 8 & $1{,}672$\,B/s & 安全与误报 \\
+    运动 $0.85$\,s & 独立 & $0.194$\,s & 3 & $2{,}311$\,B/s & 安全预算 \\
+    运动 $0.85$\,s & 突发 $\rho{=}0.3$ & $0.058$\,s & 10 & $7{,}675$\,B/s & 安全预算 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{复杂度与密码预算}
+\label{sec:budget_eng}
+
+每条完成声明需查询 $W(a)$（Trier 上按活动计中位数为 1、最大值为 4），并执行常数次验签与归档操作；每个心跳槽对应一次原像披露与一次哈希校验。
+心跳带宽 $n L/T_{\mathrm{hb}}$ 由安全预算反向求解确定。
+高频路径采用链路层认证与 MAC，可问责沉默采用哈希链原像，设备侧只在每会话一次的承诺根注册时签名（16\,B 根加 64\,B 签名），每槽不签名；调度器为已接受的原像签发回执（命题~\ref{prop:nr}），可按槽对全部设备批量签名一次，回执不参与检测判定，本实现的回放实验未包含该步骤。
+
+%=============================================================================
+\section{实验与结果分析}
+\label{sec:eval}
+
+\subsection{实验设置}
+\label{sec:setup}
+
+\textbf{主数据集：}Fischertechnik Trier IoT 事件日志与配套的 16 个 BPMN 模型~\cite{trier2022,trier2024data}，剔除失败活动后共 3\,062 条活动，其中 2\,145 条存在实测对端设备。自建注入器按注入率无放回抽样：P2 取自全部活动，P1/P3/P4 只取自存在对端设备的活动；被抽中者若恰为另一被抽中活动的对端，则按对端处理，不计入伪造声明。
+注入器的知识等级固定为``账本可见''：P1 的设备、操作与起止位置取自命令账本，时长取该（设备，操作）的良性中位数，结果位设为成功，按计划完成时刻上报；P3 另按时披露原像；P2 扣留全部上行消息；P4 令下一跳对端设备为伪造的交接签发确认。
+\textbf{否证信号：}日志不含对端传感记录，注入器按物理后果生成对端行为：工件未到达，具备传感的对端设备在取件时刻否证，不具备传感的保持沉默。因此有传感口径检验的是协议能否把否证归因到伪造声明，``对端如实否证''是建模假设；无传感口径不依赖该假设（第~\ref{sec:corr}~节）。
+\textbf{场景、数据与参数的分离：}AGV 场景仅用于威胁说明；心跳参数、FHI 与丢包率均非本日志的实测值，其来源见表~\ref{tab:params}。
+\textbf{评价指标：}检出率（DR）、误报率（FAR）、判别力（DR${-}${FAR}）、检测时延、见证集规模、串谋界 $k$、带宽以及未结算活动条数。
+\textbf{对比公平性：}直接性能对比（第三档 H1）在等带宽或等误报率条件下进行；第二档实验保持协议其余部分一致、仅替换见证选取策略，不要求等带宽或等 FAR。
+各基线按其所消耗的信息划分为四档（第一档至第四档），而非按文献出处分组，每档只变动一个因子（观测者、见证选取、心跳通道、传感覆盖）。全部基线由本文重新实现：S1 对应 GOOSE 式看门狗~\cite{goose2023}，W1 对应 PBFT 式法定人数~\cite{ccgridw2023pbft}，W4 对应按地理邻居选取见证者~\cite{colaw2020,vouch2019}，其余为通用构造。
+\textbf{样本结构与统计：}注入率取 0.1、0.2、0.3，各取种子 42--51，共 $3\times10=30$ 次运行；种子决定注入抽样及 R0、W3 的随机性。同一次运行内各方法作用于同一批伪造声明，按声明配对。比例报 10 个种子的均值与极差（$\pm$ 为跨种子标准差），单次运行附 Wilson 95\% 区间，时延中位数附自助法 95\% 区间；效应量为检出率之差。第二档用双侧精确 McNemar 检验，每次运行内对四个对照作 Holm 校正；第一档不作检验。误报率、覆盖缺口、串谋界与预算表为确定性结果，不随种子变化。未注明时注入率取 0.2。
+\textbf{实现：}离线日志回放，Python~3.7.6，Intel Xeon W-1270，单次运行约 100\,s；时延按日志时间计。
+\textbf{致谢：}感谢 Fischertechnik Trier 事件日志的维护者提供公开数据~\cite{trier2022}。
+
+\begin{table}[t]
+  \centering
+  \caption{预算与回放参数的取值来源（Trier 日志不含 AGV 与通信层数据）}
+  \label{tab:params}
+  \begin{tabular}{@{}llp{0.38\columnwidth}@{}}
+    \toprule
+    参数 & 取值 & 来源 \\
+    \midrule
+    $n$ & 28 & 引导示例规模，用于带宽对照 \\
+    $L$ & 16\,B & 截断后的原像长度（实现取值） \\
+    防护场 / $v$ & $1.275$\,m / $1.5$\,m/s & ISO~3691-4 算例~\cite{iso3691} \\
+    汽车 FHI / $T_{\mathrm{react}}$ & $2.43$\,s / $0.25$\,s & ASE 算例~\cite{ase2023fhi} / ISO~3691-4 算例 \\
+    运动危害 FHI & $0.85$\,s & 由 $\mathrm{field}/v$ 得出（仅校准量级） \\
+    $p$, $\rho$ & $1\%$, $0.3$ & 仿真设定，对应工业无线的成簇丢包 \\
+    $\Lambda$ & 1 次/h & 误报预算（人为设定） \\
+    回放 $T_{\mathrm{hb}},r$ & $0.2$\,s, $9$ & 在突发丢包口径下满足 $\Lambda$ \\
+    互证窗口 $\Delta$ & 260\,s & 良性流排队时延 p95 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{第一档：单观测者方法的原理性失效}
+\label{sec:tier1}
+
+P1 的伪造声明在单观测者可见的 7 个字段上与良性样本逐字段一致，其时长 $100\%$ 落在对应（设备，操作）组合的良性四分位距内。
+因此，看门狗 S1、计划一致性残差 S2（通用 FDI 类方法）与对齐式过程一致性检验 S3 对 P1/P3 的失效是原理性的，而非阈值标定不当所致。
+所有基线的阈值均在纯良性流上标定；看门狗采用与本文相同的 260\,s 窗口；S3 不采用朴素的流程实例内相邻顺序判据（并发物料链、XOR 可选后继与不完整的 BPMN 模型会引入约 $28\%$ 的非攻击性误报），而仅保留全局非法活动与交接对上的严格逆序两类判据，修正后其 $\mathrm{FAR}{=}0$ 且 $\mathrm{DR}{=}0$。
+R0 是告警率与上述基线相匹配的随机指控，用作性能下界参照。表~\ref{tab:tier1} 与上述零值为种子 42 的单次结果；10 个种子上 S1 对 P1 恒为 0，S2、S3 不超过 0.008，均低于 R0 的 $0.025\pm0.006$。
+在本档中 P1 与 P3 的结果必然相同（二者的差别仅在原像字段，而该字段对单观测者不可见）；P2 列如实反映了看门狗、残差与一致性方法同样能够发现沉默。
+本档的互证列与覆盖矩阵采用相同的统计口径，即对端设备具备传感能力（P1/P3 的 DR${=}1.000$）；不具备传感能力时的结果见第~\ref{sec:corr}~节。
+本档的作用是论证必须引入物理对端设备，而非与本文方法作直接性能对比（图~\ref{fig:tier1}、表~\ref{tab:tier1}）。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_tier1_CN.pdf}
+  \Description{Bar chart of tier-1 baseline detection rates on P1 P2 P3.}
+  \caption{第一档基线：单观测者方法族对 P1/P3 原理性失效，但对 P2 仍能发现沉默。}
+  \label{fig:tier1}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{第一档基线（与本文采用相同窗口口径；判别力 ${=}$P1 DR${-}${FAR}；种子 42 单次运行）}
+  \label{tab:tier1}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    方法 & FAR & P1 DR & P3 DR & P2 DR & 判别力 \\
+    \midrule
+    R0 随机指控 & 0.019 & 0.014 & 0.014 & 0.000 & $-0.005$ \\
+    S1 看门狗 & 0.042 & 0.000 & 0.000 & 1.000 & $-0.042$ \\
+    S2 计划残差 & 0.004 & 0.003 & 0.003 & 1.000 & $-0.001$ \\
+    S3 过程一致性检验 & 0.000 & 0.000 & 0.000 & 1.000 & 0.000 \\
+    \textbf{耦合互证} & 0.023 & \textbf{1.000} & \textbf{1.000} & 0.746 & \textbf{0.977} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{第二档：见证选取原则（主结果）}
+\label{sec:tier2}
+
+本档实验采用同一互证协议、同一密码学构件、同一 260\,s 互证窗口，仅替换见证选取策略（图~\ref{fig:witness}、表~\ref{tab:tier2}）。
+攻击参数与覆盖矩阵保持一致（攻击类型 P1，注入率 0.2）；表~\ref{tab:tier2} 为种子 42 的单次结果。
+10 个种子上，本文与 W2 的 P1 检出率均为 1.000，W4 为 $0.512\pm0.024$（0.475--0.558），W3 为 $0.117\pm0.015$，W1 恒为 0。
+逐声明配对的双侧精确 McNemar 检验经 Holm 校正后，本文对 W1、W3、W4 在每个种子上均有 $p<10^{-47}$，对 W2 无差异（$p{=}1$）；注入率取 0.1 与 0.3 时结论相同。
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig/fig_witness_CN.pdf}
+  \Description{P1 detection rate and mean witness set size for OURS and W1--W4.}
+  \caption{第二档主结果：协议其余部分不变，仅替换见证选取策略。空间邻居策略（W4）只恢复 $0.518$ 的检出率（种子 42；10 个种子为 $0.512\pm0.024$），且见证集规模更大。}
+  \label{fig:witness}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{第二档：协议其余部分不变、仅替换见证选取策略（攻击类型 P1；种子 42 单次运行）}
+  \label{tab:tier2}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    策略 & $\overline{|W|}$ & FAR & P1 DR & 判别力 & 未结算 \\
+    \midrule
+    \textbf{任务图对端设备} & 2.18 & 0.023 & \textbf{1.000} & \textbf{0.977} & 401 \\
+    W1 法定人数 & 2.18 & 0.000 & 0.000 & 0.000 & 0 \\
+    W2 全体询证 & 9.00 ($4.13\times$) & 0.023 & 1.000 & 0.977 & 900 \\
+    W3 随机选取 1 个 & 1.00 & 0.002 & 0.105 & 0.103 & 2\,162 \\
+    W4 空间邻居 & 2.92 ($1.34\times$) & 0.000 & 0.518 & 0.518 & 1\,331 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}
+    \item W1 的 $\overline{|W|}$ 为协议见证集规模（不含共识副本）；其额外代价是全网共识消息带宽，约为最严格预算口径心跳带宽的 $131$ 倍（模型见第~\ref{sec:tier34}~节）。
+  \end{tablenotes}
+\end{table}
+
+对表~\ref{tab:tier2} 的分析如下。
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{W4（空间邻居）是主要对照。} 空间邻接关系是静态的，与当前流程实例实际所走的工艺路线无关；它只恢复 $0.518$ 的检出率，却多付出 $34\%$ 的见证集规模。这说明性能增量来自基于任务图的选取原则，而非见证者数量。
+  \item \textbf{W1（法定人数）确认的是节点间消息一致，而非物理事实。} 其检出率恰为 $0$，能力等同于看门狗，而全网共识带宽约为最严格预算口径心跳带宽的 $131$ 倍，即以高带宽代价换取了与看门狗相当的能力。W1 按设计不配备互证窗口与否证通道（二者即耦合互证本身），故其零检出是构造性的，检验的是共识确认能否替代物理见证。
+  \item \textbf{W2（全体询证）无任何增益。} 其检出率与误报率与本文完全一致，未结算条数由 401 增至 900 只是表面现象：双截止机制使从未被派发的候选见证者不会开启互证窗口，因此这些未结算项不会转化为错误指控。
+  \item \textbf{W3（随机选取）的检出率降至 $0.105$。} 其失败模式是大量活动无法结算（2\,162 条），而非产生错误指控。
+\end{itemize}
+由此可见，``存在见证者''并不等同于``存在正确的见证者''：任务图对端设备是唯一以不超过 W4 的见证集达到全部检出的策略，这支撑了第一项贡献。
+
+\subsection{消融与覆盖矩阵}
+\label{sec:ablation}
+
+表~\ref{tab:coverage} 本身即为消融结果，对应热力图见图~\ref{fig:ablation}：移除互证通道后 P3 完全规避检测；移除沉默通道后 P1/P2 的检测时延恶化一至两个数量级。
+P3 行中攻击者按时维持心跳，沉默通道 DR${=}0$，合用列的 $54.6$\,s 来自互证检出，而非秒级的沉默判定界。
+看门狗只检出 P2，对 P1/P3/P4 均为 $0$；P4 是能力边界，一跳串谋只延迟判定时刻，代价由串谋界量化（表~\ref{tab:kdist}）。
+两通道合用还带来另一项收益：在 P2 情形下，有 277 条诚实声明因其下游设备沉默而超时（种子 42；10 个种子为 277--299 条；良性流固定为 69 条）。
+这些超时是攻击的真实后果：沉默设备同时停止为上游作证；沉默通道判定出该设备后，即可将这些超时归于它而非上游设备。
+因此在存在对端设备的交接上，单用沉默通道漏掉 P3，单用互证通道则 P2 的时延无无条件上界，两通道须合用（第~\ref{sec:compose}~节）。
+
+\begin{table*}[t]
+  \centering
+  \caption{攻击类型与检测通道覆盖矩阵（DR / 时延中位数，单位 s；种子 42 单次运行）。P1/P3/P4 的分母为存在对端设备的活动，P2 的分母为全部活动。}
+  \label{tab:coverage}
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    攻击 & 看门狗 S1 & 仅耦合互证 & 仅可问责沉默 & \textbf{合用} \\
+    \midrule
+    P1 伪报完成且不维持心跳 & 0.000 & 1.000 / 54.6 & 1.000 / 1.8 & \textbf{1.000 / 1.8} \\
+    P2 完全沉默 & 1.000 / 334 & 0.746 / 325 & 1.000 / 1.8 & \textbf{1.000 / 1.8} \\
+    P3 伪报完成且按时披露原像 & 0.000 & \textbf{1.000 / 54.6} & \textbf{0.000} & \textbf{1.000 / 54.6} \\
+    P4 一跳串谋 & 0.000 & 0.184 / 56.8$^{\dagger}$ & 0.000 & 0.184 / 56.8$^{\dagger}$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}
+    \item $^{\dagger}$P4 的分母为主受害活动上的伪造声明；串谋方的后续交付仍被下游设备否证，该环节 DR 为 $0.750$；无传感时 P4 为 $0.181$ / 354.1。10 个种子上，P1/P3 恒为 $1.000$，时延中位数为 $55.4\pm2.2$；仅互证对 P2 为 $0.753\pm0.015$ / $325.6\pm1.3$；P4 为 $0.177\pm0.010$，其串谋方环节为 $0.720\pm0.022$。良性流误报率（耦合互证 $2.25\%$，看门狗约 $4.2\%$）与沉默通道时延不随种子变化。合用列的 $1.000$ 为条件检出率，而非系统覆盖率。
+  \end{tablenotes}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_ablation_CN.pdf}
+  \Description{Heatmap of detection rate and latency across attacks and channels.}
+  \caption{消融与覆盖矩阵热力图（格内为 DR 与时延中位数，种子 42）。P3 行表明耦合互证不可替代。}
+  \label{fig:ablation}
+\end{figure}
+
+\subsection{第三、四档与预算参数扫描}
+\label{sec:tier34}
+
+这两档不比较 P1 检出率，其作用是衔接带宽定理并界定归责能力的边界。
+在等带宽条件下，周期性全量上报（H1）的检测时延约为报文长度之比的 $8$ 倍（状态帧 128\,B 对原像 16\,B）；在最严格预算口径下，周期上报需 $4.68$\,s 才能判定沉默，而运动危害留给检测的时间仅为 $0.60$\,s——即在同等带宽下，该方案无法满足安全预算（图~\ref{fig:heartbeat}）。
+H2/H3 与本文在归责能力上的差别见表~\ref{tab:h23}：GOOSE 式心跳具备活性检测能力，但无身份绑定，无法抵抗伪造心跳；TESLA 式延迟密钥在密钥披露后可由第三方重算 MAC，RFC~4082 亦明确声明其不提供不可否认性~\cite{rfc4082}。
+理想传感预言机（U1）的覆盖率为 $100\%$，相对本实现覆盖率的缺口约为 $29.95\%$（917 条；图~\ref{fig:coverage}），该值即第~\ref{sec:covdesign}~节所述需补足覆盖的目标区间的上界；本实现未插入探测动作，因此在该缺口上，若 P3 维持心跳则两通道合用仍无法检出。
+PBFT 按正常路径每轮约 $2n^2$ 条 128\,B 消息计（pre-prepare $n$ 条，prepare、commit 各 $n^2$ 条），$n{=}28$、5\,Hz 时约 1.00\,MB/s，为最严格预算口径心跳带宽 7\,675\,B/s 的 131 倍（图~\ref{fig:budget-bw}）；丢包率的参数扫描结果见图~\ref{fig:loss}（其中包含 $p{=}50\%$ 的参考点，突发丢包下约需 $27{,}502$\,B/s，仍为 PBFT 的 $1/36$）。
+这两档界定了第三项贡献的边界：沉默通道在等带宽下满足 H1 达不到的检测预算，归责与覆盖的边界分别由表~\ref{tab:h23} 与 U1 给出。
+
+\begin{table}[t]
+  \centering
+  \caption{第三档：沉默检测与归责能力的边界界定（不比较 P1 检出率）}
+  \label{tab:h23}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+     & 发现沉默 & 身份绑定 & 披露后不可伪造 & 证据可转移 \\
+    \midrule
+    H1 等带宽周期上报 & 是（时延约 $8$ 倍） & --- & --- & --- \\
+    H2 GOOSE 式心跳 & 是 & 否 & --- & 否 \\
+    H3 TESLA 式延迟密钥 & 是 & 是 & \textbf{否} & 否 \\
+    本文可问责沉默 & 是（上界 $r T_{\mathrm{hb}}+\varepsilon$） & 承诺根签名 & 原像即一次性凭证 & 是（调度器回执） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_heartbeat_CN.pdf}
+  \Description{Equal-bandwidth periodic detection delay versus accountable silence.}
+  \caption{第三档 H1：等带宽周期性全量上报的检测时延约为沉默通道的 $8$ 倍，且超出运动危害对应的检测预算。}
+  \label{fig:heartbeat}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_budget_bw_CN.pdf}
+  \Description{Silence heartbeat bandwidth under three regimes versus PBFT ratio.}
+  \caption{可问责沉默的心跳带宽。本文报告最严格预算口径（运动危害 + 突发丢包，约为 $n{=}28$、5\,Hz PBFT 的 $1/131$；模型见第~\ref{sec:tier34}~节）。}
+  \label{fig:budget-bw}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_loss_sweep_CN.pdf}
+  \Description{Required bandwidth versus packet loss probability.}
+  \caption{所需带宽随丢包率 $p$ 的变化（运动危害预算，$n{=}28$，$L{=}16$\,B，$\Lambda{=}1$ 次/h；独立丢包与突发丢包 $\rho{=}0.3$ 两条曲线，$p{=}50\%$ 为参考点）。}
+  \label{fig:loss}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_coverage_CN.pdf}
+  \Description{Fraction of activities corroborated versus oracle gap.}
+  \caption{第四档 U1：理想预言机覆盖率与本实现覆盖率之差（$29.95\%$）为需补足覆盖的区间上界；本实现未插入主动探测动作。}
+  \label{fig:coverage}
+\end{figure}
+
+\subsection{串谋界与派工约束}
+
+表~\ref{tab:kdist} 与图~\ref{fig:collusion} 给出 $k$ 的分布：若要使任务状态伪造被永久隐藏，中位情形下需要五台设备同时被劫持，$81\%$ 的情形需要三台及以上，而最坏的 23 条链只需一台。
+一跳串谋（P4）仅延迟判定时刻：主受害活动可因串谋方提供虚假确认而通过校验（种子 42 的 DR 为 $0.184$），但串谋方的后续交付仍会被下游诚实设备否证（DR 为 $0.750$；10 个种子为 $0.720\pm0.022$）。
+主受害活动的检出率随注入率上升（注入率 0.1、0.2、0.3 时 10 个种子均值为 $0.108$、$0.177$、$0.251$），不能由 $k$ 的结构分布直接推出。
+
+\begin{table}[t]
+  \centering
+  \caption{串谋界 $k$ 的分布（前向可达闭包；作用域内共 2\,373 条链）}
+  \label{tab:kdist}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    $k_{\min}$ & 中位数 & 最大值 & $k\ge 3$ 占比 & $k{=}1$ 的最坏链 \\
+    \midrule
+    1 & 5 & 13 & $80.99\%$ & 23 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/fig_collusion_CN.pdf}
+  \Description{Histogram of collusion bound k over in-scope chains.}
+  \caption{串谋界 $k$ 的分布（前向可达闭包；作用域内 2\,373 条链，含 \textsc{SelfOnly} 链 228 条，不含 \textsc{NoRealized} 链 183 条）。}
+  \label{fig:collusion}
+\end{figure}
+
+表~\ref{tab:dispatch} 中的``可达理想''指在现有工艺路线可达范围内的最优排产，``无约束理想''指忽略工艺可达性的理论上限。
+结果表明：在可达理想情形下，$k_{\min}$ 与中位数均保持不变，仅均值由 $5.13$ 提高至 $5.80$（约 $13\%$）；在 $1{,}282$ 条可改善的链中，原本 $k\le 2$ 的仅有 14 条，增益几乎全部落在本已安全的长链上。
+无约束理想情形会将 $k_{\min}$ 高估为 2，而 23 条 $k{=}1$ 的链全部源于相邻工步由同一设备承接，无法通过排产调整消除。
+因此派工约束在不牺牲产能的前提下只改善 $k$ 的均值，不提高 $k_{\min}$；提高下界只能依靠引入原本不存在的见证事件。
+因此串谋界由 $k$ 的结构分布与一跳串谋的注入结果支撑，不含多设备联盟的攻击实验，这界定了第一项贡献中串谋界的适用范围。
+
+\begin{table}[t]
+  \centering
+  \caption{串谋界用作派工约束的效果（Trier 数据集）}
+  \label{tab:dispatch}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+     & 实际 & 可达理想 & 无约束理想 \\
+    \midrule
+    $k_{\min}$ & 1 & 1 & 2 \\
+    $k$ 的中位数 & 5 & 5 & 6 \\
+    $k$ 的均值 & 5.13 & 5.80 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%=============================================================================
+\section{结论}
+\label{sec:conclusion}
+
+本文针对被劫持设备实施的无残差任务状态伪造，提出由任务图诱导的耦合互证，以及不依赖共识分歧的可问责沉默，并将心跳间隔与危害模型导出的时间预算相衔接。
+
+\subsection{结论与贡献}
+\label{sec:contributions}
+
+在对端设备诚实、具备传感且未串谋的前提下，两通道合用后 P1--P3 均不存在可行的获胜分支（命题~\ref{prop:p13}）；在缺乏对端设备的覆盖缺口上，维持心跳的 P3 仍可规避检测。
+Trier 数据集上，单观测者方法对 P1/P3 的检出率为 0，空间邻居见证为 $0.512\pm0.024$（10 个种子），维持心跳的 P3 只能由耦合互证检出；最严格预算口径的心跳带宽约为 $n{=}28$、5\,Hz PBFT 正常路径带宽的 $1/131$。
+部署层面的含义是：$T_{\mathrm{hb}}$ 应由安全时间预算反向求解得出，见证集应依据任务图配置。
+
+\subsection{局限}
+\label{sec:discussion}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \emph{覆盖缺口。}约 $29.95\%$ 的活动没有对端设备接手（流程实例末位活动、入库后无设备接手、同一设备原地完成多道工步），剔除末位活动后链内覆盖率约为 $77\%$；本实现也未插入主动探测，在这些区间上维持心跳的 P3 获胜。它限定命题~\ref{prop:p13} 的适用范围，不影响存在对端设备时的检出结论与见证选取原则。
+  \item \emph{对端传感。}对端设备缺少到料、取件传感时，P1 只能依靠逾窗判定，检出率降至 $0.860$，时延中位数约 $365$\,s。它影响互证时延，不影响见证选取原则。
+  \item \emph{串谋。}串谋界只有一跳串谋的注入结果，没有多设备联盟的攻击实验；$k_{\min}{=}1$ 的 23 条链上，单台被劫持设备即覆盖整个闭包。它限定串谋界的强度，不影响命题~\ref{prop:p13} 在无串谋前提下的结论。
+  \item \emph{参数来源。}FHI、丢包率与突发相关系数均非 Trier 实测值，运动危害只用于校准预算量级，不构成碰撞安全论断。它影响表~\ref{tab:budget} 的具体数值，不影响定理~\ref{thm:bw} 与预算推导链。
+  \item \emph{数据与实现范围。}定量结论只来自单一日志（10 个种子、3 种注入率）；调度器回执与会话轮换只写作协议规则，回放实验未包含这两个步骤。它限定定量结论的外推范围，不影响 P1 与 P3 对单观测者不可区分这一构造性结论。
+  \item \emph{同步与可信执行。}方法要求松散时间同步与有界心跳，否则归责退化为异步系统中的不可归因问题；不假设 TEE，因而只检测软件篡改在任务状态上的外显后果。它限定可问责沉默的部署前提，不影响耦合互证。
+\end{enumerate}
+
+\subsection{未来工作}
+\label{sec:future}
+
+针对上述局限，后续工作包括：在柔性车间中引入低成本的可观测动作，弥补缺乏对端设备或对端传感的区间并提高 $k_{\min}$，并开展多设备联盟的串谋实验（局限 1--3）；在真实网络中标定丢包率、突发相关系数与时间同步精度（局限 4）；在更多日志上验证，并在实现中加入调度器回执（局限 5）；研究时间同步失效时的降级归责及其与 TEE 证明的结合（局限 6）。
+
+\section*{代码与数据可用性}
+Fischertechnik Trier 事件日志按 CC BY 4.0 许可公开~\cite{trier2022,trier2024data}。本文的实现（TESSERA）、攻击注入器以及统计与绘图脚本将于录用后公开，审稿期间可向通讯作者索取；表中数值由统计脚本输出后录入。
+
+\section*{声明}
+利益冲突：作者声明不存在利益冲突。伦理：本文仅使用公开的工业事件日志，不涉及人类受试者或个人数据。
+% 基金：由作者补充
+
+%=============================================================================
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{reference-base,reference-suggested}
+
+\end{document}

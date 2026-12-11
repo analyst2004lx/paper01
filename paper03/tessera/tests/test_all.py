@@ -629,14 +629,14 @@ def test_d2_benign_false_alarm_rate(recs, graph):
 def test_d3_corroboration_catches_false_completion(recs, graph):
     """P1/P3 的互证检出率 1.000,时延中位 54.6 s。
 
-    对手方装有到料光电门时,判决在它尝试取件的那一刻产生(349/363 由否证达成),
+    对手方装有到料光电门时,判决在它尝试取件的那一刻产生(361/363 由否证达成),
     远早于窗口到期。无传感器的褐地设备只能等超时,检出率降到 0.860、时延中位
     升到 365 s——传感器覆盖度直接决定检测时延,这是部署侧的可操作结论。
 
     Corroboration detection rate of P1/P3 is 1.000, median latency 54.6 s.
 
     When the counterpart has an arrival photosensor, the verdict is produced at
-    the moment it tries to pick up (349/363 by refutation), far before the
+    the moment it tries to pick up (361/363 by refutation), far before the
     window expires. A sensorless brownfield device can only wait for timeout:
     the detection rate falls to 0.860 and the median latency rises to 365 s —
     sensor coverage directly sets detection latency, an operable deployment conclusion.
@@ -648,7 +648,12 @@ def test_d3_corroboration_catches_false_completion(recs, graph):
         assert abs(median(r["lat"]) - 54.6) < 0.5
         n_ref = sum(1 for e in r["hit"]
                     if e.outcome == corroborate.REFUTED)
-        assert n_ref == 349
+        # 349 -> 361:否证按取件命令绑定到目标交付(refutes_key)。按位置配对时,
+        # 13 条否证落到同一 (case, 位置) 上更早挂起的良性声明(多为 ov_1 /ov/burn)。
+        # 349 -> 361: refutations are bound to their target delivery via the pickup command
+        # (refutes_key). With position-only pairing, 13 landed on an earlier pending benign
+        # claim at the same (case, position), mostly ov_1 /ov/burn.
+        assert n_ref == 361
     blind = _run(recs, graph, attacks.P1, refute=False)
     assert abs(blind["dr"] - 0.860) < 0.005
     assert median(blind["lat"]) > 300
@@ -684,7 +689,7 @@ def test_d4_p3_escapes_silence_entirely(recs, graph):
 
 
 def test_d5_dispatch_allowance_is_not_optional(recs, graph):
-    """派发排队容差不可省:省了良性流总告警从 6.34% 涨到 21.42%。
+    """派发排队容差不可省:省了良性流总告警从 6.34% 涨到 21.62%。
 
     本日志实测派发时延(命令下发到开始动作)中位仅 4.4 s,但 p95 达 218.3 s、
     max 1476.4 s,与 paper02 独立测得的 p95 253.6 s 吻合。这段等待由调度器
@@ -694,7 +699,7 @@ def test_d5_dispatch_allowance_is_not_optional(recs, graph):
     的那一档从 130 s 起就稳定在 2.25%),再加只增时延不减误报。代价必须如实
     写进论文——任务完成类判定只有**条件**上界,无条件上界靠可问责沉默给出。
 
-    The dispatch-queue allowance cannot be omitted: without it total benign alarms rise from 6.34% to 21.42%.
+    The dispatch-queue allowance cannot be omitted: without it total benign alarms rise from 6.34% to 21.62%.
 
     Measured dispatch delay on this log (command issued to motion start) has
     median only 4.4 s, but p95 218.3 s and max 1476.4 s, agreeing with paper02's
@@ -716,7 +721,12 @@ def test_d5_dispatch_allowance_is_not_optional(recs, graph):
     naive = corroborate.replay(
         bs, graph, corroborate.CorroborateConfig(dispatch_allowance_s=0.0))
     tuned = corroborate.replay(bs, graph)
-    assert abs(len(naive.evidence) / len(recs) - 0.2142) < 0.0005
+    # 0.2142 -> 0.2162:无取件位置的非消费方操作不再按固定位置补位(_attests),
+    # 无容差时 6 条 vgr_1 交付不再被 /hbw/get_empty_bucket 误确认;claim_seen 档(131)不变。
+    # 0.2142 -> 0.2162: non-consumer operations without a pickup position no longer fall back
+    # to the canonical position (_attests); with no allowance, 6 vgr_1 deliveries are no longer
+    # falsely confirmed by /hbw/get_empty_bucket; the claim_seen band (131) is unchanged.
+    assert abs(len(naive.evidence) / len(recs) - 0.2162) < 0.0005
     assert abs(len(tuned.evidence) / len(recs) - 0.0634) < 0.0005
     # 声明已到达那一档从 130 s 起饱和,再加容差只增时延
     # The "statement already arrived" band saturates from 130 s; more allowance only adds latency.

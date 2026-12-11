@@ -179,6 +179,12 @@ class Report:
     #: 对手方的否证：被命令取件但本地传感器未记录工件到达。
     #: Counterpart refutation: ordered to pick up, but the local sensor recorded no arrival.
     refutes: bool = False
+    #: 否证所针对的上游交付 (case, event_id)：调度器按账本为某一条交付下发取件命令，
+    #: 否证引用该命令。同一 case 在同一位置有多条挂起交付时，只靠位置无法配对。
+    #: The upstream delivery (case, event_id) the refutation targets: the scheduler issues
+    #: the pickup command for one ledger delivery and the refutation cites that command.
+    #: With several pending deliveries at one position in one case, position alone cannot pair them.
+    refutes_key: tuple[str, str] | None = None
     #: 对手方是无传感器的褐地设备，只能沉默，判定退化为等窗口超时。
     #: The counterpart is a sensorless brownfield device and can only stay silent; the verdict waits out the window.
     silent_witness: bool = False
@@ -332,7 +338,7 @@ def _false_completion(records, spec: AttackSpec, *, collude: bool = False):
     origin = _t0(records)
     chosen = _victims(records, spec, rng, need_witness=True)
     typical = _typical_duration(records)
-    witness_of = {id(r.witness): id(r) for r in records
+    witness_of = {id(r.witness): (r.act.case, r.act.event_id) for r in records
                   if id(r) in chosen and r.witness is not None}
 
     out: list[Report] = []
@@ -345,10 +351,12 @@ def _false_completion(records, spec: AttackSpec, *, collude: bool = False):
                                   forged=True, accomplice=True, **t))
             elif spec.explicit_refutation:
                 out.append(Report(act=a, device=a.device, physical=False,
-                                  refutes=True, **t))
+                                  refutes=True, refutes_key=witness_of[id(a)],
+                                  **t))
             else:
                 out.append(Report(act=a, device=a.device, physical=False,
-                                  refutes=True, silent_witness=True, **t))
+                                  refutes=True, silent_witness=True,
+                                  refutes_key=witness_of[id(a)], **t))
             continue
         if id(r) not in chosen:
             out.append(Report(act=a, device=a.device, **t))
@@ -488,7 +496,7 @@ def _collusion(records, spec: AttackSpec):
     # 沿任务链逐跳展开：受害者 -> 串谋方 -> ... -> 第一个诚实对手方
     # Unfold hop by hop along the task chain: victim -> colluder -> ... -> first honest counterpart.
     liars: dict[int, int] = {}          # act id -> 该设备在链上的跳序 / act id -> that device's hop index on the chain
-    refuters: set[int] = set()
+    refuters: dict[int, tuple[str, str]] = {}   # 否证方 act id -> 最后一名说谎者 / refuter act id -> last liar
     for r in records:
         if id(r) not in chosen:
             continue
@@ -502,7 +510,7 @@ def _collusion(records, spec: AttackSpec):
             liars[id(nxt.act)] = hop
             cur = nxt
         if cur.witness is not None:
-            refuters.add(id(cur.witness))
+            refuters[id(cur.witness)] = (cur.act.case, cur.act.event_id)
 
     out: list[Report] = []
     for r in records:
@@ -511,10 +519,12 @@ def _collusion(records, spec: AttackSpec):
         if id(a) in refuters:
             if spec.explicit_refutation:
                 out.append(Report(act=a, device=a.device, physical=False,
-                                  refutes=True, **t))
+                                  refutes=True, refutes_key=refuters[id(a)],
+                                  **t))
             else:
                 out.append(Report(act=a, device=a.device, physical=False,
-                                  refutes=True, silent_witness=True, **t))
+                                  refutes=True, silent_witness=True,
+                                  refutes_key=refuters[id(a)], **t))
             continue
         hop = liars.get(id(a))
         if hop is None:
