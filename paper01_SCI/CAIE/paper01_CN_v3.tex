@@ -108,9 +108,9 @@
 %% !! 结果(含 GC),须与 h=0 一并重跑后重新生成。
 \newcommand{\NCases}{9}
 \newcommand{\NSeeds}{10}
-\newcommand{\NPairs}{100}
+\newcommand{\NPairs}{90}
 % 闭环本身的价值(固定派车方式,只动"拥堵是否计入适应度")
-\newcommand{\GainLoopRule}{19.66\%}      % OL  -> PDCS-R ,规则派车下
+\newcommand{\GainLoopRule}{19.21\%}      % OL  -> PDCS-R ,规则派车下
 %% p 值一律是**Holm 校正后**的值,按表分族:tab:main 的三个与基线比较为一族,
 %% tab:ablation 只含两项加速一次检验,不校正。校正是惰性的(逐个与校正前相同),因为最大的
 %% 那个 p 乘数为 1,其余小到乘 3 仍远小于阈值。这一点本身要能从正文说出来,故此处标明口径而不是留给读者猜。
@@ -121,25 +121,25 @@
 %% !! 该处就会渲染成 "p=<10^{-4}" 而无人察觉。gen_tables_ladder.py 的 pmac() 负责
 %% !! 按数值挑选关系符,故这条约定是由生成器强制的,不靠记忆。
 \newcommand{\PLoopRule}{<10^{-4}}
-\newcommand{\GainLoopProbe}{15.01\%}     % TS -> PDCS ,试探派车下
+\newcommand{\GainLoopProbe}{14.16\%}     % TS -> PDCS ,试探派车下
 \newcommand{\PLoopProbe}{<10^{-4}}
 % 逐车规划派遣的价值(固定闭环与否,只动派车决策)
-\newcommand{\GainProbeOpen}{8.04\%}      % OL  -> TS,开环下,现已显著
+\newcommand{\GainProbeOpen}{7.35\%}      % OL  -> TS,开环下,现已显著
 \newcommand{\PProbeOpen}{<10^{-4}}
-\newcommand{\GainProbeLoop}{2.69\%}      % PDCS-R  -> PDCS ,路径规划内嵌评价下(被大车队两格拖低)
-\newcommand{\PProbeLoop}{=0.0015}
+\newcommand{\GainProbeLoop}{1.52\%}      % PDCS-R  -> PDCS ,路径规划内嵌评价下(被大车队两格拖低)
+\newcommand{\PProbeLoop}{=0.1149}
 \newcommand{\GainProbeLoopPre}{+2.07\%}  % 同一比较,加速之前(output/baseline_ladder_v1.csv)
 \newcommand{\PProbeLoopPre}{=0.19}
 % 端到端:文献结构 -> 本文
-\newcommand{\GainEndToEnd}{22.21\%}      % OL  -> PDCS
+\newcommand{\GainEndToEnd}{20.84\%}      % OL  -> PDCS
 \newcommand{\PEndToEnd}{<10^{-4}}
-\newcommand{\WinEndToEnd}{98}
-\newcommand{\LoseEndToEnd}{2}
+\newcommand{\WinEndToEnd}{85}
+\newcommand{\LoseEndToEnd}{3}
 % 编码方式:Lyu 式三段式编码(AGV 编入染色体)-> 本文,同为闭环、同路由器、同挂钟
 %% 节点模型主批次(clbs_new/output/baseline_ladder.csv,2026-11-08)回填。
-\newcommand{\GainLyu}{29.14\%}          % AE  -> PDCS
+\newcommand{\GainLyu}{24.92\%}          % AE  -> PDCS
 \newcommand{\PLyu}{<10^{-4}}
-\newcommand{\WinLyu}{99}
+\newcommand{\WinLyu}{87}
 \newcommand{\LoseLyu}{1}
 %% ---- 效应量:Hodges--Lehmann 伪中位数与 95% 分布无关置信区间 ----
 %% 上面那些 Gain 宏是"逐对相对增益在配对上的均值",它没有精度陈述,且与旁边的
@@ -148,12 +148,12 @@
 %% 的 hodges_lehmann_ci 按 Hollander--Wolfe 口径给出($n=100$ 走正态近似)。
 %% 两个宏都取绝对值(下降为正向),区间端点已按幅度从小到大排好,故正文直接引用。
 %% 只为正文实际引用的两个对比供给:主效应与承重机制。
-\newcommand{\HLLoopRule}{19.65\%}
-\newcommand{\CILoopRule}{$[17.27\%,\ 22.17\%]$}
-\newcommand{\HLProbeLoop}{3.30\%}
-\newcommand{\CIProbeLoop}{$[0.90\%,\ 5.50\%]$}
+\newcommand{\HLLoopRule}{19.96\%}
+\newcommand{\CILoopRule}{$[17.05\%,\ 22.61\%]$}
+\newcommand{\HLProbeLoop}{-1.61\%}
+\newcommand{\CIProbeLoop}{$[-3.55\%,\ +0.36\%]$}
 % 若两机制彼此独立,端到端应有此值。实测略低:未检出正交互,近加性/略亚加性。
-\newcommand{\GainIndepProduct}{26.1\%}
+\newcommand{\GainIndepProduct}{25.1\%}
 %% 十格中各自单独达到显著的格数。第 5.5 小节逐格读符号时必须带上它,而"逐格"就是
 %% 在一个十格的族上做十次检验,故必须按族校正:不校正时"至少一格显著"在全零假设下
 %% 的概率远高于名义的 5%。族的定义 = 一个效应的十个格(两个效应各自成族;把二十次
@@ -167,9 +167,9 @@
 %% 因此正文一律以 Adj 版本为准,凡按格读符号处只能说"无一格在校正后显著";
 %% 未校正的计数保留在 CellsSigLoop / CellsSigProbe,供第 5.5 小节明说这个差别。
 %% !! 上一版按未校正的 2/10 写出了"柔性族是唯一能作结论的一族",该叙述已撤回。
-\newcommand{\CellsSigLoop}{10}
-\newcommand{\CellsSigLoopAdj}{10}
-\newcommand{\CellsSigProbe}{3}
+\newcommand{\CellsSigLoop}{8}
+\newcommand{\CellsSigLoopAdj}{7}
+\newcommand{\CellsSigProbe}{4}
 \newcommand{\CellsSigProbeAdj}{0}
 %% ---- 车机比族(funnel 布局)的完整四点扫描,B1->B2 ----
 %% !! 这四格无一显著(p = 0.4121 / 0.2011 / 0.1386 / 0.3313),且符号交替:
@@ -183,72 +183,72 @@
 %% 直接写 \GainProbeFleetOne{} 即可,前面不要再加减号。这与上面那些合计口径的宏
 %% (\GainLoopRule 等,取绝对值、由行文承担方向)相反,故此处逐个注明,避免写出 "--2.0%"。
 %% \GainProbeStarve 是唯一的例外:它在正文里以 $-\GainProbeStarve$ 的形式出现。
-\newcommand{\GainLoopStarve}{-8.9\%}     % B NA/NM 0.5, OL->PDCS-R(该格路径规划内嵌评价亦不显著)
-\newcommand{\GainProbeStarve}{-4.0\%}     % B NA/NM 0.5, PDCS-R->PDCS,收益向(不显著;无符号)
-\newcommand{\GainProbeFleetBase}{-8.0\%} % A funnel(N_A/N_M=1.5),PDCS-R->PDCS(不显著)
-\newcommand{\GainProbeFleetOne}{+2.0\%}  % B NA/NM 1.0, PDCS-R->PDCS(不显著)
-\newcommand{\GainProbeFleetTwo}{+3.7\%}  % B NA/NM 2.0, PDCS-R->PDCS(不显著)
+\newcommand{\GainLoopStarve}{+1.8\%}     % B NA/NM 0.5, OL->PDCS-R(该格路径规划内嵌评价亦不显著)
+\newcommand{\GainProbeStarve}{-1.3\%}     % B NA/NM 0.5, PDCS-R->PDCS,收益向(不显著;无符号)
+\newcommand{\GainProbeFleetBase}{-6.6\%} % A funnel(N_A/N_M=1.5),PDCS-R->PDCS(不显著)
+\newcommand{\GainProbeFleetOne}{-0.5\%}  % B NA/NM 1.0, PDCS-R->PDCS(不显著)
+\newcommand{\GainProbeFleetTwo}{+0.1\%}  % B NA/NM 2.0, PDCS-R->PDCS(不显著)
 %% ---- 第 5.5 小节逐族朗读时引用的其余逐格读数 ----
 %% 这些数与表 tab_main 上部逐格同源(同一个 cell_gain / cell_p),此前是正文里仅存的一批
 %% 手打百分数。它们与表重复,而重复正是宏块要防的那件事:重跑一次表会自动更新,句子
 %% 不会。同上,逐格宏一律自带正负号,正文引用时前面不加减号。
-\newcommand{\GainLoopFunnel}{-20.8\%}    % A funnel , OL->PDCS-R
-\newcommand{\GainLoopHigh}{-23.5\%}      % A high
-\newcommand{\GainLoopMid}{-20.1\%}       % A mid
+\newcommand{\GainLoopFunnel}{-22.1\%}    % A funnel , OL->PDCS-R
+\newcommand{\GainLoopHigh}{-24.0\%}      % A high
+\newcommand{\GainLoopMid}{-27.2\%}       % A mid
 \newcommand{\GainLoopLow}{-20.8\%}       % A low
-\newcommand{\GainLoopScatter}{-23.1\%}    % A scatter
-\newcommand{\GainLoopFleetOne}{-16.4\%}  % B NA/NM 1.0
-\newcommand{\GainLoopFleetTwo}{-16.5\%}  % B NA/NM 2.0
-\newcommand{\GainLoopFlexLo}{-23.8\%}    % C F=0.3
-\newcommand{\GainLoopFlexHi}{-22.7\%}    % C F=1.0
-\newcommand{\GainProbeFlexLo}{-8.0\%}    % C F=0.3 , PDCS-R->PDCS(十格中量级最大)
-\newcommand{\GainProbeFlexHi}{+0.5\%}    % C F=1.0 , PDCS-R->PDCS(次之)
+\newcommand{\GainLoopScatter}{-26.6\%}    % A scatter
+\newcommand{\GainLoopFleetOne}{-8.3\%}  % B NA/NM 1.0
+\newcommand{\GainLoopFleetTwo}{-20.7\%}  % B NA/NM 2.0
+\newcommand{\GainLoopFlexLo}{-28.2\%}    % C F=0.3
+\newcommand{\GainLoopFlexHi}{-17.5\%}    % C F=1.0
+\newcommand{\GainProbeFlexLo}{-1.8\%}    % C F=0.3 , PDCS-R->PDCS(十格中量级最大)
+\newcommand{\GainProbeFlexHi}{-9.6\%}    % C F=1.0 , PDCS-R->PDCS(次之)
 \newcommand{\GainProbeFunnel}{-8.0\%}    % A funnel , PDCS-R->PDCS(=GainProbeFleetBase)
 \newcommand{\GainProbeHigh}{+1.7\%}      % A high
 \newcommand{\GainProbeMid}{-4.9\%}       % A mid
 \newcommand{\GainProbeLow}{-4.3\%}       % A low
 \newcommand{\GainProbeScatter}{-5.7\%}   % A scatter
 %% 车机比四格的 p **未经校正**,正文亦如此声明:那里要说的正是"即便不校正也远不达阈值"。
-\newcommand{\PProbeFleetHalfRaw}{=0.0410}
-\newcommand{\PProbeFleetOneRaw}{=0.8457}
-\newcommand{\PProbeFleetBaseRaw}{=0.0590}
-\newcommand{\PProbeFleetTwoRaw}{=0.6833}
+\newcommand{\PProbeFleetHalfRaw}{=0.6344}
+\newcommand{\PProbeFleetOneRaw}{=0.9593}
+\newcommand{\PProbeFleetBaseRaw}{=0.0281}
+\newcommand{\PProbeFleetTwoRaw}{=1.0000}
 %% 柔性族是校正唯一改变结论的一族,故三档读数齐备,正文把这一步移动完整写出。
-\newcommand{\PProbeFlexLoRaw}{=0.0165}
-\newcommand{\PProbeFlexLoHolm}{=0.1653}
-\newcommand{\PProbeFlexLoBH}{=0.1180}
-\newcommand{\PProbeFlexHiRaw}{=0.8588}
-\newcommand{\PProbeFlexHiHolm}{=1.0000}
-\newcommand{\PProbeFlexHiBH}{=0.8588}
+\newcommand{\PProbeFlexLoRaw}{=0.5920}
+\newcommand{\PProbeFlexLoHolm}{=1.0000}
+\newcommand{\PProbeFlexLoBH}{=0.8156}
+\newcommand{\PProbeFlexHiRaw}{=0.0092}
+\newcommand{\PProbeFlexHiHolm}{=0.0829}
+\newcommand{\PProbeFlexHiBH}{=0.0829}
 %% 闭环那一族里校正后仍显著、但 p 最大的那一格。引用它是为了说明该族的结论不取决于
 %% 校不校正。
-\newcommand{\PLoopCellMax}{=0.0274}
+\newcommand{\PLoopCellMax}{=0.0463}
 %% ---- 敏感性分析(第 5.3 节):PDCS 相对 OL/TS/AE 逐组,Holm 族为一个对比的十组 ----
-\newcommand{\ScnOLSig}{10}
-\newcommand{\ScnOLSigRaw}{10}
-\newcommand{\ScnOLWorse}{0}
-\newcommand{\ScnOLRangeA}{$-28.1\%$ 至 $-23.2\%$}
-\newcommand{\ScnOLRangeB}{$-28.0\%$ 至 $-12.4\%$}
-\newcommand{\ScnOLRangeC}{$-30.3\%$ 至 $-22.0\%$}
-\newcommand{\ScnTSSig}{8}
-\newcommand{\ScnTSSigRaw}{9}
-\newcommand{\ScnTSWorse}{1}
-\newcommand{\ScnTSRangeA}{$-19.5\%$ 至 $-15.5\%$}
-\newcommand{\ScnTSRangeB}{$-18.9\%$ 至 $+0.2\%$}
-\newcommand{\ScnTSRangeC}{$-18.9\%$ 至 $-15.4\%$}
-\newcommand{\ScnAESig}{10}
-\newcommand{\ScnAESigRaw}{10}
+\newcommand{\ScnOLSig}{8}
+\newcommand{\ScnOLSigRaw}{8}
+\newcommand{\ScnOLWorse}{1}
+\newcommand{\ScnOLRangeA}{$-27.8\%$ 至 $-21.7\%$}
+\newcommand{\ScnOLRangeB}{$-27.8\%$ 至 $+0.3\%$}
+\newcommand{\ScnOLRangeC}{$-30.1\%$ 至 $-25.8\%$}
+\newcommand{\ScnTSSig}{0}
+\newcommand{\ScnTSSigRaw}{8}
+\newcommand{\ScnTSWorse}{0}
+\newcommand{\ScnTSRangeA}{$-20.1\%$ 至 $-14.0\%$}
+\newcommand{\ScnTSRangeB}{$-19.0\%$ 至 $-2.1\%$}
+\newcommand{\ScnTSRangeC}{$-21.0\%$ 至 $-15.6\%$}
+\newcommand{\ScnAESig}{9}
+\newcommand{\ScnAESigRaw}{9}
 \newcommand{\ScnAEWorse}{0}
-\newcommand{\ScnAERangeA}{$-34.9\%$ 至 $-27.7\%$}
-\newcommand{\ScnAERangeB}{$-34.9\%$ 至 $-12.1\%$}
-\newcommand{\ScnAERangeC}{$-38.0\%$ 至 $-34.9\%$}
+\newcommand{\ScnAERangeA}{$-35.4\%$ 至 $-21.9\%$}
+\newcommand{\ScnAERangeB}{$-27.9\%$ 至 $-8.7\%$}
+\newcommand{\ScnAERangeC}{$-32.2\%$ 至 $-27.9\%$}
 %% 机器节点容量 c 与异构度 H 敏感性批次的宏(\Sens*),由 clbs_new/tools/sens_summary.py --tex 生成
 \input{tab/v3/sens_macros.tex}
 %% 同代数对照(PDCS-R vs PDCS,全部 10 组 x 10 种子,各 30 代)的宏(\SameGen*),由 clbs_new/tools/samegen_summary.py --tex 生成
 \input{tab/v3/samegen_macros.tex}
 % 争用强度区间(10 格 contention 列的 min/max)
-\newcommand{\ContentionLo}{16.2\%}
-\newcommand{\ContentionHi}{49.4\%}
+\newcommand{\ContentionLo}{9.1\%}
+\newcommand{\ContentionHi}{25.4\%}
 %% 布局族\emph{自身}的上端,它不等于全族最大值:最拥堵的一格是 B 族 N_A/N_M=1.0,
 %% 属 B 族。凡描述 A 族跨度之处一律用这个宏,现有两处:
 %% 第 5.1.1 小节与引言的"主要结果"小节;用 \ContentionHi 会把一格 B 族的读数记到布局扫描
@@ -256,7 +256,7 @@
 %% !! 反过来也不要改错:摘要与贡献 5 说的是全族实例的\emph{生成}范围,那里用 \ContentionHi
 %% !! 才是对的,不要连它们一起换成本宏。第 5.1.2 小节"统一执行器"处引用的是最拥堵一格的
 %% !! 乐观幅度,同属全族口径,亦保持 \ContentionHi。
-\newcommand{\ContentionAHi}{47.0\%}
+\newcommand{\ContentionAHi}{22.2\%}
 %% A 族中网格 low 与脊式 mid 的争用强度(baseline_ladder.csv 的 contention 列,同表 tab:instances);
 %% 现行节点模型下二者按构造顺序排列(S22 > GC)。v3 删去 GC 后 \ContentionALow 不再引用。
 \newcommand{\ContentionALow}{19.4\%}
@@ -288,22 +288,22 @@
 %% 等价性自检 6x6 染色体逐位一致;路由调用合计 19448/36940 → 减少 47.4%
 %% (逐格 42.2%~61.2%;A low 最高、B NA/NM 2.0 最低)。这两个端点也由宏供给,
 %% 因为第 4.5 与 5.7 两处都要引用,写死过一次就会有一处忘记跟着改。
-\newcommand{\RouteCallCutLo}{46.4\%}     % 车队最大一格(B NA/NM 2.0)
-\newcommand{\RouteCallCutHi}{74.7\%}     % 最不拥堵一格(A low)
+\newcommand{\RouteCallCutLo}{56.6\%}     % 车队最大一格(B NA/NM 2.0)
+\newcommand{\RouteCallCutHi}{76.9\%}     % 最不拥堵一格(A low)
 %% \SpeedupProbe = 关档/开档的 ms_per_eval 之比(2.33x);同预算评价次数比 2.23x。
 %% \GainPrune = 关→开的配对相对增益(只来自算力)。
 %% CostMultAfter = ladder_cost 中 B2/B1 的 ms_per_eval 之比(闭环内:试探+剪枝 vs 规则)。
 %% CostMultBefore = After x SpeedupProbe,即关剪枝时相对规则派车的倍数(与 prune 加速衔接)。
 %% 数据:ladder_cost.csv(3 实例 x 3 种子);B2 均值 14.15 ms,B1 均值 2.70 ms。
-\newcommand{\SpeedupProbe}{2.30}
-\newcommand{\RouteCallCut}{57.1\%}
-\newcommand{\GainPrune}{6.48\%}
+\newcommand{\SpeedupProbe}{3.84}
+\newcommand{\RouteCallCut}{66.8\%}
+\newcommand{\GainPrune}{9.99\%}
 \newcommand{\PPrune}{<10^{-4}}
-\newcommand{\WinPrune}{44}
+\newcommand{\WinPrune}{58}
 \newcommand{\LosePrune}{0}
-\newcommand{\EvalRatioPrune}{2.43}
-\newcommand{\CostMultBefore}{10.4}
-\newcommand{\CostMultAfter}{4.54}
+\newcommand{\EvalRatioPrune}{4.02}
+\newcommand{\CostMultBefore}{10.9}
+\newcommand{\CostMultAfter}{2.83}
 
 %% ---- 单次评价的绝对成本(第 4.8 节)----
 %% 数据来源:clbs/tools/eval_cost.py(2026-08-16),它从 output/ladder_cost.csv 与
@@ -1585,7 +1585,7 @@ $c=1$ 即已有工作中机器节点只容一辆 AGV 的模型~\cite{lyu2019appr
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig/fig_sens_capacity_CN.pdf}
+\includegraphics[width=\columnwidth]{fig/fig_sens_capacity_v3_CN.pdf}
 \Description{Two panels of line plots of relative makespan change of PDCS versus
 OL, TS and AE against machine-node capacity c from 1 to 10 and infinity, for
 layouts S11 and S21. Advantages peak near c=2 and then shrink smoothly toward
@@ -1644,7 +1644,7 @@ $\Delta C_{\max}$ 为开相对关的变化，负值表示开启后完工时间�
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.75\columnwidth]{fig/fig_protocol_CN.pdf}
+\includegraphics[width=0.75\columnwidth]{fig/fig_protocol_v3_CN.pdf}
 \Description{A log-log scatter of cost per evaluation against evaluations
 completed. A grey hyperbola marks the 90-second budget cap. The two closed-loop
 configurations sit on it, while the open-loop configuration sits well below it

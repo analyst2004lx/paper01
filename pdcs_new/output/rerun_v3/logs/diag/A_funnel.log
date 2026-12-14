@@ -1,0 +1,15 @@
+
+===== 2026-12-12T00:52:07+08:00 =====
+$ py -3 -u -m tools.ladder_diag --budget 90 --seeds 42,7,2024 --only A funnel --case-study A funnel --out-dir C:\Users\analy\Desktop\AI_Folder\pdcs_new\output\rerun_v3\shards\diag\A_funnel
+阶梯诊断:四档同挂钟 90s,算例 1 个 x 种子 3 个
+口径:只记成本与轨迹供画图;正文的统计主张仍以 baseline_ladder.csv 为准
+
+    案例时刻表已写出 B0_seed42_A_funnel.json
+    案例时刻表已写出 B2_seed42_A_funnel.json
+  已完成 A funnel       争用  22.2%  ms/评价 B0   0.36  B1   8.63  B2  30.50  累计 591s
+
+逐次运行的成本已写入 output/ladder_cost.csv
+收敛轨迹已写入 output/ladder_convergence.csv(3365 行)
+
+提醒:B0 与 B0+ 共用同一次开环搜索,故两行的 decodes/ms_per_eval 相同,
+  差别只在执行方式。画成本图时不要把它们当成两次独立的搜索。

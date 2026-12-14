@@ -33,7 +33,11 @@ DATA = os.path.abspath(os.path.join(HERE, "..", "..", "..", "clbs", "experiments
 # The ladder batch writes here directly, without going through the older
 # export step; these CSVs are read with the stdlib so that a machine carrying
 # only matplotlib can still draw the figures.
-OUTPUT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "clbs_new", "output"))
+# v3 默认读 pdcs_new/output;复现 v2 图时设 LADDER_OUT 指向 clbs_new/output。
+# v3 reads pdcs_new/output by default; set LADDER_OUT to clbs_new/output to redraw v2 figures.
+OUTPUT = os.environ.get(
+    "LADDER_OUT",
+    os.path.abspath(os.path.join(HERE, "..", "..", "..", "pdcs_new", "output")))
 
 # ACM two-column: a single column is about 3.33in, the full width about 7.0in.
 COL = 3.33
@@ -127,10 +131,16 @@ ARM_COLOR = {
 
 # 论文中的布局名;CSV 与代码仍用旧 tag(见 gen_tables_ladder.py 顶部的对照)。
 # Layout names in the paper; CSVs and code keep the old tags.
-LAYOUT_NAME = {"funnel": "S11", "high": "S21", "mid": "S22",
-               "low": "GC", "scatter": "GD"}
-TAG_LABEL = {t: LAYOUT_NAME[t] for t in ("low", "mid", "high", "funnel")}
-TAG_COLOR = {"low": "#c7e9c0", "mid": "#a1d99b",
+# v3: scatter→G, 删 low/GC。设 LADDER_LEGACY_LABELS=1 可回到 v2 标签。
+# v3: scatter→G, drop low/GC. Set LADDER_LEGACY_LABELS=1 for the v2 labels.
+if os.environ.get("LADDER_LEGACY_LABELS") == "1":
+    LAYOUT_NAME = {"funnel": "S11", "high": "S21", "mid": "S22",
+                   "low": "GC", "scatter": "GD"}
+else:
+    LAYOUT_NAME = {"funnel": "S11", "high": "S21", "mid": "S22",
+                   "scatter": "G"}
+TAG_LABEL = {t: LAYOUT_NAME[t] for t in LAYOUT_NAME}
+TAG_COLOR = {"low": "#c7e9c0", "mid": "#a1d99b", "scatter": "#c7e9c0",
              "high": "#08519c", "funnel": "#d95f02"}
 
 BASELINE_LABEL = {

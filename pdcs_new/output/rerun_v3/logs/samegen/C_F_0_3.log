@@ -1,0 +1,23 @@
+
+===== 2026-12-12T03:31:50+08:00 =====
+$ py -3 -u -m tools.samegen_check --gen 30 --seeds 42,7,2024,13,1,8,99,123,777,31415 --only C F=0.3 --out rerun_v3\shards\samegen\C_F_0_3.csv
+C F=0.3        B1 seed=42     Cmax=  71.00 decodes=  2743      28s
+C F=0.3        B2 seed=42     Cmax=  61.00 decodes=  2978      96s
+C F=0.3        B1 seed=7      Cmax=  70.00 decodes=  2916      31s
+C F=0.3        B2 seed=7      Cmax=  65.00 decodes=  3099     100s
+C F=0.3        B1 seed=2024   Cmax=  64.00 decodes=  2738      29s
+C F=0.3        B2 seed=2024   Cmax=  60.00 decodes=  2866      97s
+C F=0.3        B1 seed=13     Cmax=  70.00 decodes=  2882      30s
+C F=0.3        B2 seed=13     Cmax=  59.00 decodes=  3012      92s
+C F=0.3        B1 seed=1      Cmax=  64.00 decodes=  3025      31s
+C F=0.3        B2 seed=1      Cmax=  59.00 decodes=  2904      93s
+C F=0.3        B1 seed=8      Cmax=  66.00 decodes=  2928      30s
+C F=0.3        B2 seed=8      Cmax=  58.00 decodes=  2944      90s
+C F=0.3        B1 seed=99     Cmax=  69.00 decodes=  2899      30s
+C F=0.3        B2 seed=99     Cmax=  61.00 decodes=  2917     102s
+C F=0.3        B1 seed=123    Cmax=  69.00 decodes=  2886      30s
+C F=0.3        B2 seed=123    Cmax=  60.00 decodes=  2861      94s
+C F=0.3        B1 seed=777    Cmax=  69.00 decodes=  2816      29s
+C F=0.3        B2 seed=777    Cmax=  66.00 decodes=  2932     107s
+C F=0.3        B1 seed=31415  Cmax=  65.00 decodes=  2797      29s
+C F=0.3        B2 seed=31415  Cmax=  68.00 decodes=  3098     109s

@@ -29,10 +29,11 @@ def main() -> int:
     cases = [c for c in CASES if c["name"] in want]
     out = os.path.join(os.path.dirname(__file__), "..", "output",
                        opt("--out", "samegen_check.csv"))
-    new = not os.path.exists(out)
-    with open(out, "a", encoding="utf-8") as f:
-        if new:
-            f.write("case,arm,seed,gen,makespan,decodes,runtime_sec\n")
+    # 默认覆写:分片重跑时不会把半截结果叠上去。若要往同一文件追加多次 --only,
+    # 自行先建好文件头再改本脚本,或把多次结果交给 rerun_v3 合并。
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("case,arm,seed,gen,makespan,decodes,runtime_sec\n")
         for case in cases:
             inst, net, _c = build(case)
             base = GAConfig(pop=60, max_gen=gen, stall_gen=10 ** 9, use_conflict_ops=True,

@@ -1,0 +1,21 @@
+case,cap,het,contention,arm,seed,makespan
+A funnel,2,0.3,0.2221,B2noLS,42,57.0000
+A funnel,2,0.3,0.2221,B2noLS,7,57.0000
+A funnel,2,0.3,0.2221,B2noLS,2024,56.0000
+A funnel,2,0.3,0.2221,B2noLS,13,58.0000
+A funnel,2,0.3,0.2221,B2noLS,1,56.0000
+A funnel,2,0.3,0.2221,B2noLS,8,52.0000
+A funnel,2,0.3,0.2221,B2noLS,99,58.0000
+A funnel,2,0.3,0.2221,B2noLS,123,53.0000
+A funnel,2,0.3,0.2221,B2noLS,777,52.0000
+A funnel,2,0.3,0.2221,B2noLS,31415,56.0000
+A funnel,2,0.3,0.2221,B2noST,42,54.0000
+A funnel,2,0.3,0.2221,B2noST,7,61.0000
+A funnel,2,0.3,0.2221,B2noST,2024,57.0000
+A funnel,2,0.3,0.2221,B2noST,13,55.0000
+A funnel,2,0.3,0.2221,B2noST,1,55.0000
+A funnel,2,0.3,0.2221,B2noST,8,53.0000
+A funnel,2,0.3,0.2221,B2noST,99,56.0000
+A funnel,2,0.3,0.2221,B2noST,123,59.0000
+A funnel,2,0.3,0.2221,B2noST,777,52.0000
+A funnel,2,0.3,0.2221,B2noST,31415,53.0000

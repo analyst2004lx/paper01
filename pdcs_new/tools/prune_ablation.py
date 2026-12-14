@@ -24,6 +24,7 @@
 
 运行(pdcs_new/ 目录下):
   py -u -m tools.prune_ablation [--budget 90] [--seeds a,b,c] [--only 名字,名字] [--check-only]
+                                [--out 文件名]   # 缺省 output/prune_ablation.csv
 
 Cost-reduction contrast: what "admissible lower-bound pruning + winner-path reuse" is worth under the same wall-clock budget.
 
@@ -205,8 +206,8 @@ def main() -> int:
     print("\n口径提醒:两档输出逐位相同(已过自检),故上面这个增益**只**来自省下的算力,")
     print("  不含任何机制变化。这正是把矩阵批次的负结果与阶梯批次的正结果连起来的那一环。")
 
-    out_csv = os.path.join(os.path.dirname(__file__), "..", "output",
-                           "prune_ablation.csv")
+    out_name = args[args.index("--out") + 1] if "--out" in args else "prune_ablation.csv"
+    out_csv = os.path.join(os.path.dirname(__file__), "..", "output", out_name)
     os.makedirs(os.path.dirname(out_csv), exist_ok=True)
     with open(out_csv, "w", encoding="utf-8") as f:
         f.write("case,contention,arm,seed,makespan,decodes,ms_per_eval\n")

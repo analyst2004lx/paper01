@@ -1,0 +1,23 @@
+
+===== 2026-12-12T03:00:23+08:00 =====
+$ py -3 -u -m tools.samegen_check --gen 30 --seeds 42,7,2024,13,1,8,99,123,777,31415 --only B NA/NM 2.0 --out rerun_v3\shards\samegen\B_NA_NM_2_0.csv
+B NA/NM 2.0    B1 seed=42     Cmax=  65.00 decodes=  2760      28s
+B NA/NM 2.0    B2 seed=42     Cmax=  52.00 decodes=  2887     153s
+B NA/NM 2.0    B1 seed=7      Cmax=  61.00 decodes=  2875      32s
+B NA/NM 2.0    B2 seed=7      Cmax=  52.00 decodes=  2799     151s
+B NA/NM 2.0    B1 seed=2024   Cmax=  60.00 decodes=  2894      28s
+B NA/NM 2.0    B2 seed=2024   Cmax=  55.00 decodes=  2902     169s
+B NA/NM 2.0    B1 seed=13     Cmax=  63.00 decodes=  2920      32s
+B NA/NM 2.0    B2 seed=13     Cmax=  53.00 decodes=  2855     150s
+B NA/NM 2.0    B1 seed=1      Cmax=  58.00 decodes=  2976      30s
+B NA/NM 2.0    B2 seed=1      Cmax=  50.00 decodes=  2953     149s
+B NA/NM 2.0    B1 seed=8      Cmax=  59.00 decodes=  2767      31s
+B NA/NM 2.0    B2 seed=8      Cmax=  55.00 decodes=  2768     162s
+B NA/NM 2.0    B1 seed=99     Cmax=  58.00 decodes=  2665      28s
+B NA/NM 2.0    B2 seed=99     Cmax=  53.00 decodes=  2903     166s
+B NA/NM 2.0    B1 seed=123    Cmax=  65.00 decodes=  3064      34s
+B NA/NM 2.0    B2 seed=123    Cmax=  54.00 decodes=  3097     180s
+B NA/NM 2.0    B1 seed=777    Cmax=  58.00 decodes=  2740      30s
+B NA/NM 2.0    B2 seed=777    Cmax=  58.00 decodes=  2719     147s
+B NA/NM 2.0    B1 seed=31415  Cmax=  55.00 decodes=  2962      28s
+B NA/NM 2.0    B2 seed=31415  Cmax=  58.00 decodes=  2839     158s

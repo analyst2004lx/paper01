@@ -1,0 +1,144 @@
+
+===== 2026-12-12T00:52:07+08:00 =====
+$ py -3 -u C:\Users\analy\Desktop\AI_Folder\paper01_SCI\CAIE\tab\gen_tables_ladder_v3.py --apply
+读入 baseline_ladder.csv:9 算例 x 10 种子,臂 = B0, B0+, B0宽松, B1, B2, BL
+写出 paper01_SCI\CAIE\tab\v3\tab_instances.tex
+写出 paper01_SCI\CAIE\tab\v3\tab_main.tex
+写出 paper01_SCI\CAIE\tab\v3\tab_ablation.tex
+跳过 tab_converge:未找到 pdcs_new\output\baseline_ladder_converge.csv(先运行 baseline_ladder --protocol converge)
+
+==========================================================================
+把下面这段替换进 paper.tex 导言区的对应位置(数字与上面的表同源):
+==========================================================================
+\newcommand{\NCases}{9}
+\newcommand{\NSeeds}{10}
+\newcommand{\NPairs}{90}
+\newcommand{\GainLoopRule}{19.21\%}
+\newcommand{\PLoopRule}{<10^{-4}}
+\newcommand{\GainLoopProbe}{14.16\%}
+\newcommand{\PLoopProbe}{<10^{-4}}
+\newcommand{\GainProbeOpen}{7.35\%}
+\newcommand{\PProbeOpen}{<10^{-4}}
+\newcommand{\GainProbeLoop}{1.52\%}
+\newcommand{\PProbeLoop}{=0.1149}
+\newcommand{\GainEndToEnd}{20.84\%}
+\newcommand{\PEndToEnd}{<10^{-4}}
+\newcommand{\WinEndToEnd}{85}
+\newcommand{\LoseEndToEnd}{3}
+\newcommand{\GainLyu}{24.92\%}
+\newcommand{\PLyu}{<10^{-4}}
+\newcommand{\WinLyu}{87}
+\newcommand{\LoseLyu}{1}
+\newcommand{\HLLoopRule}{19.96\%}
+\newcommand{\CILoopRule}{$[17.05\%,\ 22.61\%]$}
+\newcommand{\HLProbeLoop}{-1.61\%}
+\newcommand{\CIProbeLoop}{$[-3.55\%,\ +0.36\%]$}
+\newcommand{\GainIndepProduct}{25.1\%}
+\newcommand{\ContentionLo}{9.1\%}
+\newcommand{\ContentionHi}{25.4\%}
+\newcommand{\ContentionAHi}{22.2\%}
+%%!! 布局族 网格/错落 段内各格的最远行程不同({'A funnel': 16.0, 'A high': 16.0, 'A mid': 16.0, 'A scatter': 15.5}):宏取最大值,正文引用处须按此改写。
+\newcommand{\CellsSigLoop}{8}
+\newcommand{\CellsSigLoopAdj}{7}
+\newcommand{\CellsSigProbe}{4}
+\newcommand{\CellsSigProbeAdj}{0}
+\newcommand{\GainLoopStarve}{+1.8\%}
+\newcommand{\GainProbeStarve}{-1.3\%}
+\newcommand{\GainProbeFleetBase}{-6.6\%}
+\newcommand{\GainProbeFleetOne}{-0.5\%}
+\newcommand{\GainProbeFleetTwo}{+0.1\%}
+%%!! 注意:大车队两格上 B1->B2 已不都为正,第 5.5 适用上界段须核对。
+\newcommand{\GainLoopFunnel}{-22.1\%}
+\newcommand{\GainLoopHigh}{-24.0\%}
+\newcommand{\GainLoopMid}{-27.2\%}
+\newcommand{\GainLoopScatter}{-26.6\%}
+\newcommand{\GainLoopFleetOne}{-8.3\%}
+\newcommand{\GainLoopFleetTwo}{-20.7\%}
+\newcommand{\GainLoopFlexLo}{-28.2\%}
+\newcommand{\GainLoopFlexHi}{-17.5\%}
+\newcommand{\GainProbeFlexLo}{-1.8\%}
+\newcommand{\GainProbeFlexHi}{-9.6\%}
+\newcommand{\PProbeFleetHalfRaw}{=0.6344}
+\newcommand{\PProbeFleetOneRaw}{=0.9593}
+\newcommand{\PProbeFleetBaseRaw}{=0.0281}
+\newcommand{\PProbeFleetTwoRaw}{=1.0000}
+\newcommand{\PProbeFlexLoRaw}{=0.5920}
+\newcommand{\PProbeFlexLoHolm}{=1.0000}
+\newcommand{\PProbeFlexLoBH}{=0.8156}
+\newcommand{\PProbeFlexHiRaw}{=0.0092}
+\newcommand{\PProbeFlexHiHolm}{=0.0829}
+\newcommand{\PProbeFlexHiBH}{=0.0829}
+\newcommand{\PLoopCellMax}{=0.0463}
+\newcommand{\ScnOLSig}{8}
+\newcommand{\ScnOLSigRaw}{8}
+\newcommand{\ScnOLWorse}{1}
+\newcommand{\ScnOLRangeA}{$-27.8\%$ 至 $-21.7\%$}
+\newcommand{\ScnOLRangeB}{$-27.8\%$ 至 $+0.3\%$}
+\newcommand{\ScnOLRangeC}{$-30.1\%$ 至 $-25.8\%$}
+\newcommand{\ScnTSSig}{0}
+\newcommand{\ScnTSSigRaw}{8}
+\newcommand{\ScnTSWorse}{0}
+\newcommand{\ScnTSRangeA}{$-20.1\%$ 至 $-14.0\%$}
+\newcommand{\ScnTSRangeB}{$-19.0\%$ 至 $-2.1\%$}
+\newcommand{\ScnTSRangeC}{$-21.0\%$ 至 $-15.6\%$}
+\newcommand{\ScnAESig}{9}
+\newcommand{\ScnAESigRaw}{9}
+\newcommand{\ScnAEWorse}{0}
+\newcommand{\ScnAERangeA}{$-35.4\%$ 至 $-21.9\%$}
+\newcommand{\ScnAERangeB}{$-27.9\%$ 至 $-8.7\%$}
+\newcommand{\ScnAERangeC}{$-32.2\%$ 至 $-27.9\%$}
+==========================================================================
+
+逐格显著性(闭环 B0->B1),族 = 9 格,Holm/BH 校正:
+  A funnel      -22.13%  p=0.0059  Holm=0.0463  BH=0.0076  显著
+  A high        -23.96%  p=0.0059  Holm=0.0463  BH=0.0076  显著
+  A mid         -27.23%  p=0.0058  Holm=0.0463  BH=0.0076  显著
+  A scatter     -26.56%  p=0.0059  Holm=0.0463  BH=0.0076  显著
+  B NA/NM 0.5    +1.76%  p=0.7208  Holm=0.7208  BH=0.7208  不显著
+  B NA/NM 1.0    -8.32%  p=0.0318  Holm=0.0635  BH=0.0357  校正后失去显著
+  B NA/NM 2.0   -20.67%  p=0.0059  Holm=0.0463  BH=0.0076  显著
+  C F=0.3       -28.25%  p=0.0019  Holm=0.0175  BH=0.0076  显著
+  C F=1.0       -17.52%  p=0.0059  Holm=0.0463  BH=0.0076  显著
+  !! 校正后由 8 格降为 7 格:正文凡按格读符号处必须改写。
+
+逐格显著性(闭环内试探 B1->B2),族 = 9 格,Holm/BH 校正:
+  A funnel       -6.65%  p=0.0281  Holm=0.2250  BH=0.0836  校正后失去显著
+  A high         -4.18%  p=0.0371  Holm=0.2254  BH=0.0836  校正后失去显著
+  A mid          +7.64%  p=0.0322  Holm=0.2254  BH=0.0836  校正后失去显著
+  A scatter      +2.60%  p=0.4753  Holm=1.0000  BH=0.8156  不显著
+  B NA/NM 0.5    -1.26%  p=0.6344  Holm=1.0000  BH=0.8156  不显著
+  B NA/NM 1.0    -0.55%  p=0.9593  Holm=1.0000  BH=1.0000  不显著
+  B NA/NM 2.0    +0.11%  p=1.0000  Holm=1.0000  BH=1.0000  不显著
+  C F=0.3        -1.79%  p=0.5920  Holm=1.0000  BH=0.8156  不显著
+  C F=1.0        -9.62%  p=0.0092  Holm=0.0829  BH=0.0829  校正后失去显著
+  !! 校正后由 4 格降为 0 格:正文凡按格读符号处必须改写。
+
+合计口径的 HL 伪中位数与 95%% CI(逐次相对增益):
+  GainLoopRule   均值 -19.21%  HL -19.96%  CI [-22.61%, -17.05%]  p=0.0000  Holm=0.0000  (normal)
+  GainLoopProbe  均值 -14.16%  HL -14.23%  CI [-16.87%, -11.67%]  p=0.0000  Holm=0.0000  (normal)
+  GainProbeOpen  均值  -7.35%  HL  -7.42%  CI [ -9.41%,  -5.34%]  p=0.0000  Holm=0.0000  (normal)
+  GainProbeLoop  均值  -1.52%  HL  -1.61%  CI [ -3.55%,  +0.36%]  p=0.1149  Holm=0.1149  (normal)
+     !! 该对比的 95%% CI 跨零,而 p 值判显著:两者口径不一致,须核对。
+  GainEndToEnd   均值 -20.84%  HL -21.62%  CI [-24.20%, -18.85%]  p=0.0000  Holm=0.0000  (normal)
+  GainLyu        均值 -24.92%  HL -25.45%  CI [-28.13%, -22.52%]  p=0.0000  Holm=0.0000  (normal)
+
+B 族(funnel 布局)完整车臂比扫描,B1->B2 逐格:
+  N_A/N_M=0.5 (B NA/NM 0.5  ):  -1.26%  p=0.6344  [不显著]
+  N_A/N_M=1.0 (B NA/NM 1.0  ):  -0.55%  p=0.9593  [不显著]
+  N_A/N_M=1.5 (A funnel     ):  -6.65%  p=0.0281
+  N_A/N_M=2.0 (B NA/NM 2.0  ):  +0.11%  p=1.0000  [不显著]
+交互自检:端到端 20.84% 未超过独立乘积 25.15% → 近加性/亚加性;第 5.4 节不得写正交互。
+\newcommand{\GainPrune}{9.99\%}
+\newcommand{\PPrune}{<10^{-4}}
+\newcommand{\WinPrune}{58}
+\newcommand{\LosePrune}{0}
+\newcommand{\EvalRatioPrune}{4.02}
+\newcommand{\SpeedupProbe}{3.84}
+\newcommand{\RouteCallCut}{66.8\%}
+\newcommand{\RouteCallCutLo}{56.6\%}
+\newcommand{\RouteCallCutHi}{76.9\%}
+%% 路由调用削减:最低 B NA/NM 2.0,最高 A scatter
+\newcommand{\CostMultAfter}{4.54}
+\newcommand{\CostMultBefore}{17.4}
+
+已写回 86 个宏到 paper01_SCI\CAIE\paper01_CN_v3.tex

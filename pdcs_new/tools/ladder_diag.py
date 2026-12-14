@@ -30,6 +30,7 @@ makespan,所以那样是对的;但论文第 5.7 小节的代价律、5.3 小节�
 运行(pdcs_new/ 目录下):
   py -u -m tools.ladder_diag [--budget 90] [--seeds 42,7,2024] [--only 名字,名字]
                              [--case-study "A funnel"] [--no-conv]
+                             [--out-dir 目录]   # 缺省 output/,分片时写到子目录再合并
 
 Fill in the three things the baseline ladder did not record: per-arm cost, the convergence trace, and timetables for the case study.
 
@@ -56,6 +57,7 @@ Outputs (pdcs_new/output/):
 Run (from the pdcs_new/ directory):
   py -u -m tools.ladder_diag [--budget 90] [--seeds 42,7,2024] [--only name,name]
                              [--case-study "A funnel"] [--no-conv]
+                             [--out-dir dir]   # default output/; shards go to a subdir then merge
 """
 from __future__ import annotations
 
@@ -184,6 +186,7 @@ def main() -> int:
           f"{len(seeds)} 个")
     print("口径:只记成本与轨迹供画图;正文的统计主张仍以 baseline_ladder.csv 为准\n")
 
+    OUT = opt("--out-dir", globals()["OUT"])
     os.makedirs(OUT, exist_ok=True)
     cost_rows: List[str] = []
     conv_rows: List[str] = []
