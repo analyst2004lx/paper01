@@ -1,0 +1,23 @@
+
+===== 2026-12-12T01:21:31+08:00 =====
+$ py -3 -u -m tools.samegen_check --gen 30 --seeds 42,7,2024,13,1,8,99,123,777,31415 --only A funnel --out rerun_v3\shards\samegen\A_funnel.csv
+A funnel       B1 seed=42     Cmax=  68.00 decodes=  2907      30s
+A funnel       B2 seed=42     Cmax=  56.00 decodes=  3094      86s
+A funnel       B1 seed=7      Cmax=  63.00 decodes=  2833      28s
+A funnel       B2 seed=7      Cmax=  56.00 decodes=  2993      97s
+A funnel       B1 seed=2024   Cmax=  67.00 decodes=  2846      28s
+A funnel       B2 seed=2024   Cmax=  52.00 decodes=  2773      87s
+A funnel       B1 seed=13     Cmax=  66.00 decodes=  2741      27s
+A funnel       B2 seed=13     Cmax=  55.00 decodes=  2880      94s
+A funnel       B1 seed=1      Cmax=  60.00 decodes=  2816      27s
+A funnel       B2 seed=1      Cmax=  57.00 decodes=  2948      95s
+A funnel       B1 seed=8      Cmax=  58.00 decodes=  2618      25s
+A funnel       B2 seed=8      Cmax=  54.00 decodes=  2836      93s
+A funnel       B1 seed=99     Cmax=  59.00 decodes=  2818      28s
+A funnel       B2 seed=99     Cmax=  57.00 decodes=  2933      93s
+A funnel       B1 seed=123    Cmax=  61.00 decodes=  2980      30s
+A funnel       B2 seed=123    Cmax=  59.00 decodes=  3041     102s
+A funnel       B1 seed=777    Cmax=  59.00 decodes=  2629      26s
+A funnel       B2 seed=777    Cmax=  51.00 decodes=  3011      83s
+A funnel       B1 seed=31415  Cmax=  62.00 decodes=  2942      27s
+A funnel       B2 seed=31415  Cmax=  54.00 decodes=  2759      83s

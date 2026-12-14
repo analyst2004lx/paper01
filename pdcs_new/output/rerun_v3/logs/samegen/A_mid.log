@@ -1,0 +1,23 @@
+
+===== 2026-12-12T02:01:45+08:00 =====
+$ py -3 -u -m tools.samegen_check --gen 30 --seeds 42,7,2024,13,1,8,99,123,777,31415 --only A mid --out rerun_v3\shards\samegen\A_mid.csv
+A mid          B1 seed=42     Cmax=  54.00 decodes=  2763      27s
+A mid          B2 seed=42     Cmax=  53.00 decodes=  2789      78s
+A mid          B1 seed=7      Cmax=  53.00 decodes=  2947      26s
+A mid          B2 seed=7      Cmax=  54.00 decodes=  2955      81s
+A mid          B1 seed=2024   Cmax=  59.00 decodes=  2916      29s
+A mid          B2 seed=2024   Cmax=  59.00 decodes=  2865      81s
+A mid          B1 seed=13     Cmax=  54.00 decodes=  2865      27s
+A mid          B2 seed=13     Cmax=  47.00 decodes=  2877      65s
+A mid          B1 seed=1      Cmax=  51.00 decodes=  2919      25s
+A mid          B2 seed=1      Cmax=  48.00 decodes=  2947      70s
+A mid          B1 seed=8      Cmax=  52.00 decodes=  2947      27s
+A mid          B2 seed=8      Cmax=  49.00 decodes=  2896      84s
+A mid          B1 seed=99     Cmax=  56.00 decodes=  2768      26s
+A mid          B2 seed=99     Cmax=  57.00 decodes=  3022     107s
+A mid          B1 seed=123    Cmax=  49.00 decodes=  2819      26s
+A mid          B2 seed=123    Cmax=  50.00 decodes=  2984      89s
+A mid          B1 seed=777    Cmax=  55.00 decodes=  2940      27s
+A mid          B2 seed=777    Cmax=  51.00 decodes=  2875      74s
+A mid          B1 seed=31415  Cmax=  49.00 decodes=  2874      26s
+A mid          B2 seed=31415  Cmax=  49.00 decodes=  2991      78s

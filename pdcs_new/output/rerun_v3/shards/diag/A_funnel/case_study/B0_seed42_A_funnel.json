@@ -1,0 +1,2632 @@
+{
+ "arm": "B0",
+ "case": "A funnel",
+ "seed": 42,
+ "contention": 0.22213175694827111,
+ "surrogate": 38.0,
+ "chain": [
+  {
+   "kind": "corridor",
+   "job": 5,
+   "i": 4,
+   "corridor": "f1|w0",
+   "agv": 11,
+   "t_start": 54.0,
+   "t_end": 57.0,
+   "amount": 3.0
+  },
+  {
+   "kind": "vehicle",
+   "job": 5,
+   "i": 4,
+   "corridor": null,
+   "agv": 11,
+   "t_start": 42.0,
+   "t_end": 62.0,
+   "amount": 20.0
+  },
+  {
+   "kind": "operation",
+   "job": 6,
+   "i": 1,
+   "corridor": null,
+   "agv": null,
+   "t_start": 33.0,
+   "t_end": 34.0,
+   "amount": 1.0
+  },
+  {
+   "kind": "corridor",
+   "job": 6,
+   "i": 1,
+   "corridor": "e1|v0",
+   "agv": 11,
+   "t_start": 0.0,
+   "t_end": 10.0,
+   "amount": 10.0
+  },
+  {
+   "kind": "corridor",
+   "job": 6,
+   "i": 1,
+   "corridor": "a1|a2",
+   "agv": 11,
+   "t_start": 12.0,
+   "t_end": 16.0,
+   "amount": 4.0
+  },
+  {
+   "kind": "corridor",
+   "job": 6,
+   "i": 1,
+   "corridor": "a2|a3",
+   "agv": 11,
+   "t_start": 17.0,
+   "t_end": 20.0,
+   "amount": 3.0
+  },
+  {
+   "kind": "corridor",
+   "job": 6,
+   "i": 1,
+   "corridor": "a3|a4",
+   "agv": 11,
+   "t_start": 21.0,
+   "t_end": 22.0,
+   "amount": 1.0
+  },
+  {
+   "kind": "corridor",
+   "job": 6,
+   "i": 1,
+   "corridor": "a4|g1",
+   "agv": 11,
+   "t_start": 23.0,
+   "t_end": 25.0,
+   "amount": 2.0
+  },
+  {
+   "kind": "upstream",
+   "job": 6,
+   "i": 1,
+   "corridor": null,
+   "agv": null,
+   "t_start": 0.0,
+   "t_end": 0.0,
+   "amount": 0.0
+  }
+ ],
+ "instance": "S12x8x12-LS11-H0.3-F0.6-A12-s42",
+ "delta_return": 1,
+ "makespan": 67.0,
+ "operations": [
+  {
+   "job": 1,
+   "i": 1,
+   "machine": 1,
+   "start": 4.0,
+   "finish": 5.0
+  },
+  {
+   "job": 1,
+   "i": 2,
+   "machine": 5,
+   "start": 18.0,
+   "finish": 20.0
+  },
+  {
+   "job": 1,
+   "i": 3,
+   "machine": 5,
+   "start": 44.0,
+   "finish": 45.0
+  },
+  {
+   "job": 2,
+   "i": 1,
+   "machine": 1,
+   "start": 18.0,
+   "finish": 20.0
+  },
+  {
+   "job": 2,
+   "i": 2,
+   "machine": 3,
+   "start": 35.0,
+   "finish": 37.0
+  },
+  {
+   "job": 2,
+   "i": 3,
+   "machine": 3,
+   "start": 37.0,
+   "finish": 39.0
+  },
+  {
+   "job": 3,
+   "i": 1,
+   "machine": 6,
+   "start": 16.0,
+   "finish": 19.0
+  },
+  {
+   "job": 3,
+   "i": 2,
+   "machine": 6,
+   "start": 19.0,
+   "finish": 21.0
+  },
+  {
+   "job": 3,
+   "i": 3,
+   "machine": 5,
+   "start": 42.0,
+   "finish": 44.0
+  },
+  {
+   "job": 4,
+   "i": 1,
+   "machine": 3,
+   "start": 7.0,
+   "finish": 12.0
+  },
+  {
+   "job": 4,
+   "i": 2,
+   "machine": 3,
+   "start": 32.0,
+   "finish": 34.0
+  },
+  {
+   "job": 4,
+   "i": 3,
+   "machine": 5,
+   "start": 52.0,
+   "finish": 53.0
+  },
+  {
+   "job": 5,
+   "i": 1,
+   "machine": 8,
+   "start": 31.0,
+   "finish": 32.0
+  },
+  {
+   "job": 5,
+   "i": 2,
+   "machine": 7,
+   "start": 37.0,
+   "finish": 40.0
+  },
+  {
+   "job": 5,
+   "i": 3,
+   "machine": 7,
+   "start": 40.0,
+   "finish": 42.0
+  },
+  {
+   "job": 6,
+   "i": 1,
+   "machine": 5,
+   "start": 33.0,
+   "finish": 34.0
+  },
+  {
+   "job": 6,
+   "i": 2,
+   "machine": 5,
+   "start": 34.0,
+   "finish": 36.0
+  },
+  {
+   "job": 6,
+   "i": 3,
+   "machine": 6,
+   "start": 41.0,
+   "finish": 43.0
+  },
+  {
+   "job": 7,
+   "i": 1,
+   "machine": 2,
+   "start": 9.0,
+   "finish": 11.0
+  },
+  {
+   "job": 7,
+   "i": 2,
+   "machine": 7,
+   "start": 28.0,
+   "finish": 31.0
+  },
+  {
+   "job": 7,
+   "i": 3,
+   "machine": 8,
+   "start": 36.0,
+   "finish": 39.0
+  },
+  {
+   "job": 8,
+   "i": 1,
+   "machine": 2,
+   "start": 12.0,
+   "finish": 16.0
+  },
+  {
+   "job": 8,
+   "i": 2,
+   "machine": 2,
+   "start": 16.0,
+   "finish": 18.0
+  },
+  {
+   "job": 8,
+   "i": 3,
+   "machine": 1,
+   "start": 32.0,
+   "finish": 34.0
+  },
+  {
+   "job": 9,
+   "i": 1,
+   "machine": 4,
+   "start": 24.0,
+   "finish": 26.0
+  },
+  {
+   "job": 9,
+   "i": 2,
+   "machine": 3,
+   "start": 31.0,
+   "finish": 32.0
+  },
+  {
+   "job": 9,
+   "i": 3,
+   "machine": 3,
+   "start": 34.0,
+   "finish": 35.0
+  },
+  {
+   "job": 10,
+   "i": 1,
+   "machine": 1,
+   "start": 12.0,
+   "finish": 13.0
+  },
+  {
+   "job": 10,
+   "i": 2,
+   "machine": 5,
+   "start": 45.0,
+   "finish": 46.0
+  },
+  {
+   "job": 10,
+   "i": 3,
+   "machine": 5,
+   "start": 46.0,
+   "finish": 48.0
+  },
+  {
+   "job": 11,
+   "i": 1,
+   "machine": 7,
+   "start": 23.0,
+   "finish": 24.0
+  },
+  {
+   "job": 11,
+   "i": 2,
+   "machine": 6,
+   "start": 29.0,
+   "finish": 30.0
+  },
+  {
+   "job": 11,
+   "i": 3,
+   "machine": 6,
+   "start": 43.0,
+   "finish": 45.0
+  },
+  {
+   "job": 12,
+   "i": 1,
+   "machine": 3,
+   "start": 12.0,
+   "finish": 13.0
+  },
+  {
+   "job": 12,
+   "i": 2,
+   "machine": 6,
+   "start": 31.0,
+   "finish": 32.0
+  },
+  {
+   "job": 12,
+   "i": 3,
+   "machine": 7,
+   "start": 52.0,
+   "finish": 55.0
+  }
+ ],
+ "returns": [
+  {
+   "job": 1,
+   "complete": 61.0
+  },
+  {
+   "job": 2,
+   "complete": 59.0
+  },
+  {
+   "job": 3,
+   "complete": 51.0
+  },
+  {
+   "job": 4,
+   "complete": 65.0
+  },
+  {
+   "job": 5,
+   "complete": 67.0
+  },
+  {
+   "job": 6,
+   "complete": 56.0
+  },
+  {
+   "job": 7,
+   "complete": 44.0
+  },
+  {
+   "job": 8,
+   "complete": 57.0
+  },
+  {
+   "job": 9,
+   "complete": 49.0
+  },
+  {
+   "job": 10,
+   "complete": 55.0
+  },
+  {
+   "job": 11,
+   "complete": 52.0
+  },
+  {
+   "job": 12,
+   "complete": 62.0
+  }
+ ],
+ "agv_segments": [
+  {
+   "agv": 1,
+   "u": "v0",
+   "v": "e1",
+   "enter": 0.0,
+   "exit": 1.0,
+   "task": "J1-1-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "e1",
+   "v": "a1",
+   "enter": 1.0,
+   "exit": 2.0,
+   "task": "J1-1-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "a1",
+   "v": "r1",
+   "enter": 2.0,
+   "exit": 4.0,
+   "task": "J1-1-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "r1",
+   "v": "a1",
+   "enter": 5.0,
+   "exit": 7.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "a1",
+   "v": "a2",
+   "enter": 7.0,
+   "exit": 8.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "a2",
+   "v": "a3",
+   "enter": 8.0,
+   "exit": 9.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "a3",
+   "v": "a4",
+   "enter": 9.0,
+   "exit": 10.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "a4",
+   "v": "g1",
+   "enter": 10.0,
+   "exit": 13.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "g1",
+   "v": "b1",
+   "enter": 13.0,
+   "exit": 16.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "b1",
+   "v": "r5",
+   "enter": 16.0,
+   "exit": 18.0,
+   "task": "J1-2-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "r5",
+   "v": "b1",
+   "enter": 36.0,
+   "exit": 38.0,
+   "task": "J6-3-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "b1",
+   "v": "b2",
+   "enter": 38.0,
+   "exit": 39.0,
+   "task": "J6-3-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "b2",
+   "v": "r6",
+   "enter": 39.0,
+   "exit": 41.0,
+   "task": "J6-3-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "r6",
+   "v": "b2",
+   "enter": 45.0,
+   "exit": 47.0,
+   "task": "J11-4-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "b2",
+   "v": "b3",
+   "enter": 48.0,
+   "exit": 49.0,
+   "task": "J11-4-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "b3",
+   "v": "b4",
+   "enter": 49.0,
+   "exit": 50.0,
+   "task": "J11-4-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "b4",
+   "v": "f1",
+   "enter": 50.0,
+   "exit": 51.0,
+   "task": "J11-4-loaded"
+  },
+  {
+   "agv": 1,
+   "u": "f1",
+   "v": "w0",
+   "enter": 51.0,
+   "exit": 52.0,
+   "task": "J11-4-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "v0",
+   "v": "e1",
+   "enter": 1.0,
+   "exit": 2.0,
+   "task": "J4-1-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "e1",
+   "v": "a1",
+   "enter": 2.0,
+   "exit": 3.0,
+   "task": "J4-1-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "a1",
+   "v": "a2",
+   "enter": 3.0,
+   "exit": 4.0,
+   "task": "J4-1-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "a2",
+   "v": "a3",
+   "enter": 4.0,
+   "exit": 5.0,
+   "task": "J4-1-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "a3",
+   "v": "r3",
+   "enter": 5.0,
+   "exit": 7.0,
+   "task": "J4-1-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "r3",
+   "v": "a3",
+   "enter": 13.0,
+   "exit": 15.0,
+   "task": "J12-2-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "a3",
+   "v": "a4",
+   "enter": 18.0,
+   "exit": 19.0,
+   "task": "J12-2-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "a4",
+   "v": "g1",
+   "enter": 22.0,
+   "exit": 25.0,
+   "task": "J12-2-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "g1",
+   "v": "b1",
+   "enter": 25.0,
+   "exit": 28.0,
+   "task": "J12-2-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "b1",
+   "v": "b2",
+   "enter": 28.0,
+   "exit": 29.0,
+   "task": "J12-2-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "b2",
+   "v": "r6",
+   "enter": 29.0,
+   "exit": 31.0,
+   "task": "J12-2-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "r6",
+   "v": "b2",
+   "enter": 33.0,
+   "exit": 35.0,
+   "task": "R3-reloc"
+  },
+  {
+   "agv": 2,
+   "u": "b2",
+   "v": "b3",
+   "enter": 35.0,
+   "exit": 36.0,
+   "task": "R3-reloc"
+  },
+  {
+   "agv": 2,
+   "u": "b3",
+   "v": "b4",
+   "enter": 36.0,
+   "exit": 37.0,
+   "task": "R3-reloc"
+  },
+  {
+   "agv": 2,
+   "u": "b4",
+   "v": "f1",
+   "enter": 37.0,
+   "exit": 38.0,
+   "task": "R3-reloc"
+  },
+  {
+   "agv": 2,
+   "u": "f1",
+   "v": "w0",
+   "enter": 38.0,
+   "exit": 39.0,
+   "task": "R3-reloc"
+  },
+  {
+   "agv": 2,
+   "u": "w0",
+   "v": "f1",
+   "enter": 39.0,
+   "exit": 40.0,
+   "task": "J12-3-empty"
+  },
+  {
+   "agv": 2,
+   "u": "f1",
+   "v": "b4",
+   "enter": 40.0,
+   "exit": 41.0,
+   "task": "J12-3-empty"
+  },
+  {
+   "agv": 2,
+   "u": "b4",
+   "v": "b3",
+   "enter": 41.0,
+   "exit": 42.0,
+   "task": "J12-3-empty"
+  },
+  {
+   "agv": 2,
+   "u": "b3",
+   "v": "b2",
+   "enter": 42.0,
+   "exit": 43.0,
+   "task": "J12-3-empty"
+  },
+  {
+   "agv": 2,
+   "u": "b2",
+   "v": "r6",
+   "enter": 43.0,
+   "exit": 45.0,
+   "task": "J12-3-empty"
+  },
+  {
+   "agv": 2,
+   "u": "r6",
+   "v": "b2",
+   "enter": 47.0,
+   "exit": 49.0,
+   "task": "J12-3-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "b2",
+   "v": "b3",
+   "enter": 49.0,
+   "exit": 50.0,
+   "task": "J12-3-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "b3",
+   "v": "r7",
+   "enter": 50.0,
+   "exit": 52.0,
+   "task": "J12-3-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "r7",
+   "v": "b3",
+   "enter": 55.0,
+   "exit": 57.0,
+   "task": "J12-4-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "b3",
+   "v": "b4",
+   "enter": 58.0,
+   "exit": 59.0,
+   "task": "J12-4-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "b4",
+   "v": "f1",
+   "enter": 60.0,
+   "exit": 61.0,
+   "task": "J12-4-loaded"
+  },
+  {
+   "agv": 2,
+   "u": "f1",
+   "v": "w0",
+   "enter": 61.0,
+   "exit": 62.0,
+   "task": "J12-4-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "v0",
+   "v": "e1",
+   "enter": 2.0,
+   "exit": 3.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "e1",
+   "v": "a1",
+   "enter": 3.0,
+   "exit": 4.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "a1",
+   "v": "a2",
+   "enter": 4.0,
+   "exit": 5.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "a2",
+   "v": "a3",
+   "enter": 5.0,
+   "exit": 6.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "a3",
+   "v": "a4",
+   "enter": 6.0,
+   "exit": 7.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "a4",
+   "v": "g1",
+   "enter": 7.0,
+   "exit": 10.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "g1",
+   "v": "b1",
+   "enter": 10.0,
+   "exit": 13.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b1",
+   "v": "b2",
+   "enter": 13.0,
+   "exit": 14.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b2",
+   "v": "r6",
+   "enter": 14.0,
+   "exit": 16.0,
+   "task": "J3-1-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "r6",
+   "v": "b2",
+   "enter": 16.0,
+   "exit": 18.0,
+   "task": "R1-reloc"
+  },
+  {
+   "agv": 3,
+   "u": "b2",
+   "v": "b3",
+   "enter": 18.0,
+   "exit": 19.0,
+   "task": "R1-reloc"
+  },
+  {
+   "agv": 3,
+   "u": "b3",
+   "v": "b4",
+   "enter": 19.0,
+   "exit": 20.0,
+   "task": "R1-reloc"
+  },
+  {
+   "agv": 3,
+   "u": "b4",
+   "v": "f1",
+   "enter": 20.0,
+   "exit": 21.0,
+   "task": "R1-reloc"
+  },
+  {
+   "agv": 3,
+   "u": "f1",
+   "v": "w0",
+   "enter": 21.0,
+   "exit": 22.0,
+   "task": "R1-reloc"
+  },
+  {
+   "agv": 3,
+   "u": "w0",
+   "v": "f1",
+   "enter": 22.0,
+   "exit": 23.0,
+   "task": "J3-3-empty"
+  },
+  {
+   "agv": 3,
+   "u": "f1",
+   "v": "b4",
+   "enter": 23.0,
+   "exit": 24.0,
+   "task": "J3-3-empty"
+  },
+  {
+   "agv": 3,
+   "u": "b4",
+   "v": "b3",
+   "enter": 25.0,
+   "exit": 26.0,
+   "task": "J3-3-empty"
+  },
+  {
+   "agv": 3,
+   "u": "b3",
+   "v": "b2",
+   "enter": 28.0,
+   "exit": 29.0,
+   "task": "J3-3-empty"
+  },
+  {
+   "agv": 3,
+   "u": "b2",
+   "v": "r6",
+   "enter": 35.0,
+   "exit": 37.0,
+   "task": "J3-3-empty"
+  },
+  {
+   "agv": 3,
+   "u": "r6",
+   "v": "b2",
+   "enter": 37.0,
+   "exit": 39.0,
+   "task": "J3-3-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b2",
+   "v": "b1",
+   "enter": 39.0,
+   "exit": 40.0,
+   "task": "J3-3-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b1",
+   "v": "r5",
+   "enter": 40.0,
+   "exit": 42.0,
+   "task": "J3-3-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "r5",
+   "v": "b1",
+   "enter": 44.0,
+   "exit": 46.0,
+   "task": "J3-4-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b1",
+   "v": "b2",
+   "enter": 46.0,
+   "exit": 47.0,
+   "task": "J3-4-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b2",
+   "v": "b3",
+   "enter": 47.0,
+   "exit": 48.0,
+   "task": "J3-4-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b3",
+   "v": "b4",
+   "enter": 48.0,
+   "exit": 49.0,
+   "task": "J3-4-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "b4",
+   "v": "f1",
+   "enter": 49.0,
+   "exit": 50.0,
+   "task": "J3-4-loaded"
+  },
+  {
+   "agv": 3,
+   "u": "f1",
+   "v": "w0",
+   "enter": 50.0,
+   "exit": 51.0,
+   "task": "J3-4-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "v0",
+   "v": "e1",
+   "enter": 3.0,
+   "exit": 4.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "e1",
+   "v": "a1",
+   "enter": 4.0,
+   "exit": 5.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "a1",
+   "v": "a2",
+   "enter": 5.0,
+   "exit": 6.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "a2",
+   "v": "a3",
+   "enter": 6.0,
+   "exit": 7.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "a3",
+   "v": "a4",
+   "enter": 7.0,
+   "exit": 8.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "a4",
+   "v": "g1",
+   "enter": 13.0,
+   "exit": 16.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "g1",
+   "v": "b1",
+   "enter": 16.0,
+   "exit": 19.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b1",
+   "v": "b2",
+   "enter": 19.0,
+   "exit": 20.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b2",
+   "v": "b3",
+   "enter": 20.0,
+   "exit": 21.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b3",
+   "v": "r7",
+   "enter": 21.0,
+   "exit": 23.0,
+   "task": "J11-1-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "r7",
+   "v": "b3",
+   "enter": 24.0,
+   "exit": 26.0,
+   "task": "J11-2-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b3",
+   "v": "b2",
+   "enter": 26.0,
+   "exit": 27.0,
+   "task": "J11-2-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b2",
+   "v": "r6",
+   "enter": 27.0,
+   "exit": 29.0,
+   "task": "J11-2-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "r6",
+   "v": "b2",
+   "enter": 31.0,
+   "exit": 33.0,
+   "task": "R2-reloc"
+  },
+  {
+   "agv": 4,
+   "u": "b2",
+   "v": "b3",
+   "enter": 33.0,
+   "exit": 34.0,
+   "task": "R2-reloc"
+  },
+  {
+   "agv": 4,
+   "u": "b3",
+   "v": "b4",
+   "enter": 35.0,
+   "exit": 36.0,
+   "task": "R2-reloc"
+  },
+  {
+   "agv": 4,
+   "u": "b4",
+   "v": "f1",
+   "enter": 36.0,
+   "exit": 37.0,
+   "task": "R2-reloc"
+  },
+  {
+   "agv": 4,
+   "u": "f1",
+   "v": "w0",
+   "enter": 37.0,
+   "exit": 38.0,
+   "task": "R2-reloc"
+  },
+  {
+   "agv": 4,
+   "u": "w0",
+   "v": "f1",
+   "enter": 40.0,
+   "exit": 41.0,
+   "task": "J10-4-empty"
+  },
+  {
+   "agv": 4,
+   "u": "f1",
+   "v": "b4",
+   "enter": 41.0,
+   "exit": 42.0,
+   "task": "J10-4-empty"
+  },
+  {
+   "agv": 4,
+   "u": "b4",
+   "v": "b3",
+   "enter": 43.0,
+   "exit": 44.0,
+   "task": "J10-4-empty"
+  },
+  {
+   "agv": 4,
+   "u": "b3",
+   "v": "b2",
+   "enter": 44.0,
+   "exit": 45.0,
+   "task": "J10-4-empty"
+  },
+  {
+   "agv": 4,
+   "u": "b2",
+   "v": "b1",
+   "enter": 45.0,
+   "exit": 46.0,
+   "task": "J10-4-empty"
+  },
+  {
+   "agv": 4,
+   "u": "b1",
+   "v": "r5",
+   "enter": 46.0,
+   "exit": 48.0,
+   "task": "J10-4-empty"
+  },
+  {
+   "agv": 4,
+   "u": "r5",
+   "v": "b1",
+   "enter": 48.0,
+   "exit": 50.0,
+   "task": "J10-4-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b1",
+   "v": "b2",
+   "enter": 50.0,
+   "exit": 51.0,
+   "task": "J10-4-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b2",
+   "v": "b3",
+   "enter": 51.0,
+   "exit": 52.0,
+   "task": "J10-4-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b3",
+   "v": "b4",
+   "enter": 52.0,
+   "exit": 53.0,
+   "task": "J10-4-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "b4",
+   "v": "f1",
+   "enter": 53.0,
+   "exit": 54.0,
+   "task": "J10-4-loaded"
+  },
+  {
+   "agv": 4,
+   "u": "f1",
+   "v": "w0",
+   "enter": 54.0,
+   "exit": 55.0,
+   "task": "J10-4-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "v0",
+   "v": "e1",
+   "enter": 4.0,
+   "exit": 5.0,
+   "task": "J7-1-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "e1",
+   "v": "a1",
+   "enter": 5.0,
+   "exit": 6.0,
+   "task": "J7-1-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "a1",
+   "v": "a2",
+   "enter": 6.0,
+   "exit": 7.0,
+   "task": "J7-1-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "a2",
+   "v": "r2",
+   "enter": 7.0,
+   "exit": 9.0,
+   "task": "J7-1-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "r2",
+   "v": "a2",
+   "enter": 12.0,
+   "exit": 14.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "a2",
+   "v": "a3",
+   "enter": 14.0,
+   "exit": 15.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "a3",
+   "v": "a4",
+   "enter": 15.0,
+   "exit": 16.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "a4",
+   "v": "g1",
+   "enter": 16.0,
+   "exit": 19.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "g1",
+   "v": "b1",
+   "enter": 19.0,
+   "exit": 22.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "b1",
+   "v": "b2",
+   "enter": 22.0,
+   "exit": 23.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "b2",
+   "v": "b3",
+   "enter": 23.0,
+   "exit": 24.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "b3",
+   "v": "r7",
+   "enter": 26.0,
+   "exit": 28.0,
+   "task": "J7-2-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "r7",
+   "v": "b3",
+   "enter": 31.0,
+   "exit": 33.0,
+   "task": "J7-3-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "b3",
+   "v": "b4",
+   "enter": 33.0,
+   "exit": 34.0,
+   "task": "J7-3-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "b4",
+   "v": "r8",
+   "enter": 34.0,
+   "exit": 36.0,
+   "task": "J7-3-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "r8",
+   "v": "b4",
+   "enter": 39.0,
+   "exit": 41.0,
+   "task": "J7-4-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "b4",
+   "v": "f1",
+   "enter": 42.0,
+   "exit": 43.0,
+   "task": "J7-4-loaded"
+  },
+  {
+   "agv": 5,
+   "u": "f1",
+   "v": "w0",
+   "enter": 43.0,
+   "exit": 44.0,
+   "task": "J7-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "v0",
+   "v": "e1",
+   "enter": 5.0,
+   "exit": 6.0,
+   "task": "J12-1-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "e1",
+   "v": "a1",
+   "enter": 6.0,
+   "exit": 7.0,
+   "task": "J12-1-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a1",
+   "v": "a2",
+   "enter": 8.0,
+   "exit": 9.0,
+   "task": "J12-1-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a2",
+   "v": "a3",
+   "enter": 9.0,
+   "exit": 10.0,
+   "task": "J12-1-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a3",
+   "v": "r3",
+   "enter": 10.0,
+   "exit": 12.0,
+   "task": "J12-1-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "r3",
+   "v": "a3",
+   "enter": 22.0,
+   "exit": 24.0,
+   "task": "J8-3-empty"
+  },
+  {
+   "agv": 6,
+   "u": "a3",
+   "v": "a2",
+   "enter": 24.0,
+   "exit": 25.0,
+   "task": "J8-3-empty"
+  },
+  {
+   "agv": 6,
+   "u": "a2",
+   "v": "r2",
+   "enter": 25.0,
+   "exit": 27.0,
+   "task": "J8-3-empty"
+  },
+  {
+   "agv": 6,
+   "u": "r2",
+   "v": "a2",
+   "enter": 27.0,
+   "exit": 29.0,
+   "task": "J8-3-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a2",
+   "v": "a1",
+   "enter": 29.0,
+   "exit": 30.0,
+   "task": "J8-3-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a1",
+   "v": "r1",
+   "enter": 30.0,
+   "exit": 32.0,
+   "task": "J8-3-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "r1",
+   "v": "a1",
+   "enter": 34.0,
+   "exit": 36.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a1",
+   "v": "a2",
+   "enter": 36.0,
+   "exit": 37.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a2",
+   "v": "a3",
+   "enter": 37.0,
+   "exit": 38.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a3",
+   "v": "a4",
+   "enter": 40.0,
+   "exit": 41.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "a4",
+   "v": "g1",
+   "enter": 44.0,
+   "exit": 47.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "g1",
+   "v": "b1",
+   "enter": 47.0,
+   "exit": 50.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "b1",
+   "v": "b2",
+   "enter": 51.0,
+   "exit": 52.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "b2",
+   "v": "b3",
+   "enter": 53.0,
+   "exit": 54.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "b3",
+   "v": "b4",
+   "enter": 54.0,
+   "exit": 55.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "b4",
+   "v": "f1",
+   "enter": 55.0,
+   "exit": 56.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 6,
+   "u": "f1",
+   "v": "w0",
+   "enter": 56.0,
+   "exit": 57.0,
+   "task": "J8-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "v0",
+   "v": "e1",
+   "enter": 6.0,
+   "exit": 7.0,
+   "task": "J8-1-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "e1",
+   "v": "a1",
+   "enter": 7.0,
+   "exit": 8.0,
+   "task": "J8-1-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "a1",
+   "v": "a2",
+   "enter": 9.0,
+   "exit": 10.0,
+   "task": "J8-1-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "a2",
+   "v": "r2",
+   "enter": 10.0,
+   "exit": 12.0,
+   "task": "J8-1-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "r2",
+   "v": "a2",
+   "enter": 19.0,
+   "exit": 21.0,
+   "task": "J9-4-empty"
+  },
+  {
+   "agv": 7,
+   "u": "a2",
+   "v": "a3",
+   "enter": 25.0,
+   "exit": 26.0,
+   "task": "J9-4-empty"
+  },
+  {
+   "agv": 7,
+   "u": "a3",
+   "v": "r3",
+   "enter": 31.0,
+   "exit": 33.0,
+   "task": "J9-4-empty"
+  },
+  {
+   "agv": 7,
+   "u": "r3",
+   "v": "a3",
+   "enter": 35.0,
+   "exit": 37.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "a3",
+   "v": "a4",
+   "enter": 37.0,
+   "exit": 38.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "a4",
+   "v": "g1",
+   "enter": 38.0,
+   "exit": 41.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "g1",
+   "v": "b1",
+   "enter": 41.0,
+   "exit": 44.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "b1",
+   "v": "b2",
+   "enter": 44.0,
+   "exit": 45.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "b2",
+   "v": "b3",
+   "enter": 45.0,
+   "exit": 46.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "b3",
+   "v": "b4",
+   "enter": 46.0,
+   "exit": 47.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "b4",
+   "v": "f1",
+   "enter": 47.0,
+   "exit": 48.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 7,
+   "u": "f1",
+   "v": "w0",
+   "enter": 48.0,
+   "exit": 49.0,
+   "task": "J9-4-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "v0",
+   "v": "e1",
+   "enter": 7.0,
+   "exit": 8.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "e1",
+   "v": "a1",
+   "enter": 8.0,
+   "exit": 9.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "a1",
+   "v": "a2",
+   "enter": 10.0,
+   "exit": 11.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "a2",
+   "v": "a3",
+   "enter": 11.0,
+   "exit": 12.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "a3",
+   "v": "a4",
+   "enter": 12.0,
+   "exit": 13.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "a4",
+   "v": "g1",
+   "enter": 19.0,
+   "exit": 22.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "g1",
+   "v": "b1",
+   "enter": 22.0,
+   "exit": 25.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b1",
+   "v": "b2",
+   "enter": 25.0,
+   "exit": 26.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b2",
+   "v": "b3",
+   "enter": 27.0,
+   "exit": 28.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b3",
+   "v": "b4",
+   "enter": 28.0,
+   "exit": 29.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b4",
+   "v": "r8",
+   "enter": 29.0,
+   "exit": 31.0,
+   "task": "J5-1-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "r8",
+   "v": "b4",
+   "enter": 32.0,
+   "exit": 34.0,
+   "task": "J5-2-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b4",
+   "v": "b3",
+   "enter": 34.0,
+   "exit": 35.0,
+   "task": "J5-2-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b3",
+   "v": "r7",
+   "enter": 35.0,
+   "exit": 37.0,
+   "task": "J5-2-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "r7",
+   "v": "b3",
+   "enter": 37.0,
+   "exit": 39.0,
+   "task": "J6-4-empty"
+  },
+  {
+   "agv": 8,
+   "u": "b3",
+   "v": "b2",
+   "enter": 39.0,
+   "exit": 40.0,
+   "task": "J6-4-empty"
+  },
+  {
+   "agv": 8,
+   "u": "b2",
+   "v": "r6",
+   "enter": 41.0,
+   "exit": 43.0,
+   "task": "J6-4-empty"
+  },
+  {
+   "agv": 8,
+   "u": "r6",
+   "v": "b2",
+   "enter": 49.0,
+   "exit": 51.0,
+   "task": "J6-4-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b2",
+   "v": "b3",
+   "enter": 52.0,
+   "exit": 53.0,
+   "task": "J6-4-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b3",
+   "v": "b4",
+   "enter": 53.0,
+   "exit": 54.0,
+   "task": "J6-4-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "b4",
+   "v": "f1",
+   "enter": 54.0,
+   "exit": 55.0,
+   "task": "J6-4-loaded"
+  },
+  {
+   "agv": 8,
+   "u": "f1",
+   "v": "w0",
+   "enter": 55.0,
+   "exit": 56.0,
+   "task": "J6-4-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "v0",
+   "v": "e1",
+   "enter": 8.0,
+   "exit": 9.0,
+   "task": "J10-1-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "e1",
+   "v": "a1",
+   "enter": 9.0,
+   "exit": 10.0,
+   "task": "J10-1-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "a1",
+   "v": "r1",
+   "enter": 10.0,
+   "exit": 12.0,
+   "task": "J10-1-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "r1",
+   "v": "a1",
+   "enter": 14.0,
+   "exit": 16.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "a1",
+   "v": "a2",
+   "enter": 19.0,
+   "exit": 20.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "a2",
+   "v": "a3",
+   "enter": 21.0,
+   "exit": 22.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "a3",
+   "v": "a4",
+   "enter": 24.0,
+   "exit": 25.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "a4",
+   "v": "g1",
+   "enter": 28.0,
+   "exit": 31.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "g1",
+   "v": "b1",
+   "enter": 31.0,
+   "exit": 34.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "b1",
+   "v": "r5",
+   "enter": 34.0,
+   "exit": 36.0,
+   "task": "J10-2-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "r5",
+   "v": "b1",
+   "enter": 38.0,
+   "exit": 40.0,
+   "task": "R4-reloc"
+  },
+  {
+   "agv": 9,
+   "u": "b1",
+   "v": "b2",
+   "enter": 40.0,
+   "exit": 41.0,
+   "task": "R4-reloc"
+  },
+  {
+   "agv": 9,
+   "u": "b2",
+   "v": "b3",
+   "enter": 41.0,
+   "exit": 42.0,
+   "task": "R4-reloc"
+  },
+  {
+   "agv": 9,
+   "u": "b3",
+   "v": "b4",
+   "enter": 42.0,
+   "exit": 43.0,
+   "task": "R4-reloc"
+  },
+  {
+   "agv": 9,
+   "u": "b4",
+   "v": "f1",
+   "enter": 43.0,
+   "exit": 44.0,
+   "task": "R4-reloc"
+  },
+  {
+   "agv": 9,
+   "u": "f1",
+   "v": "w0",
+   "enter": 44.0,
+   "exit": 45.0,
+   "task": "R4-reloc"
+  },
+  {
+   "agv": 9,
+   "u": "w0",
+   "v": "f1",
+   "enter": 45.0,
+   "exit": 46.0,
+   "task": "J4-4-empty"
+  },
+  {
+   "agv": 9,
+   "u": "f1",
+   "v": "b4",
+   "enter": 46.0,
+   "exit": 47.0,
+   "task": "J4-4-empty"
+  },
+  {
+   "agv": 9,
+   "u": "b4",
+   "v": "b3",
+   "enter": 47.0,
+   "exit": 48.0,
+   "task": "J4-4-empty"
+  },
+  {
+   "agv": 9,
+   "u": "b3",
+   "v": "b2",
+   "enter": 54.0,
+   "exit": 55.0,
+   "task": "J4-4-empty"
+  },
+  {
+   "agv": 9,
+   "u": "b2",
+   "v": "b1",
+   "enter": 55.0,
+   "exit": 56.0,
+   "task": "J4-4-empty"
+  },
+  {
+   "agv": 9,
+   "u": "b1",
+   "v": "r5",
+   "enter": 56.0,
+   "exit": 58.0,
+   "task": "J4-4-empty"
+  },
+  {
+   "agv": 9,
+   "u": "r5",
+   "v": "b1",
+   "enter": 58.0,
+   "exit": 60.0,
+   "task": "J4-4-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "b1",
+   "v": "b2",
+   "enter": 60.0,
+   "exit": 61.0,
+   "task": "J4-4-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "b2",
+   "v": "b3",
+   "enter": 61.0,
+   "exit": 62.0,
+   "task": "J4-4-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "b3",
+   "v": "b4",
+   "enter": 62.0,
+   "exit": 63.0,
+   "task": "J4-4-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "b4",
+   "v": "f1",
+   "enter": 63.0,
+   "exit": 64.0,
+   "task": "J4-4-loaded"
+  },
+  {
+   "agv": 9,
+   "u": "f1",
+   "v": "w0",
+   "enter": 64.0,
+   "exit": 65.0,
+   "task": "J4-4-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "v0",
+   "v": "e1",
+   "enter": 9.0,
+   "exit": 10.0,
+   "task": "J9-1-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "e1",
+   "v": "a1",
+   "enter": 10.0,
+   "exit": 11.0,
+   "task": "J9-1-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a1",
+   "v": "a2",
+   "enter": 11.0,
+   "exit": 12.0,
+   "task": "J9-1-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a2",
+   "v": "a3",
+   "enter": 17.0,
+   "exit": 18.0,
+   "task": "J9-1-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a3",
+   "v": "a4",
+   "enter": 21.0,
+   "exit": 22.0,
+   "task": "J9-1-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a4",
+   "v": "r4",
+   "enter": 22.0,
+   "exit": 24.0,
+   "task": "J9-1-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "r4",
+   "v": "a4",
+   "enter": 26.0,
+   "exit": 28.0,
+   "task": "J9-2-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a4",
+   "v": "a3",
+   "enter": 28.0,
+   "exit": 29.0,
+   "task": "J9-2-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a3",
+   "v": "r3",
+   "enter": 29.0,
+   "exit": 31.0,
+   "task": "J9-2-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "r3",
+   "v": "a3",
+   "enter": 37.0,
+   "exit": 39.0,
+   "task": "J4-3-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a3",
+   "v": "a4",
+   "enter": 39.0,
+   "exit": 40.0,
+   "task": "J4-3-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "a4",
+   "v": "g1",
+   "enter": 41.0,
+   "exit": 44.0,
+   "task": "J4-3-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "g1",
+   "v": "b1",
+   "enter": 44.0,
+   "exit": 47.0,
+   "task": "J4-3-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "b1",
+   "v": "r5",
+   "enter": 50.0,
+   "exit": 52.0,
+   "task": "J4-3-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "r5",
+   "v": "b1",
+   "enter": 52.0,
+   "exit": 54.0,
+   "task": "J1-4-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "b1",
+   "v": "b2",
+   "enter": 54.0,
+   "exit": 55.0,
+   "task": "J1-4-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "b2",
+   "v": "b3",
+   "enter": 56.0,
+   "exit": 57.0,
+   "task": "J1-4-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "b3",
+   "v": "b4",
+   "enter": 57.0,
+   "exit": 58.0,
+   "task": "J1-4-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "b4",
+   "v": "f1",
+   "enter": 59.0,
+   "exit": 60.0,
+   "task": "J1-4-loaded"
+  },
+  {
+   "agv": 10,
+   "u": "f1",
+   "v": "w0",
+   "enter": 60.0,
+   "exit": 61.0,
+   "task": "J1-4-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "v0",
+   "v": "e1",
+   "enter": 10.0,
+   "exit": 11.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "e1",
+   "v": "a1",
+   "enter": 11.0,
+   "exit": 12.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "a1",
+   "v": "a2",
+   "enter": 16.0,
+   "exit": 17.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "a2",
+   "v": "a3",
+   "enter": 20.0,
+   "exit": 21.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "a3",
+   "v": "a4",
+   "enter": 22.0,
+   "exit": 23.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "a4",
+   "v": "g1",
+   "enter": 25.0,
+   "exit": 28.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "g1",
+   "v": "b1",
+   "enter": 28.0,
+   "exit": 31.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "b1",
+   "v": "r5",
+   "enter": 31.0,
+   "exit": 33.0,
+   "task": "J6-1-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "r5",
+   "v": "b1",
+   "enter": 42.0,
+   "exit": 44.0,
+   "task": "R6-reloc"
+  },
+  {
+   "agv": 11,
+   "u": "b1",
+   "v": "b2",
+   "enter": 47.0,
+   "exit": 48.0,
+   "task": "R6-reloc"
+  },
+  {
+   "agv": 11,
+   "u": "b2",
+   "v": "b3",
+   "enter": 50.0,
+   "exit": 51.0,
+   "task": "R6-reloc"
+  },
+  {
+   "agv": 11,
+   "u": "b3",
+   "v": "b4",
+   "enter": 51.0,
+   "exit": 52.0,
+   "task": "R6-reloc"
+  },
+  {
+   "agv": 11,
+   "u": "b4",
+   "v": "f1",
+   "enter": 52.0,
+   "exit": 53.0,
+   "task": "R6-reloc"
+  },
+  {
+   "agv": 11,
+   "u": "f1",
+   "v": "w0",
+   "enter": 53.0,
+   "exit": 54.0,
+   "task": "R6-reloc"
+  },
+  {
+   "agv": 11,
+   "u": "w0",
+   "v": "f1",
+   "enter": 57.0,
+   "exit": 58.0,
+   "task": "J5-4-empty"
+  },
+  {
+   "agv": 11,
+   "u": "f1",
+   "v": "b4",
+   "enter": 58.0,
+   "exit": 59.0,
+   "task": "J5-4-empty"
+  },
+  {
+   "agv": 11,
+   "u": "b4",
+   "v": "b3",
+   "enter": 59.0,
+   "exit": 60.0,
+   "task": "J5-4-empty"
+  },
+  {
+   "agv": 11,
+   "u": "b3",
+   "v": "r7",
+   "enter": 60.0,
+   "exit": 62.0,
+   "task": "J5-4-empty"
+  },
+  {
+   "agv": 11,
+   "u": "r7",
+   "v": "b3",
+   "enter": 62.0,
+   "exit": 64.0,
+   "task": "J5-4-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "b3",
+   "v": "b4",
+   "enter": 64.0,
+   "exit": 65.0,
+   "task": "J5-4-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "b4",
+   "v": "f1",
+   "enter": 65.0,
+   "exit": 66.0,
+   "task": "J5-4-loaded"
+  },
+  {
+   "agv": 11,
+   "u": "f1",
+   "v": "w0",
+   "enter": 66.0,
+   "exit": 67.0,
+   "task": "J5-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "v0",
+   "v": "e1",
+   "enter": 11.0,
+   "exit": 12.0,
+   "task": "J2-1-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "e1",
+   "v": "a1",
+   "enter": 15.0,
+   "exit": 16.0,
+   "task": "J2-1-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "a1",
+   "v": "r1",
+   "enter": 16.0,
+   "exit": 18.0,
+   "task": "J2-1-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "r1",
+   "v": "a1",
+   "enter": 20.0,
+   "exit": 22.0,
+   "task": "J2-2-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "a1",
+   "v": "a2",
+   "enter": 22.0,
+   "exit": 23.0,
+   "task": "J2-2-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "a2",
+   "v": "a3",
+   "enter": 23.0,
+   "exit": 24.0,
+   "task": "J2-2-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "a3",
+   "v": "r3",
+   "enter": 24.0,
+   "exit": 26.0,
+   "task": "J2-2-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "r3",
+   "v": "a3",
+   "enter": 26.0,
+   "exit": 28.0,
+   "task": "R5-reloc"
+  },
+  {
+   "agv": 12,
+   "u": "a3",
+   "v": "a2",
+   "enter": 28.0,
+   "exit": 29.0,
+   "task": "R5-reloc"
+  },
+  {
+   "agv": 12,
+   "u": "a2",
+   "v": "a1",
+   "enter": 30.0,
+   "exit": 31.0,
+   "task": "R5-reloc"
+  },
+  {
+   "agv": 12,
+   "u": "a1",
+   "v": "e1",
+   "enter": 31.0,
+   "exit": 32.0,
+   "task": "R5-reloc"
+  },
+  {
+   "agv": 12,
+   "u": "e1",
+   "v": "v0",
+   "enter": 32.0,
+   "exit": 33.0,
+   "task": "R5-reloc"
+  },
+  {
+   "agv": 12,
+   "u": "v0",
+   "v": "e1",
+   "enter": 33.0,
+   "exit": 34.0,
+   "task": "J2-4-empty"
+  },
+  {
+   "agv": 12,
+   "u": "e1",
+   "v": "a1",
+   "enter": 34.0,
+   "exit": 35.0,
+   "task": "J2-4-empty"
+  },
+  {
+   "agv": 12,
+   "u": "a1",
+   "v": "a2",
+   "enter": 35.0,
+   "exit": 36.0,
+   "task": "J2-4-empty"
+  },
+  {
+   "agv": 12,
+   "u": "a2",
+   "v": "a3",
+   "enter": 39.0,
+   "exit": 40.0,
+   "task": "J2-4-empty"
+  },
+  {
+   "agv": 12,
+   "u": "a3",
+   "v": "r3",
+   "enter": 40.0,
+   "exit": 42.0,
+   "task": "J2-4-empty"
+  },
+  {
+   "agv": 12,
+   "u": "r3",
+   "v": "a3",
+   "enter": 42.0,
+   "exit": 44.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "a3",
+   "v": "a4",
+   "enter": 44.0,
+   "exit": 45.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "a4",
+   "v": "g1",
+   "enter": 47.0,
+   "exit": 50.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "g1",
+   "v": "b1",
+   "enter": 50.0,
+   "exit": 53.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "b1",
+   "v": "b2",
+   "enter": 53.0,
+   "exit": 54.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "b2",
+   "v": "b3",
+   "enter": 55.0,
+   "exit": 56.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "b3",
+   "v": "b4",
+   "enter": 56.0,
+   "exit": 57.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "b4",
+   "v": "f1",
+   "enter": 57.0,
+   "exit": 58.0,
+   "task": "J2-4-loaded"
+  },
+  {
+   "agv": 12,
+   "u": "f1",
+   "v": "w0",
+   "enter": 58.0,
+   "exit": 59.0,
+   "task": "J2-4-loaded"
+  }
+ ]
+}

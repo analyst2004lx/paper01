@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "created": "2026-12-11T12:44:06+08:00",
+  "stages": {
+    "main": {
+      "status": "done",
+      "title": "主批次 baseline_ladder（9 组 × 10 种子，约 9 h）",
+      "started": "2026-12-11T18:32:16+08:00",
+      "shards": {
+        "A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\A_funnel.csv",
+          "started": "2026-12-11T12:44:06+08:00",
+          "elapsed_sec": 2907.7,
+          "finished": "2026-12-11T13:32:33+08:00"
+        },
+        "A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\A_high.csv",
+          "started": "2026-12-11T13:32:33+08:00",
+          "elapsed_sec": 2910.2,
+          "finished": "2026-12-11T14:21:04+08:00"
+        },
+        "A_mid": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\A_mid.csv",
+          "started": "2026-12-11T14:21:04+08:00",
+          "elapsed_sec": 3018.2,
+          "finished": "2026-12-11T15:11:22+08:00"
+        },
+        "A_scatter": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\A_scatter.csv",
+          "started": "2026-12-11T15:11:22+08:00",
+          "elapsed_sec": 3022.1,
+          "finished": "2026-12-11T16:01:44+08:00"
+        },
+        "B_NA_NM_0_5": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\B_NA_NM_0_5.csv",
+          "started": "2026-12-11T16:01:44+08:00",
+          "elapsed_sec": 2934.3,
+          "finished": "2026-12-11T16:50:38+08:00"
+        },
+        "B_NA_NM_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\B_NA_NM_1_0.csv",
+          "started": "2026-12-11T18:32:16+08:00",
+          "elapsed_sec": 2881.5,
+          "finished": "2026-12-11T19:20:18+08:00"
+        },
+        "B_NA_NM_2_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\B_NA_NM_2_0.csv",
+          "started": "2026-12-11T19:20:18+08:00",
+          "elapsed_sec": 2924.4,
+          "finished": "2026-12-11T20:09:02+08:00"
+        },
+        "C_F_0_3": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\C_F_0_3.csv",
+          "started": "2026-12-11T20:09:02+08:00",
+          "elapsed_sec": 2887.9,
+          "finished": "2026-12-11T20:57:10+08:00"
+        },
+        "C_F_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\main\\C_F_1_0.csv",
+          "started": "2026-12-11T20:57:10+08:00",
+          "elapsed_sec": 2888.3,
+          "finished": "2026-12-11T21:45:18+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-11T21:45:19+08:00"
+    },
+    "prune": {
+      "status": "done",
+      "title": "加速开关 prune_ablation（6 组，约 3 h）",
+      "started": "2026-12-11T21:45:19+08:00",
+      "shards": {
+        "A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\prune\\A_funnel.csv",
+          "started": "2026-12-11T21:45:19+08:00",
+          "elapsed_sec": 1870.6,
+          "finished": "2026-12-11T22:16:29+08:00"
+        },
+        "A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\prune\\A_high.csv",
+          "started": "2026-12-11T22:16:29+08:00",
+          "elapsed_sec": 1865.3,
+          "finished": "2026-12-11T22:47:35+08:00"
+        },
+        "A_scatter": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\prune\\A_scatter.csv",
+          "started": "2026-12-11T22:47:35+08:00",
+          "elapsed_sec": 1863.4,
+          "finished": "2026-12-11T23:18:38+08:00"
+        },
+        "B_NA_NM_0_5": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\prune\\B_NA_NM_0_5.csv",
+          "started": "2026-12-11T23:18:38+08:00",
+          "elapsed_sec": 1818.2,
+          "finished": "2026-12-11T23:48:56+08:00"
+        },
+        "B_NA_NM_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\prune\\B_NA_NM_1_0.csv",
+          "started": "2026-12-11T23:48:56+08:00",
+          "elapsed_sec": 1849.8,
+          "finished": "2026-12-12T00:19:46+08:00"
+        },
+        "B_NA_NM_2_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\prune\\B_NA_NM_2_0.csv",
+          "started": "2026-12-12T00:19:46+08:00",
+          "elapsed_sec": 1934.1,
+          "finished": "2026-12-12T00:52:00+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-12T00:52:07+08:00"
+    },
+    "diag": {
+      "status": "done",
+      "title": "开销诊断 ladder_diag（3 组 × 3 种子，约 0.5 h）",
+      "started": "2026-12-12T00:52:07+08:00",
+      "shards": {
+        "A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\diag\\A_funnel\\ladder_cost.csv",
+          "started": "2026-12-12T00:52:07+08:00",
+          "elapsed_sec": 591.3,
+          "finished": "2026-12-12T01:01:58+08:00"
+        },
+        "A_mid": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\diag\\A_mid\\ladder_cost.csv",
+          "started": "2026-12-12T01:01:58+08:00",
+          "elapsed_sec": 592.2,
+          "finished": "2026-12-12T01:11:51+08:00"
+        },
+        "B_NA_NM_0_5": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\diag\\B_NA_NM_0_5\\ladder_cost.csv",
+          "started": "2026-12-12T01:11:51+08:00",
+          "elapsed_sec": 576.6,
+          "finished": "2026-12-12T01:21:27+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-12T01:21:31+08:00"
+    },
+    "samegen": {
+      "status": "done",
+      "title": "同代数对照 samegen（9 组 × 10 种子 × 30 代，约 10 h）",
+      "started": "2026-12-12T01:21:31+08:00",
+      "shards": {
+        "A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\A_funnel.csv",
+          "started": "2026-12-12T01:21:31+08:00",
+          "elapsed_sec": 1185.9,
+          "finished": "2026-12-12T01:41:17+08:00"
+        },
+        "A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\A_high.csv",
+          "started": "2026-12-12T01:41:17+08:00",
+          "elapsed_sec": 1228.6,
+          "finished": "2026-12-12T02:01:45+08:00"
+        },
+        "A_mid": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\A_mid.csv",
+          "started": "2026-12-12T02:01:45+08:00",
+          "elapsed_sec": 1074.6,
+          "finished": "2026-12-12T02:19:40+08:00"
+        },
+        "A_scatter": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\A_scatter.csv",
+          "started": "2026-12-12T02:19:40+08:00",
+          "elapsed_sec": 922.0,
+          "finished": "2026-12-12T02:35:02+08:00"
+        },
+        "B_NA_NM_0_5": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\B_NA_NM_0_5.csv",
+          "started": "2026-12-12T02:35:02+08:00",
+          "elapsed_sec": 623.8,
+          "finished": "2026-12-12T02:45:26+08:00"
+        },
+        "B_NA_NM_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\B_NA_NM_1_0.csv",
+          "started": "2026-12-12T02:45:26+08:00",
+          "elapsed_sec": 897.5,
+          "finished": "2026-12-12T03:00:23+08:00"
+        },
+        "B_NA_NM_2_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\B_NA_NM_2_0.csv",
+          "started": "2026-12-12T03:00:23+08:00",
+          "elapsed_sec": 1887.0,
+          "finished": "2026-12-12T03:31:50+08:00"
+        },
+        "C_F_0_3": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\C_F_0_3.csv",
+          "started": "2026-12-12T03:31:50+08:00",
+          "elapsed_sec": 1277.7,
+          "finished": "2026-12-12T03:53:08+08:00"
+        },
+        "C_F_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\samegen\\C_F_1_0.csv",
+          "started": "2026-12-12T03:53:08+08:00",
+          "elapsed_sec": 1128.1,
+          "finished": "2026-12-12T04:11:56+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-12T04:11:56+08:00"
+    },
+    "sens_c": {
+      "status": "done",
+      "title": "敏感性 c∈{1,∞}（S11/S21，约 3 h；c=2 抽自主批次）",
+      "started": "2026-12-12T04:11:56+08:00",
+      "shards": {
+        "c1_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c\\c1_A_funnel.csv",
+          "started": "2026-12-12T04:11:56+08:00",
+          "elapsed_sec": 2011.9,
+          "finished": "2026-12-12T04:45:28+08:00"
+        },
+        "c1_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c\\c1_A_high.csv",
+          "started": "2026-12-12T04:45:28+08:00",
+          "elapsed_sec": 2014.8,
+          "finished": "2026-12-12T05:19:03+08:00"
+        },
+        "cinf_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c\\cinf_A_funnel.csv",
+          "started": "2026-12-12T05:19:03+08:00",
+          "elapsed_sec": 1996.6,
+          "finished": "2026-12-12T05:52:19+08:00"
+        },
+        "cinf_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c\\cinf_A_high.csv",
+          "started": "2026-12-12T05:52:19+08:00",
+          "elapsed_sec": 1996.3,
+          "finished": "2026-12-12T06:25:36+08:00"
+        }
+      },
+      "harvested": false,
+      "finished": "2026-12-12T06:25:36+08:00"
+    },
+    "sens_c_mid": {
+      "status": "done",
+      "title": "敏感性 c=3…10 加密（约 12 h）",
+      "started": "2026-12-12T06:25:36+08:00",
+      "shards": {
+        "c3_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c3_A_funnel.csv",
+          "started": "2026-12-12T06:25:36+08:00",
+          "elapsed_sec": 2000.3,
+          "finished": "2026-12-12T06:58:56+08:00"
+        },
+        "c3_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c3_A_high.csv",
+          "started": "2026-12-12T06:58:56+08:00",
+          "elapsed_sec": 1999.7,
+          "finished": "2026-12-12T07:32:16+08:00"
+        },
+        "c4_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c4_A_funnel.csv",
+          "started": "2026-12-12T07:32:16+08:00",
+          "elapsed_sec": 2002.9,
+          "finished": "2026-12-12T08:05:39+08:00"
+        },
+        "c4_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c4_A_high.csv",
+          "started": "2026-12-12T08:05:39+08:00",
+          "elapsed_sec": 2000.3,
+          "finished": "2026-12-12T08:38:59+08:00"
+        },
+        "c5_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c5_A_funnel.csv",
+          "started": "2026-12-12T08:38:59+08:00",
+          "elapsed_sec": 2000.3,
+          "finished": "2026-12-12T09:12:19+08:00"
+        },
+        "c5_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c5_A_high.csv",
+          "started": "2026-12-12T09:12:19+08:00",
+          "elapsed_sec": 1997.5,
+          "finished": "2026-12-12T09:45:37+08:00"
+        },
+        "c6_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c6_A_funnel.csv",
+          "started": "2026-12-12T09:45:37+08:00",
+          "elapsed_sec": 1996.5,
+          "finished": "2026-12-12T10:18:53+08:00"
+        },
+        "c6_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c6_A_high.csv",
+          "started": "2026-12-12T10:18:53+08:00",
+          "elapsed_sec": 1997.8,
+          "finished": "2026-12-12T10:52:11+08:00"
+        },
+        "c7_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c7_A_funnel.csv",
+          "started": "2026-12-12T10:52:11+08:00",
+          "elapsed_sec": 2001.1,
+          "finished": "2026-12-12T11:25:32+08:00"
+        },
+        "c7_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c7_A_high.csv",
+          "started": "2026-12-12T11:25:32+08:00",
+          "elapsed_sec": 2002.9,
+          "finished": "2026-12-12T11:58:55+08:00"
+        },
+        "c8_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c8_A_funnel.csv",
+          "started": "2026-12-12T11:58:55+08:00",
+          "elapsed_sec": 1995.4,
+          "finished": "2026-12-12T12:32:10+08:00"
+        },
+        "c8_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c8_A_high.csv",
+          "started": "2026-12-12T12:32:10+08:00",
+          "elapsed_sec": 1988.9,
+          "finished": "2026-12-12T13:05:19+08:00"
+        },
+        "c9_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c9_A_funnel.csv",
+          "started": "2026-12-12T13:05:19+08:00",
+          "elapsed_sec": 1996.6,
+          "finished": "2026-12-12T13:38:36+08:00"
+        },
+        "c9_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c9_A_high.csv",
+          "started": "2026-12-12T13:38:36+08:00",
+          "elapsed_sec": 1997.5,
+          "finished": "2026-12-12T14:11:53+08:00"
+        },
+        "c10_A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c10_A_funnel.csv",
+          "started": "2026-12-12T14:11:53+08:00",
+          "elapsed_sec": 2004.2,
+          "finished": "2026-12-12T14:45:18+08:00"
+        },
+        "c10_A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_c_mid\\c10_A_high.csv",
+          "started": "2026-12-12T14:45:18+08:00",
+          "elapsed_sec": 1998.9,
+          "finished": "2026-12-12T15:18:37+08:00"
+        }
+      },
+      "harvested": false,
+      "finished": "2026-12-12T15:18:37+08:00"
+    },
+    "sens_h": {
+      "status": "done",
+      "title": "敏感性 H∈{0,0.15,0.5}（约 2.5 h）",
+      "started": "2026-12-12T15:18:37+08:00",
+      "shards": {
+        "h0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_h\\h0.csv",
+          "started": "2026-12-12T15:18:37+08:00",
+          "elapsed_sec": 2000.0,
+          "finished": "2026-12-12T15:51:57+08:00"
+        },
+        "h015": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_h\\h015.csv",
+          "started": "2026-12-12T15:51:57+08:00",
+          "elapsed_sec": 2031.4,
+          "finished": "2026-12-12T16:25:48+08:00"
+        },
+        "h05": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\sens_h\\h05.csv",
+          "started": "2026-12-12T16:25:48+08:00",
+          "elapsed_sec": 2007.2,
+          "finished": "2026-12-12T16:59:15+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-12T16:59:17+08:00"
+    },
+    "ls": {
+      "status": "done",
+      "title": "局部搜索消融 B2noLS/B2noST（约 4.5 h）",
+      "started": "2026-12-12T16:59:17+08:00",
+      "shards": {
+        "A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\A_funnel.csv",
+          "started": "2026-12-12T16:59:17+08:00",
+          "elapsed_sec": 1815.9,
+          "finished": "2026-12-12T17:29:33+08:00"
+        },
+        "A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\A_high.csv",
+          "started": "2026-12-12T17:29:33+08:00",
+          "elapsed_sec": 1819.9,
+          "finished": "2026-12-12T17:59:53+08:00"
+        },
+        "A_mid": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\A_mid.csv",
+          "started": "2026-12-12T17:59:53+08:00",
+          "elapsed_sec": 1816.1,
+          "finished": "2026-12-12T18:30:09+08:00"
+        },
+        "A_scatter": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\A_scatter.csv",
+          "started": "2026-12-12T18:30:09+08:00",
+          "elapsed_sec": 1814.7,
+          "finished": "2026-12-12T19:00:24+08:00"
+        },
+        "B_NA_NM_0_5": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\B_NA_NM_0_5.csv",
+          "started": "2026-12-12T19:00:24+08:00",
+          "elapsed_sec": 1806.7,
+          "finished": "2026-12-12T19:30:31+08:00"
+        },
+        "B_NA_NM_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\B_NA_NM_1_0.csv",
+          "started": "2026-12-12T19:30:31+08:00",
+          "elapsed_sec": 1813.2,
+          "finished": "2026-12-12T20:00:44+08:00"
+        },
+        "B_NA_NM_2_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\B_NA_NM_2_0.csv",
+          "started": "2026-12-12T20:00:44+08:00",
+          "elapsed_sec": 1835.7,
+          "finished": "2026-12-12T20:31:20+08:00"
+        },
+        "C_F_0_3": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\C_F_0_3.csv",
+          "started": "2026-12-12T20:31:20+08:00",
+          "elapsed_sec": 1817.9,
+          "finished": "2026-12-12T21:01:37+08:00"
+        },
+        "C_F_1_0": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\ls\\C_F_1_0.csv",
+          "started": "2026-12-12T21:01:38+08:00",
+          "elapsed_sec": 1817.2,
+          "finished": "2026-12-12T21:31:55+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-12T21:31:55+08:00"
+    },
+    "lyu": {
+      "status": "done",
+      "title": "Lyu 衍生 mid 档（28 算例 × 10 种子，约 28 h）",
+      "started": "2026-12-13T09:16:00+08:00",
+      "shards": {
+        "P1": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P1.csv",
+          "started": "2026-12-12T21:31:55+08:00",
+          "elapsed_sec": 2941.0,
+          "finished": "2026-12-12T22:20:56+08:00"
+        },
+        "P2": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P2.csv",
+          "started": "2026-12-12T22:20:56+08:00",
+          "elapsed_sec": 4777.2,
+          "finished": "2026-12-12T23:40:33+08:00"
+        },
+        "P3": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P3.csv",
+          "started": "2026-12-13T09:16:00+08:00",
+          "elapsed_sec": 4986.4,
+          "finished": "2026-12-13T10:39:07+08:00"
+        },
+        "P4": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P4.csv",
+          "started": "2026-12-13T10:39:07+08:00",
+          "elapsed_sec": 5435.3,
+          "finished": "2026-12-13T12:09:42+08:00"
+        },
+        "P5": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P5.csv",
+          "started": "2026-12-13T12:09:42+08:00",
+          "elapsed_sec": 5540.6,
+          "finished": "2026-12-13T13:42:03+08:00"
+        },
+        "P6": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P6.csv",
+          "started": "2026-12-13T13:42:03+08:00",
+          "elapsed_sec": 5543.4,
+          "finished": "2026-12-13T15:14:26+08:00"
+        },
+        "P7": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P7.csv",
+          "started": "2026-12-13T15:14:26+08:00",
+          "elapsed_sec": 5529.7,
+          "finished": "2026-12-13T16:46:36+08:00"
+        },
+        "P8": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P8.csv",
+          "started": "2026-12-13T16:46:36+08:00",
+          "elapsed_sec": 5600.2,
+          "finished": "2026-12-13T18:19:56+08:00"
+        },
+        "P9": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P9.csv",
+          "started": "2026-12-13T18:19:56+08:00",
+          "elapsed_sec": 5594.5,
+          "finished": "2026-12-13T19:53:10+08:00"
+        },
+        "P10": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P10.csv",
+          "started": "2026-12-13T19:53:10+08:00",
+          "elapsed_sec": 5588.2,
+          "finished": "2026-12-13T21:26:19+08:00"
+        },
+        "P11": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P11.csv",
+          "started": "2026-12-13T21:26:19+08:00",
+          "elapsed_sec": 5591.5,
+          "finished": "2026-12-13T22:59:30+08:00"
+        },
+        "P12": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P12.csv",
+          "started": "2026-12-13T22:59:30+08:00",
+          "elapsed_sec": 5654.2,
+          "finished": "2026-12-14T00:33:44+08:00"
+        },
+        "P13": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P13.csv",
+          "started": "2026-12-14T00:33:44+08:00",
+          "elapsed_sec": 5623.3,
+          "finished": "2026-12-14T02:07:28+08:00"
+        },
+        "P14": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\lyu\\P14.csv",
+          "started": "2026-12-14T02:07:28+08:00",
+          "elapsed_sec": 5682.6,
+          "finished": "2026-12-14T03:42:10+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-14T03:42:10+08:00"
+    },
+    "converge": {
+      "status": "done",
+      "title": "早停口径缩小版（3 布局 × 4 种子，stall=200；耗时不定）",
+      "started": "2026-12-14T03:42:10+08:00",
+      "shards": {
+        "A_funnel": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\converge\\A_funnel.csv",
+          "started": "2026-12-14T03:42:10+08:00",
+          "elapsed_sec": 4909.1,
+          "finished": "2026-12-14T05:03:59+08:00"
+        },
+        "A_high": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\converge\\A_high.csv",
+          "started": "2026-12-14T05:03:59+08:00",
+          "elapsed_sec": 5816.8,
+          "finished": "2026-12-14T06:40:56+08:00"
+        },
+        "A_scatter": {
+          "status": "done",
+          "out": "C:\\Users\\analy\\Desktop\\AI_Folder\\pdcs_new\\output\\rerun_v3\\shards\\converge\\A_scatter.csv",
+          "started": "2026-12-14T06:40:56+08:00",
+          "elapsed_sec": 4600.8,
+          "finished": "2026-12-14T07:57:37+08:00"
+        }
+      },
+      "harvested": true,
+      "finished": "2026-12-14T07:57:37+08:00"
+    }
+  },
+  "updated": "2026-12-14T07:57:37+08:00"
+}
