@@ -86,7 +86,8 @@ def main() -> None:
     if "B2" in first:
         t0, y0 = first["B2"][:2]
         ax.annotate("PDCS 各种子首代完成\n（单次评价较慢）", xy=(t0, y0),
-                    xytext=(t0 + 4, y0 - 11), fontsize=FS_ANNOT, color="#08519c",
+                    xytext=(0.03, 0.06), textcoords="axes fraction",
+                    ha="left", va="bottom", fontsize=FS_ANNOT, color="#08519c",
                     arrowprops=dict(arrowstyle="->", color="#08519c", linewidth=0.7))
 
     ax.set_xlim(0, tmax * 1.01)

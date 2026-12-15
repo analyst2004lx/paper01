@@ -421,11 +421,11 @@ def update_todolist(marker: str, note: str) -> None:
 
 def harvest_main() -> None:
     cmd = ["py", "-3", "-u",
-           os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v3.py"),
+           os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v4.py"),
            "--apply"]
     rc = run_cmd(cmd, os.path.join(LOGS, "harvest_main.log"), cwd=PAPER_ROOT)
     if rc != 0:
-        raise RuntimeError(f"gen_tables_ladder_v3 失败 rc={rc}")
+        raise RuntimeError(f"gen_tables_ladder_v4 失败 rc={rc}")
     # LB gap 宏打印到日志，人工或后续粘贴；这里也追加一份
     run_cmd(["py", "-3", "-u", "-m", "tools.lb_gap"],
             os.path.join(LOGS, "harvest_lb_gap.log"))
@@ -446,7 +446,7 @@ def harvest_prune() -> None:
         print("  !! 等价性自检失败，仍继续出表", flush=True)
     rc = run_cmd(
         ["py", "-3", "-u",
-         os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v3.py"),
+         os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v4.py"),
          "--apply"],
         os.path.join(LOGS, "harvest_prune.log"), cwd=PAPER_ROOT)
     if rc != 0:
@@ -458,7 +458,7 @@ def harvest_diag() -> None:
     # 更新 Ms* 需要 ladder_cost；gen_tables 的 macro_prune 会读它
     run_cmd(
         ["py", "-3", "-u",
-         os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v3.py"),
+         os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v4.py"),
          "--apply"],
         os.path.join(LOGS, "harvest_diag_macros.log"), cwd=PAPER_ROOT)
     fig = os.path.join(PAPER_ROOT, "fig")
@@ -466,7 +466,7 @@ def harvest_diag() -> None:
         run_cmd(["py", "-3", "-u", script],
                 os.path.join(LOGS, f"harvest_{script}.log"), cwd=fig)
     # 正文若仍引用旧文件名，改为 v3
-    paper = os.path.join(PAPER_ROOT, "paper01_CN_v3.tex")
+    paper = os.path.join(PAPER_ROOT, "paper01_CN_v4.tex")
     with open(paper, encoding="utf-8") as f:
         tex = f.read()
     tex2 = tex.replace("fig/fig_protocol_CN.pdf", "fig/fig_protocol_v3_CN.pdf")
@@ -491,7 +491,7 @@ def harvest_sens() -> None:
     fig = os.path.join(PAPER_ROOT, "fig")
     run_cmd(["py", "-3", "-u", "fig_sens_capacity_v3_CN.py"],
             os.path.join(LOGS, "harvest_sens_fig.log"), cwd=fig)
-    paper = os.path.join(PAPER_ROOT, "paper01_CN_v3.tex")
+    paper = os.path.join(PAPER_ROOT, "paper01_CN_v4.tex")
     with open(paper, encoding="utf-8") as f:
         tex = f.read()
     tex2 = tex.replace("fig/fig_sens_capacity_CN.pdf",
@@ -544,7 +544,7 @@ def harvest_lyu() -> None:
 def harvest_converge() -> None:
     run_cmd(
         ["py", "-3", "-u",
-         os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v3.py")],
+         os.path.join(PAPER_ROOT, "tab", "gen_tables_ladder_v4.py")],
         os.path.join(LOGS, "harvest_converge.log"), cwd=PAPER_ROOT)
     update_todolist("protocol converge", "缩小版 converge 完成（3 布局×4 种子）")
 

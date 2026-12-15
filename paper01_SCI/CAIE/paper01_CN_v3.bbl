@@ -137,9 +137,10 @@
   Zaletelj}, \bibinfo{person}{Rok Vrabi{\v{c}}}, {and} \bibinfo{person}{Andrej
   Zde{\v{s}}ar}.} \bibinfo{year}{2026}\natexlab{}.
 \newblock \showarticletitle{Elevating Priorities for an Efficient and Complete
-  Lifelong Multi-{AGV} Pathfinding}.
+  Lifelong Multi-{AGV} Pathfinding on Roadmaps}.
 \newblock \bibinfo{journal}{\emph{Robotics and Autonomous Systems}}
-  (\bibinfo{year}{2026}).
+  \bibinfo{volume}{197} (\bibinfo{date}{mar} \bibinfo{year}{2026}),
+  \bibinfo{pages}{105295}.
 \newblock
 \href{https://doi.org/10.1016/j.robot.2025.105295}{doi:\nolinkurl{10.1016/j.robot.2025.105295}}
 
@@ -221,7 +222,8 @@
   Likhachev}.} \bibinfo{year}{2011}\natexlab{}.
 \newblock \showarticletitle{{SIPP}: Safe Interval Path Planning for Dynamic
   Environments}. In \bibinfo{booktitle}{\emph{2011 {IEEE} International
-  Conference on Robotics and Automation}}. \bibinfo{pages}{5628--5635}.
+  Conference on Robotics and Automation}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{5628--5635}.
 \newblock
 \href{https://doi.org/10.1109/ICRA.2011.5980306}{doi:\nolinkurl{10.1109/ICRA.2011.5980306}}
 
@@ -290,7 +292,8 @@
   Schedules to Reduce Travel Time Variability and Avoid Congestions in
   Conveyor-Based {AMHS} for Wafer Fabs}. In
   \bibinfo{booktitle}{\emph{Proceedings of the 2018 Winter Simulation
-  Conference}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{3502--3513}.
+  Conference}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ,
+  USA}, \bibinfo{pages}{3502--3513}.
 \newblock
 \href{https://doi.org/10.1109/WSC.2018.8632488}{doi:\nolinkurl{10.1109/WSC.2018.8632488}}
 

@@ -109,6 +109,21 @@ def write_tex(fams: dict) -> None:
             mac.append(r"\newcommand{\Sens%sWorse%s}{%d}"
                        % (name, tag, sum(r[k]["rel"] > 0 for r in rows)))
         mac.append(r"\newcommand{\SensN%s}{%d}" % ("Cap" if fam == "c" else "Het", len(rows)))
+        if fam == "c":
+            # PDCS 的 C_max 本身,以及 c=1 相对 c=2 的偏高(同一实例、两种节点模型下的评价结果)
+            # PDCS C_max per cell, and how much higher c=1 evaluates than c=2 on the same instance.
+            for r in rows:
+                mac.append(r"\newcommand{\SensPDCS%s}{%.2f}"
+                           % (MAC_SUFFIX[(r["case"], r["cap"])], r["avg"]["B2"]))
+            over = {}
+            for case in LAYOUT:
+                one = next(r for r in rows if r["case"] == case and r["cap"] == "1")
+                two = next(r for r in rows if r["case"] == case and r["cap"] == "2")
+                over[case] = one["avg"]["B2"] / two["avg"]["B2"] - 1.0
+                suf = MAC_SUFFIX[(case, "1")][:-3]
+                mac.append(r"\newcommand{\SensCapOver%s}{%.1f\%%}" % (suf, 100 * over[case]))
+            mac.append(r"\newcommand{\SensCapOverLo}{%.0f\%%}" % (100 * min(over.values())))
+            mac.append(r"\newcommand{\SensCapOverHi}{%.0f\%%}" % (100 * max(over.values())))
     with open(os.path.join(TAB_DIR, "sens_macros.tex"), "w", encoding="utf-8") as f:
         f.write("\n".join(mac) + "\n")
 
