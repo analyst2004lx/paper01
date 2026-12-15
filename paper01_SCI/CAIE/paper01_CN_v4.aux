@@ -54,12 +54,13 @@
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 相关工作与本文的对照。「机器异构」：一道工序有多台可选机器且加工时间随机器而变。「走廊单车通行」：一条走廊任一时刻至多容一辆 AGV。「节点容量」：节点上同时停留的 AGV 数是否受限及如何设定，$c$ 为机器节点容量。「加工调度评价方式」：加工调度器比较候选加工调度方案时运输时间如何得到，「无干扰估计」为不计其他 AGV 的最短路时间，「路径规划实算」为完成无冲突路径规划后、含让行等待的时间。$^{a}$ 仅禁止两辆 AGV 在走廊上对向交换位置。}}{5}{table.caption.2}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{tab:related}{{1}{5}{相关工作与本文的对照。「机器异构」：一道工序有多台可选机器且加工时间随机器而变。「走廊单车通行」：一条走廊任一时刻至多容一辆 AGV。「节点容量」：节点上同时停留的 AGV 数是否受限及如何设定，$c$ 为机器节点容量。「加工调度评价方式」：加工调度器比较候选加工调度方案时运输时间如何得到，「无干扰估计」为不计其他 AGV 的最短路时间，「路径规划实算」为完成无冲突路径规划后、含让行等待的时间。$^{a}$ 仅禁止两辆 AGV 在走廊上对向交换位置。}{table.caption.2}{}}
+\citation{xin2025review}
 \@writefile{toc}{\contentsline {section}{\numberline {3}问题描述与数学模型}{6}{section.3}\protected@file@percent }
 \newlabel{sec:Chapter_III}{{3}{6}{问题描述与数学模型}{section.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}问题描述}{6}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:problem}{{3.1}{6}{问题描述}{subsection.3.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}建模假设}{6}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:assumptions}{{3.2}{6}{建模假设}{subsection.3.2}{}}
-\citation{xin2025review}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 符号说明。}}{7}{table.caption.4}\protected@file@percent }
 \newlabel{tab:notation}{{2}{7}{符号说明。}{table.caption.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}数学模型}{7}{subsection.3.3}\protected@file@percent }
@@ -102,14 +103,14 @@
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}染色体编码}{11}{subsubsection.4.2.1}\protected@file@percent }
 \newlabel{sec:gaflow}{{4.2.2}{11}{遗传操作与搜索流程}{subsubsection.4.2.2}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}遗传操作与搜索流程}{11}{subsubsection.4.2.2}\protected@file@percent }
-\newlabel{sec:upper}{{4.2.3}{11}{解码器：生成无冲突时间表}{subsubsection.4.2.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}解码器：生成无冲突时间表}{11}{subsubsection.4.2.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 染色体、预约表与时间表的结构。(a) 染色体示意（两个工件、各两道工序）：机器指派向量与工序序列，不含 AGV。(b)(c) 的数据取自第\hspace  {0.25em plus 0.125em minus 0.08em}\ignorespaces \ref {sec:planner_example}\hspace  {0.25em plus 0.125em minus 0.08em}\ignorespaces 节的示例（$c=2$）。(b) 预约表：走廊部分记录各走廊的占用区间，节点部分记录机器节点与路口的停留区间；M1 上 $[4,7)$ 的红色底纹表示已停满 $c$ 辆，虚线框为 M1 相对 A1 的安全区间，即除 A1 外停留数低于 $c$ 的时段。(c) 时间表：上为各机器的加工，下为各 AGV 的路径分段；A1、A2 在本任务之前的行程来自先前任务，以灰色表示；粗框为关键链，A3 在 M1 的让行等待对应一条让行记录。}}{12}{figure.caption.15}\protected@file@percent }
-\newlabel{fig:datastruct}{{2}{12}{染色体、预约表与时间表的结构。(a) 染色体示意（两个工件、各两道工序）：机器指派向量与工序序列，不含 AGV。(b)(c) 的数据取自第~\ref {sec:planner_example}~节的示例（$c=2$）。(b) 预约表：走廊部分记录各走廊的占用区间，节点部分记录机器节点与路口的停留区间；M1 上 $[4,7)$ 的红色底纹表示已停满 $c$ 辆，虚线框为 M1 相对 A1 的安全区间，即除 A1 外停留数低于 $c$ 的时段。(c) 时间表：上为各机器的加工，下为各 AGV 的路径分段；A1、A2 在本任务之前的行程来自先前任务，以灰色表示；粗框为关键链，A3 在 M1 的让行等待对应一条让行记录。}{figure.caption.15}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {Decode}：解码一个染色体，得到无冲突时间表与 $C_{\max }$}}{12}{algorithm.2}\protected@file@percent }
+\newlabel{alg:decode}{{2}{12}{\textsc {Decode}：解码一个染色体，得到无冲突时间表与 $C_{\max }$}{algorithm.2}{}}
+\newlabel{sec:upper}{{4.2.3}{12}{解码器：生成无冲突时间表}{subsubsection.4.2.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}解码器：生成无冲突时间表}{12}{subsubsection.4.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{作用、输入与输出}{12}{section*.14}\protected@file@percent }
-\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces \textsc  {Decode}：解码一个染色体，得到无冲突时间表与 $C_{\max }$}}{13}{algorithm.2}\protected@file@percent }
-\newlabel{alg:decode}{{2}{13}{\textsc {Decode}：解码一个染色体，得到无冲突时间表与 $C_{\max }$}{algorithm.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{运行机制}{13}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{运行机制}{12}{section*.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 染色体、预约表与时间表的结构。(a) 染色体示意（两个工件、各两道工序）：机器指派向量与工序序列，不含 AGV。(b)(c) 的数据取自第\hspace  {0.25em plus 0.125em minus 0.08em}\ignorespaces \ref {sec:planner_example}\hspace  {0.25em plus 0.125em minus 0.08em}\ignorespaces 节的示例（$c=2$）。(b) 预约表：走廊部分记录各走廊的占用区间，节点部分记录机器节点与路口的停留区间；M1 上 $[4,7)$ 的红色底纹表示已停满 $c$ 辆，虚线框为 M1 相对 A1 的安全区间，即除 A1 外停留数低于 $c$ 的时段。(c) 时间表：上为各机器的加工，下为各 AGV 的路径分段；A1、A2 在本任务之前的行程来自先前任务，以灰色表示；粗框为关键链，A3 在 M1 的让行等待对应一条让行记录。}}{13}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:datastruct}{{2}{13}{染色体、预约表与时间表的结构。(a) 染色体示意（两个工件、各两道工序）：机器指派向量与工序序列，不含 AGV。(b)(c) 的数据取自第~\ref {sec:planner_example}~节的示例（$c=2$）。(b) 预约表：走廊部分记录各走廊的占用区间，节点部分记录机器节点与路口的停留区间；M1 上 $[4,7)$ 的红色底纹表示已停满 $c$ 辆，虚线框为 M1 相对 A1 的安全区间，即除 A1 外停留数低于 $c$ 的时段。(c) 时间表：上为各机器的加工，下为各 AGV 的路径分段；A1、A2 在本任务之前的行程来自先前任务，以灰色表示；粗框为关键链，A3 在 M1 的让行等待对应一条让行记录。}{figure.caption.15}{}}
 \newlabel{sec:ls}{{4.2.4}{13}{让行引导的局部搜索}{subsubsection.4.2.4}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.4}让行引导的局部搜索}{13}{subsubsection.4.2.4}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 关键链上各环的标注及其在错峰算子中的处理。只有走廊占用一类带有走廊、等待时段与先行运输，可据此生成错峰邻居；其余标注只用于回溯。改派算子不看标注，取链上出现的前 $L$ 道真实工序。}}{14}{table.caption.18}\protected@file@percent }

@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex paper01_CN_v4"] 1797310599.12632 "paper01_CN_v4.aux" "paper01_CN_v4.bbl" "paper01_CN_v4" 1797310611.10448 0
+["bibtex paper01_CN_v4"] 1797324674.27229 "paper01_CN_v4.aux" "paper01_CN_v4.bbl" "paper01_CN_v4" 1797325867.13613 0
   "./ACM-Reference-Format.bst" 1793933776 96784 12e0ced1522ea2bfa9b2fb12855c7e9e ""
   "./reference-base.bib" 1797300354 56360 014215e9663f26c535411afe7fe5aebd ""
-  "paper01_CN_v4.aux" 1797310608 40132 667289c4143cd4cc61a14a2ed900c576 "pdflatex"
+  "paper01_CN_v4.aux" 1797325864 40197 073657ad1e82912128ec112239d320d1 "pdflatex"
   (generated)
   "paper01_CN_v4.bbl"
   "paper01_CN_v4.blg"
   (rewritten before read)
-["pdflatex"] 1797310599.73798 "c:/Users/Administrator/Desktop/AI_Folder/paper01_SCI/CAIE/paper01_CN_v4.tex" "paper01_CN_v4.pdf" "paper01_CN_v4" 1797310611.1052 0
+["pdflatex"] 1797325859.17984 "c:/Users/Administrator/Desktop/AI_Folder/paper01_SCI/CAIE/paper01_CN_v4.tex" "paper01_CN_v4.pdf" "paper01_CN_v4" 1797325867.13688 0
   "acmart.cls" 1793933888 126055 54cc4edcc7b9cb1bf0a23c528626957c ""
-  "c:/Users/Administrator/Desktop/AI_Folder/paper01_SCI/CAIE/paper01_CN_v4.tex" 1797310597 168293 ed623a74721faf7fef54ca8f64d9481d ""
+  "c:/Users/Administrator/Desktop/AI_Folder/paper01_SCI/CAIE/paper01_CN_v4.tex" 1797324940 168578 4da2bcfd2df4cbed4dea542abe208890 ""
   "c:/Windows/Fonts/msyh.ttc" 1739494707 19704352 1e10e74402e59d54499af795caf0b135 ""
   "c:/Windows/Fonts/simhei.ttf" 1571147160 9753388 6abc0fcfbaa40600f9cecca3afeb3aa7 ""
   "c:/Windows/Fonts/simkai.ttf" 1571147160 11787328 76179557c160634a761c845ea111c893 ""
@@ -336,6 +336,7 @@
   "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong87.tfm" 1724825328 1172 06e85627c3a0a05a4c601cf04b9ff18d ""
   "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong88.tfm" 1724825328 1172 e80b61bcc19bffe1009dc0e70ca042e8 ""
   "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong89.tfm" 1724825328 1172 8b185a44b25b68fee81f017ffd4f4c82 ""
+  "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong8a.tfm" 1724825328 1172 a036683e790606984e21b7cb9523d25d ""
   "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong8b.tfm" 1724825328 1172 cb1829d4415ae14a6d1b42840373e23a ""
   "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong8c.tfm" 1724825328 1172 ef00399cafeb3f8b6343803347ead58f ""
   "c:/texlive/2024/texmf-dist/fonts/tfm/zhmetrics/unisong/unisong8d.tfm" 1724825328 1172 766e8f05ddf433a70188e0789a492ab5 ""
@@ -635,10 +636,10 @@
   "fig/fig_layouts_v3_CN.pdf" 1796957878 51706 728a7f671ef2713732e3aac52d292e60 ""
   "fig/fig_protocol_v3_CN.pdf" 1797227403 50490 0453005c27f7c3497daeb24b3407a79e ""
   "fig/fig_sens_capacity_v3_CN.pdf" 1797227405 35922 9da9dfcbf8fc5e4d999347e2b16f8033 ""
-  "paper01_CN_v4.aux" 1797310608 40132 667289c4143cd4cc61a14a2ed900c576 "pdflatex"
-  "paper01_CN_v4.bbl" 1797310599 18104 a51ac73026bfd60eda4c36d53a08c92f "bibtex paper01_CN_v4"
-  "paper01_CN_v4.out" 1797310608 3702 4d3160454445d78d4c7c62ab3025f0e4 "pdflatex"
-  "paper01_CN_v4.tex" 1797310597 168293 ed623a74721faf7fef54ca8f64d9481d ""
+  "paper01_CN_v4.aux" 1797325864 40197 073657ad1e82912128ec112239d320d1 "pdflatex"
+  "paper01_CN_v4.bbl" 1797324674 18104 a51ac73026bfd60eda4c36d53a08c92f "bibtex paper01_CN_v4"
+  "paper01_CN_v4.out" 1797325864 3702 4d3160454445d78d4c7c62ab3025f0e4 "pdflatex"
+  "paper01_CN_v4.tex" 1797324940 168578 4da2bcfd2df4cbed4dea542abe208890 ""
   "tab/v3/samegen_macros.tex" 1797223656 564 719e55245f3a437fcc016697220611a0 ""
   "tab/v3/sens_macros.tex" 1797226722 2411 2415616eb0906d777713d15671219baa ""
   "tab/v3/tab_ablation.tex" 1797300355 1066 99335a9a62e68afa4c0e4f809cdaf606 ""
