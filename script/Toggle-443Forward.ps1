@@ -42,7 +42,7 @@ $WstunnelExe = 'C:\wstunnel\wstunnel.exe'
 $ListenSpec  = 'udp://39152:127.0.0.1:39152?timeout_sec=0'
 $TunnelNames = @('windows', 'windows01', 'windows02')
 $WireGuardDir = "$env:ProgramFiles\WireGuard"
-# Used only when no 192.168.* default gateway can be seen.
+# Used only when Windows shows no default gateway.
 $FallbackGateway = '192.168.8.1'
 # =============================================================
 
@@ -88,9 +88,11 @@ function Get-WstunnelClientProcesses {
 }
 
 function Get-LanGateway {
+    # Phone hotspots use 172.20.10.1. Keeping only 192.168.* sent the tunnel
+    # route to 192.168.8.1 after the phone was reconnected.
     $routes = @(Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue)
     $lan = $routes | Where-Object {
-        $_.NextHop -like '192.168.*' -and $_.InterfaceAlias -notmatch 'WireGuard|^windows'
+        $_.NextHop -and $_.NextHop -ne '0.0.0.0' -and $_.InterfaceAlias -notmatch 'WireGuard|^windows'
     } | Sort-Object RouteMetric | Select-Object -First 1
     if ($lan -and $lan.NextHop) { return [string]$lan.NextHop }
     return $FallbackGateway
@@ -251,8 +253,14 @@ function Get-WgPeerStat {
     $wg = Join-Path $WireGuardDir 'wg.exe'
     if (-not (Test-Path -LiteralPath $wg)) { return $null }
     $prev = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    $raw = @(& $wg show all dump 2>&1 | Where-Object { $_ -is [string] })
+    $ErrorActionPreference = 'SilentlyContinue'
+    # "wg show all dump" puts the interface name in column 0, so the handshake
+    # is no longer column 4 and this check never saw the peer.
+    $raw = @()
+    foreach ($name in $TunnelNames) {
+        $chunk = @(& $wg show $name dump 2>$null)
+        if ($chunk) { $raw += $chunk }
+    }
     $ErrorActionPreference = $prev
     $fallback = $null
     foreach ($line in $raw) {
@@ -282,6 +290,7 @@ function Start-WstunnelClient {
         '--tls-sni-override', $Sni,
         '-H', "Host:$Sni",
         '--websocket-ping-frequency', '15s',
+        '--connection-min-idle', '0',
         '--connection-retry-max-backoff', '2s',
         '-L', $ListenSpec,
         "wss://${Ip}:443"
@@ -360,6 +369,7 @@ function Invoke-OneWstunnel {
                 if (((Get-Date) - $tlsAt).TotalSeconds -ge $HoldAfterTlsSec) {
                     $established = $true
                     Write-Host ("TLS is up on {0}. Holding this path." -f $Target.Ip) -ForegroundColor Green
+                    [IO.File]::WriteAllText((Join-Path $env:TEMP 'Toggle-443Forward.last-ip'), $Target.Ip)
                 }
             }
             if ($attemptAt -and -not $established) {
@@ -419,7 +429,11 @@ function Invoke-OneWstunnel {
     }
     if (Test-Path -LiteralPath $StopFile) { return 'stop' }
     if ($failover) {
-        Write-Host ("{0} still down after the reconnect wait (openings={1}, tls-timeout={2}). Probing again." -f $Target.Ip, $openings, $tlsFails) -ForegroundColor Yellow
+        if ($established) {
+            Write-Host ("{0} dropped. Reconnecting this address." -f $Target.Ip) -ForegroundColor Yellow
+            return 'retry'
+        }
+        Write-Host ("{0} still down after the reconnect wait (openings={1}, tls-timeout={2}). Trying the next address." -f $Target.Ip, $openings, $tlsFails) -ForegroundColor Yellow
         return 'next'
     }
     # Process exited without a connect failure. A WireGuard toggle resets the
@@ -445,31 +459,43 @@ function Invoke-WstunnelSupervisor {
             Start-Sleep -Seconds 5
             continue
         }
+        $pinFile = Join-Path $env:TEMP 'Toggle-443Forward.last-ip'
+        if (Test-Path -LiteralPath $pinFile) {
+            $pin = ([IO.File]::ReadAllText($pinFile)).Trim()
+            $hit = @($targets | Where-Object { $_.Ip -eq $pin })
+            if ($hit.Count -eq 1) {
+                $targets = @($hit) + @($targets | Where-Object { $_.Ip -ne $pin })
+                Write-Host ("first address is the last one that stayed up: {0}" -f $pin)
+            }
+        }
         foreach ($t in $targets) { Ensure-BypassRoute -Ip $t.Ip -Gateway $Gateway }
-        $chosen = $null
+        $found = $false
         foreach ($t in $targets) {
             if (Test-Path -LiteralPath $StopFile) { return }
             $probe = Test-TlsEndpoint -Ip $t.Ip -Sni $t.Sni
             Write-Host ("probe {0} [{1}] {2}" -f $t.Ip, $t.Sni, $probe)
-            if ($probe -eq 'ok' -and -not $chosen) { $chosen = $t }
+            if ($probe -ne 'ok') { continue }
+            $found = $true
+            $retries = 0
+            $result = 'next'
+            while ($true) {
+                if (Test-Path -LiteralPath $StopFile) { return }
+                Write-Host ("wstunnel -> {0}  SNI {1}" -f $t.Ip, $t.Sni)
+                $result = Invoke-OneWstunnel -Target $t -StopFile $StopFile
+                if ($result -eq 'stop') { return }
+                if ($result -eq 'retry' -and $retries -lt $SamePathRetries) {
+                    $retries++
+                    Start-Sleep -Seconds 1
+                    continue
+                }
+                break
+            }
+            if ($result -eq 'retry') { break }
         }
-        if (-not $chosen) {
+        if (-not $found) {
             Write-Host 'No path completed TLS. Retrying in 5s.' -ForegroundColor Yellow
             Start-Sleep -Seconds 5
             continue
-        }
-        $retries = 0
-        while ($true) {
-            if (Test-Path -LiteralPath $StopFile) { return }
-            Write-Host ("wstunnel -> {0}  SNI {1}" -f $chosen.Ip, $chosen.Sni)
-            $result = Invoke-OneWstunnel -Target $chosen -StopFile $StopFile
-            if ($result -eq 'stop') { return }
-            if ($result -eq 'retry' -and $retries -lt $SamePathRetries) {
-                $retries++
-                Start-Sleep -Seconds 1
-                continue
-            }
-            break
         }
         Start-Sleep -Seconds 1
     }
