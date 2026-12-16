@@ -1,6 +1,37 @@
 # ToDoList（pdcs_new，原 clbs_new 节点排他模型改造）
 
-最后更新：2026-12-10 15:20
+最后更新：2026-12-11 12:40
+
+## ⚠ v3 整批重跑（可断点续跑，2026-12-11 起）
+
+**入口**（在 `pdcs_new/` 下；与 Cursor / 网络无关，关 IDE、断网都不会停）：
+
+```powershell
+cd c:\Users\analy\Desktop\AI_Folder\pdcs_new
+.\run_rerun_v3.ps1                  # 脱机启动，从断点继续
+.\run_rerun_v3.ps1 -Status          # 看进度与 PID
+.\run_rerun_v3.ps1 -Stop            # 结束编排进程
+py -3 -u -m tools.rerun_v3 status   # 只看各阶段分片完成数
+```
+
+- 状态：`output/rerun_v3/state.json`；分片：`output/rerun_v3/shards/`；总日志：`output/rerun_v3/orchestrator.log`
+- 电脑休眠/重启后，再执行一次 `.\run_rerun_v3.ps1` 即可续跑（已完成分片会跳过）
+- 每个阶段全部完成后会：合并到 `output/*.csv` → 出表/宏/图 → 在本文件勾选
+- 阶段顺序（禁止并行）：`main → prune → diag → samegen → sens_c → sens_c_mid → sens_h → ls → lyu → converge`
+- 口径：h=0、新布局 9 组；Lyu 取 mid 档（28 算例）；converge 为缩小版（S11/S21/G × 4 种子，stall=200）
+- 预计合计约 80–110 小时（converge 视早停而定）
+
+- [x] 脱机启动编排并跑完全部分阶段（2026-12-14 核对：10 阶段全部完成，各「算例 × 方法 × 种子」无缺无重，日志无报错）
+- [x] 看数后的论文决定（2026-12-14）：
+  - 路径规划内嵌评价下 PDCS-R→PDCS 相同运行时间 −1.52%（p=0.11，不显著）：摘要、贡献 (5)、§5.2 优势来源、§5.4、结论 (2)(3) 已如实改写为「无显著差异」；`\GainProbeLoopPre` 改由 `gen_tables_ladder_v3.py macro_prune` 生成（主批次 B1 对 prune「关」档跨批次配对，+8.85%，7 胜 52 负），新增 `\WinProbeLoopPre`、`\LoseProbeLoopPre`
+  - 局部搜索：节点模型下关掉整个局部搜索 +0.42%（p=0.92），只关错峰算子 −1.18%（p=0.017）。决定**从论文中删去局部搜索消融小节**（原 `sec:pricing`），方法本身保留；`\MatrixCells`、`\GainCertMatrix`、`\GainStaggerMatrix` 已无引用
+  - Lyu 衍生实例：**暂不写进论文**。结果留档：原样档争用 2.7%–7.0%、第二档 1.0%–7.4%（「加压」名不副实，争用反而更低）；两档 PDCS 相对 OL/TS/AE 均显著更好
+- [x] 正文过时数字与论断已按新数据改完（2026-12-14，均走宏，未编译）：节点容量高估、Ms 开销、OL 早停区间、收敛图图注、布局争用排序与布局段、AGV 配比段与结论 (1) 例外（改为 0.5 对 OL）、异构度段、tab:sens 表注、数量级表述、路径调用削减句
+- [x] 三张数据图按新数据核对并重画（2026-12-14）：开销图方法名 CLBS→PDCS、OL/TS 合并标签、早停注记改区间；收敛图注释移出曲线区；容量图平台灰带改为 c=4–10；容量图图注删去 AE、c=3 表述订正；图表环境内的脚本名/路径注释已删
+- [x] 逻辑检查（2026-12-14）已改：AE 优势拆分（新宏 \GainAERule 等，AE→PDCS-R 23.51%）、对照点位于优势峰值的说明、局部搜索描述按代码订正（改派取关键链任意真实工序，错峰才用让行记录，OL/TS 中错峰不起作用）、种子极差句、「成倍」→「呈指数」、假设 5 补离场
+- [ ] 逻辑检查未改（待定）：tab:sens 与 tab:main 同一行 Holm 标记不同需表注说明；柔性段「不改变优势」与单调收窄不符；「p 值均为校正后」需加「除另注明外」；开销规律「大体一致」偏宽；§5.1 搜索能力段结论；「S22 校正前即为更差」措辞；引言思路段重复句
+- [ ] 序言注释 91–96、171–182 仍是旧轮次的历史说明，未清理
+- [ ] 全部回填后逐条核对正文 `%% !!` 论述与手算的 26%–42%
 
 ## 补充口径：各方法跑到早停后比较 $C_{\max}$（不计时间代价）——脚本已支持，实验未跑，论文暂不引用（2026-12-10）
 
@@ -11,8 +42,10 @@
   - `paper01_SCI/CAIE/tab/gen_tables_ladder_v3.py` 新增 `tab_converge()`：若 `pdcs_new/output/baseline_ladder_converge.csv` 存在，写出 `tab/v3/tab_converge.tex`（版式同 `tab_main`，表底另加「平均搜索耗时」「平均代数」「代数上限截断」三行），不存在则跳过；**不生成宏、不 `--apply`，正文不 `\input`**。`tab_main` 的输出不变（`tab_compare()` 只加了带缺省值的参数）。
   - 冒烟测试已过（S11、1 个种子、`--max-gen 3`，2026-12-10），测试输出已删除。
 - **耗时警告**：冒烟测试中 PDCS 每代约 8–9 s（OL 每代 < 0.1 s）。即使最短的「400 代无改进」，单次 PDCS 也约 1 h；跑满 2000 代约 4–5 h。9 组 × 10 种子仅 PDCS 一档就可能需 90–400 h。跑之前先决定是否缩小：减少种子或实例（`--seeds`、`--only`）、调小 `--stall-gen`、或分档并行（`--arms`，各写不同 `--out` 后合并）。
-- [ ] 决定规模后运行，例如：`py -u -m tools.baseline_ladder --protocol converge --seeds 42,7,2024,13,1,8,99,123,777,31415`
-- [ ] 检查 `stopped_by`：若有 `max_gen`，说明 2000 代仍截断了搜索，需加大 `--max-gen` 重跑或在表注说明
+- [x] 决定规模后运行，例如：`py -u -m tools.baseline_ladder --protocol converge --seeds 42,7,2024,13,1,8,99,123,777,31415`  ← 缩小版 converge 完成（3 布局×4 种子） @ 2026-12-14T07:57:37+08:00
+- [x] 修复写出 bug（2026-12-14）：`baseline_ladder.py` 在 converge 口径下写完完整格式后又落入通用循环，把同一结果按旧格式（无表头）重复写了一遍。已改为 converge 时跳过通用循环；`output/baseline_ladder_converge.csv` 与 `rerun_v3/shards/converge/*.csv` 已删去重复块（144→72 行，重复块与正文块逐项相同），原文件备份在 `rerun_v3/backup_old/*.dupbug.*`；`tab/v3/tab_converge.tex` 重新生成后不变
+- [x] 检查 `stopped_by`：72 次全部为 `stall`，无 `max_gen` 截断（2026-12-14）
+- [ ] ~~检查 `stopped_by`~~：若有 `max_gen`，说明 2000 代仍截断了搜索，需加大 `--max-gen` 重跑或在表注说明
 - [ ] 运行 `py -3 paper01_SCI/CAIE/tab/gen_tables_ladder_v3.py`（不加 `--apply`）生成 `tab/v3/tab_converge.tex`；是否写入论文另行决定
 
 ## ⚠ 布局改版（脊式机器沿主干接入、网格合并为 G）：代码已改，全部实验尚未重跑（2026-12-09）
@@ -24,7 +57,7 @@
   - `tools/abc_matrix.py`：删去 `A low`，算例 10 → 9 组；`tools/prune_ablation.py` 默认格 `A low` → `A scatter`；`tools/samegen_summary.py` 删去 `A low`。
   - 单元测试 17/17 通过。
 - 结构量（不依赖实验，已算出）：节点/走廊 S11 21/20、S21 23/24、S22 24/26、G 34/42；毛坯库到最远机器的无干扰行程 脊式 16、G 15.5（已写入 `\LegDumbbell`、`\LegGrid`，并改了正文“行程由 10 增至 20”的论述）。
-- [ ] 与 h=0 重跑**合并执行**：主批次、加速开关、开销诊断、同代数对照、敏感性（S11/S21）、收敛与案例分析全部要在新布局上重跑
+- [x] 与 h=0 重跑**合并执行**：主批次、加速开关、开销诊断、同代数对照、敏感性（S11/S21）、收敛与案例分析全部要在新布局上重跑  ← ladder_diag 完成；收敛图与协议图已重画 @ 2026-12-12T01:21:31+08:00
 - [x] v3 与 v2 的表、图已分开（2026-12-09）：v3 专用出表脚本 `tab/gen_tables_ladder_v3.py`（读 `pdcs_new/output`，写 `tab/v3/`，`--apply` 写回 `paper01_CN_v3.tex`；标签 scatter→G、删 low；表头措辞 两两比较 / 逐次相对差 / 合计(n 次比较)）；`pdcs_new/tools/sens_summary.py`、`samegen_summary.py` 改写到 `tab/v3/`；v3 正文 `\input` 改指 `tab/v3/`。v3 专用图 `fig/fig_layouts_v3_CN`、`fig_case_gantt_v3_CN`、`fig_case_chain_v3_CN`、`fig_convergence_v3_CN.py`（输出 `fig_convergence_closedloop_v3_CN`）。`tab/` 下共用表、`gen_tables_ladder.py` 与上述四张共用图已从 git 恢复为 v2 原样
 - [x] v3 删去案例分析一节（2026-12-10）：甘特图 `fig_case_gantt_v3_CN`、关键链图 `fig_case_chain_v3_CN` 与 `\Case*` 宏不再使用，重跑后**无需**重画这两张图、无需跑 `--case-study`（脚本保留）
 - [x] 收敛图重画（2026-12-10）：`fig/fig_convergence_v3_CN.py` 只画可实现 $C_{\max}$，删去 OL 代理目标虚线；OL/TS 标在早停时刻并以点线延伸；曲线自各种子都完成首代起绘制。正文删去术语「乐观幅度」。重跑后核对图注中的「约 20 s」「约 33 s」
@@ -42,8 +75,8 @@
   - `algorithm/instance.py`、`algorithm/generator.py` 中 `node_headway` 缺省值 0.5 → 0.0（受控算例在内存生成，因此也随之取 0）；
   - `tools/baseline_ladder.py` 新增 `--headway`，缺省 0，对全部算例集生效并覆盖算例文件中的值；非 0 时缺省输出文件名追加 `_h<值>`，复现旧结果用 `--headway 0.5`；
   - `tools/gen_lyu_derived.py` 加压档 h 0.5 → 0，`input/lyu/stress/` 的 57 个 JSON 已重新生成（只生成数据，未跑实验）；原样档本来就是 h=0。
-- [ ] 以 $h=0$ 重跑主批次：`py -u -m tools.baseline_ladder --seeds <10 个种子>`
-- [ ] 以 $h=0$ 重跑其余批次（加速开关、开销诊断、同代数对照、敏感性、收敛与案例分析等），这些脚本未加 `--headway` 参数，靠缺省值 0
+- [x] 以 $h=0$ 重跑主批次：`py -u -m tools.baseline_ladder --seeds <10 个种子>`  ← 主批次完成并已 --apply 回填 @ 2026-12-11T21:45:19+08:00
+- [x] 以 $h=0$ 重跑其余批次（加速开关、开销诊断、同代数对照、敏感性、收敛与案例分析等），这些脚本未加 `--headway` 参数，靠缺省值 0  ← samegen 完成并已写 samegen_macros.tex @ 2026-12-12T04:11:56+08:00
 - [ ] 校验全部运行通过校验器，重新生成论文的表、图与数值宏
 - [ ] 逐条核对正文中依赖具体数值的论述，例如显著组数、「加速前无净收益」、争用强度区间、各降幅
 
@@ -93,7 +126,7 @@
   - 耗时（`--dry-run` 估算，10 种子、90 s、4 次搜索）：受控 10 个约 10 小时；两档全部 114 个约 114 小时；`--fleet mid` 的 28 个约 28 小时（4 种子约 11 小时）
 - [ ] 先跑 `price_matrix.instance_contention` 测两档的争用强度，判断原样档是否争用过弱、只适合作对照
 - [ ] 全部结果过校验器；汇总相对 OL / TS 的增益与 Wilcoxon 检验，按档、按车数分组报告
-- [ ] 结果出来后再决定论文写法：在「算例」一节加一段「Lyu 衍生算例」并说明衍生关系（保留了什么、补充了什么），在实验部分加一张表
+- [x] 结果出来后再决定论文写法：在「算例」一节加一段「Lyu 衍生算例」并说明衍生关系（保留了什么、补充了什么），在实验部分加一张表  ← lyu mid 批次完成，见 output/baseline_ladder_lyu-raw+lyu-stress.csv @ 2026-12-14T03:42:10+08:00
 
 ---
 
@@ -187,3 +220,15 @@ py -3 -m tools.node_smoke
 - **c 敏感性实验**：已列入"待补跑实验"第 1 条。
 - **第 5 章结构（2026-11-08）**：5.1 实验设置与对比方法（含公开基准）→ 5.2 与对比方法的比较 → 5.3 敏感性分析（CLBS 对 OL/TS/AE 逐组）→ 5.4 消融（含各组成部分在不同场景下的作用）→ 5.5 案例分析。`tab_bytag` 现为 CLBS 对三种对比方法的逐组表，逐组消融效应见 `fig_prediction3`。
 - **v3 节点模型对比的手算数（2026-12-10）**：摘要、第 5.2 节「机器节点容量」与结论 (4) 中「$c=1$ 相对 $c=2$ 的 $C_{\max}$ 偏高约 26%–42%」由 `tab/v3/tab_sens.tex` 的 PDCS 列手算（S11 82.10/57.70、S21 70.15/55.65），重跑后核对或改为宏。
+
+- [x] prune_ablation 完成并已回填（2026-12-12T00:52:07+08:00）
+
+- [x] 阶段 sens_c 数据已合并，回填延后（2026-12-12T06:25:36+08:00）
+
+- [x] 阶段 sens_c_mid 数据已合并，回填延后（2026-12-12T15:18:37+08:00）
+
+- [x] c 与 H 敏感性完成并已回填 tab_sens（2026-12-12T16:59:17+08:00）
+
+- [x] 节点模型下 LS 消融已跑完，见 tab/v3/ls_ablation_note.tex（2026-12-12T21:31:55+08:00）
+
+- [x] 论文改在 `paper01_CN_v4.tex`（v3 原样保留）；出表脚本改名为 `tab/gen_tables_ladder_v4.py`，`--apply` 默认写回 v4；`tools/rerun_v3.py` 的调用与回填路径同步改为 v4（2026-12-15）

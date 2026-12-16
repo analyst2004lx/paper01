@@ -1,0 +1,23 @@
+
+===== 2026-12-12T02:19:40+08:00 =====
+$ py -3 -u -m tools.samegen_check --gen 30 --seeds 42,7,2024,13,1,8,99,123,777,31415 --only A scatter --out rerun_v3\shards\samegen\A_scatter.csv
+A scatter      B1 seed=42     Cmax=  64.00 decodes=  2870      22s
+A scatter      B2 seed=42     Cmax=  62.00 decodes=  2973      67s
+A scatter      B1 seed=7      Cmax=  66.50 decodes=  2862      25s
+A scatter      B2 seed=7      Cmax=  68.00 decodes=  2954      69s
+A scatter      B1 seed=2024   Cmax=  62.00 decodes=  2880      25s
+A scatter      B2 seed=2024   Cmax=  65.00 decodes=  2882      65s
+A scatter      B1 seed=13     Cmax=  65.00 decodes=  2871      26s
+A scatter      B2 seed=13     Cmax=  71.00 decodes=  3092      75s
+A scatter      B1 seed=1      Cmax=  69.00 decodes=  2737      26s
+A scatter      B2 seed=1      Cmax=  64.00 decodes=  3071      71s
+A scatter      B1 seed=8      Cmax=  59.00 decodes=  2883      25s
+A scatter      B2 seed=8      Cmax=  58.00 decodes=  2815      61s
+A scatter      B1 seed=99     Cmax=  68.00 decodes=  2747      26s
+A scatter      B2 seed=99     Cmax=  62.00 decodes=  2649      63s
+A scatter      B1 seed=123    Cmax=  62.00 decodes=  2896      25s
+A scatter      B2 seed=123    Cmax=  62.00 decodes=  2890      63s
+A scatter      B1 seed=777    Cmax=  61.00 decodes=  2913      26s
+A scatter      B2 seed=777    Cmax=  65.00 decodes=  2803      63s
+A scatter      B1 seed=31415  Cmax=  68.50 decodes=  2974      28s
+A scatter      B2 seed=31415  Cmax=  62.00 decodes=  2915      71s

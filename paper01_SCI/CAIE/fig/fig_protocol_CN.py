@@ -27,7 +27,7 @@ def main() -> None:
             linewidth=0.9, zorder=1,
             label="预算上限（%.0f 秒）" % src.BUDGET)
 
-    stall_at = float("nan")
+    stall = [r["runtime_sec"] for r in rows if r["arm"] == "B0"]
     for arm in LADDER:
         rs = [r for r in rows if r["arm"] == arm]
         if not rs:
@@ -39,18 +39,21 @@ def main() -> None:
             [r["decodes"] for r in rs])
         ax.plot([x], [y], "o", color=LADDER_COLOR[arm], markersize=6.5,
                 markeredgecolor="white", markeredgewidth=0.7, zorder=5)
+        if arm == "B0+":
+            continue
         left = arm == "B1"
-        ax.annotate(LADDER_SHORT[arm], (x, y), textcoords="offset points",
+        ax.annotate("OL / TS" if arm == "B0" else LADDER_SHORT[arm], (x, y),
+                    textcoords="offset points",
                     xytext=(-5, -6) if left else (7, 4),
                     ha="right" if left else "left",
                     va="top" if left else "baseline", fontsize=7.2,
-                    color=LADDER_COLOR[arm], fontweight="bold")
-        if arm == "B0":
-            stall_at = src.gmean([r["runtime_sec"] for r in rs])
+                    color=LADDER_COLOR["B0+" if arm == "B0" else arm],
+                    fontweight="bold")
 
     ax.text(0.03, 0.06,
             "OL 与 TS 共用一次开环搜索，故共用一个点；\n"
-            "开环在 %.0f 秒自行停止——已收敛，并非被预算打断" % stall_at,
+            "开环在 %.0f–%.0f 秒内自行停止——已收敛，并非被预算打断"
+            % (math.floor(min(stall)), math.ceil(max(stall))),
             transform=ax.transAxes, fontsize=FS_FOOT, color="#777777",
             va="bottom")
 

@@ -1,0 +1,21 @@
+case,cap,het,contention,arm,seed,makespan
+A scatter,2,0.3,0.1252,B2noLS,42,60.0000
+A scatter,2,0.3,0.1252,B2noLS,7,58.0000
+A scatter,2,0.3,0.1252,B2noLS,2024,65.0000
+A scatter,2,0.3,0.1252,B2noLS,13,60.0000
+A scatter,2,0.3,0.1252,B2noLS,1,62.0000
+A scatter,2,0.3,0.1252,B2noLS,8,64.0000
+A scatter,2,0.3,0.1252,B2noLS,99,64.0000
+A scatter,2,0.3,0.1252,B2noLS,123,61.0000
+A scatter,2,0.3,0.1252,B2noLS,777,61.0000
+A scatter,2,0.3,0.1252,B2noLS,31415,66.0000
+A scatter,2,0.3,0.1252,B2noST,42,57.0000
+A scatter,2,0.3,0.1252,B2noST,7,61.0000
+A scatter,2,0.3,0.1252,B2noST,2024,63.0000
+A scatter,2,0.3,0.1252,B2noST,13,62.0000
+A scatter,2,0.3,0.1252,B2noST,1,62.0000
+A scatter,2,0.3,0.1252,B2noST,8,62.0000
+A scatter,2,0.3,0.1252,B2noST,99,56.0000
+A scatter,2,0.3,0.1252,B2noST,123,60.0000
+A scatter,2,0.3,0.1252,B2noST,777,61.0000
+A scatter,2,0.3,0.1252,B2noST,31415,61.0000

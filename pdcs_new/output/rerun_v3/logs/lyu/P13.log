@@ -1,0 +1,15 @@
+
+===== 2026-12-14T00:33:44+08:00 =====
+$ py -3 -u -m tools.baseline_ladder --budget 90 --seeds 42,7,2024,13,1,8,99,123,777,31415 --suite lyu-raw,lyu-stress --fleet mid --only -P13- --out rerun_v3\shards\lyu\P13.csv
+基线阶梯:B0 开环规划+真实执行 / B1 闭环+规则派车 / B2 闭环+试探派车 / BL 闭环+AGV 编入染色体
+各档同挂钟 90s,种子=[42, 7, 2024, 13, 1, 8, 99, 123, 777, 31415];全部经无冲突路由执行并过校验器
+算例集=lyu-raw,lyu-stress(2 个)  c=随算例文件  h=0.0  H=0.3(仅受控算例)  档=['B0', 'B1', 'B2', 'BL']  输出=rerun_v3\shards\lyu\P13.csv
+
+  已完成 Lyu-P13-L6-A5-raw 争用 2.7%  累计 2795s
+  已完成 Lyu-P13-L6-A5-stress 争用 5.4%  累计 5623s
+
+逐种子原始数据已写入 C:\Users\analy\Desktop\AI_Folder\pdcs_new\output\rerun_v3\shards\lyu\P13.csv
+
+算例                  争用        B0     B0宽松      B0+       B1       B2       BL
+Lyu-P13-L6-A5-raw    2.7%    113.00   109.65   107.70   103.00   103.00   104.00
+Lyu-P13-L6-A5-stress    5.4%    493.05   515.70   503.20   458.45   462.20   560.45
