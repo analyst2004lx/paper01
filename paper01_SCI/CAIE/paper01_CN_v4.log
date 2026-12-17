@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2025.11.5)  16 DEC 2026 20:24
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2025.11.5)  17 DEC 2026 15:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2501,45 +2501,58 @@ LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
 File: fig/fig_example_net_v4_CN.pdf Graphic file (type pdf)
 <use fig/fig_example_net_v4_CN.pdf>
  [18.18]
-Underfull \vbox (badness 1199) has occurred while \output is active []
+Underfull \vbox (badness 4660) has occurred while \output is active []
 
  [19.19]
 File: fig/fig_layouts_v3_CN.pdf Graphic file (type pdf)
 <use fig/fig_layouts_v3_CN.pdf>
 
-[20.20] (./tab/v3/tab_instances.tex) [21.21] [22.22] [23.23]
-(./tab/v3/tab_main.tex)
+[20.20] (./tab/v4_CN/tab_instances.tex) [21.21]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [22.22]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [23.23]
+(./tab/v4_CN/tab_main.tex)
 File: fig/fig_convergence_closedloop_v3_CN.pdf Graphic file (type pdf)
 <use fig/fig_convergence_closedloop_v3_CN.pdf>
- [24.24] [25.25] (./tab/v3/tab_sens.tex)
+ [24.24] [25.25] (./tab/v4_CN/tab_sens.tex)
 File: fig/fig_sens_capacity_v3_CN.pdf Graphic file (type pdf)
 <use fig/fig_sens_capacity_v3_CN.pdf>
  [26.26]
-[27.27] (./tab/v3/tab_ablation.tex)
+[27.27] (./tab/v4_CN/tab_ablation.tex)
 File: fig/fig_protocol_v3_CN.pdf Graphic file (type pdf)
 <use fig/fig_protocol_v3_CN.pdf>
- [28.28] [29.29] (./paper01_CN_v4.bbl
+
+Underfull \vbox (badness 4060) has occurred while \output is active []
+
+ [28.28]
+[29.29] (./paper01_CN_v4.bbl
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
 (Font)              scaled to size 7.0pt on input line 46.
 
-Underfull \vbox (badness 4279) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [30.30])
+ [30.30]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [31.31])
 
 Class acmart Warning: \vspace should only be used to provide space above/below 
-surrounding objects on input line 1660.
+surrounding objects on input line 1665.
 
 
 Class acmart Warning: CCS concepts are mandatory for papers over two pages.
 
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 1660.
+(Font)              scaled to size 10.95pt on input line 1665.
 (c:/texlive/2024/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (c:/texlive/2024/texmf-dist/tex/generic/stringenc/se-utf32be.def
 File: se-utf32be.def 2019/11/29 v1.12 stringenc: UTF-32BE
-) [31.31]
+) [32.32]
 (./paper01_CN_v4.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -2550,15 +2563,15 @@ L3 programming layer <2022/07/14>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `paper01_CN_v4.out' has not changed.
-(rerunfilecheck)             Checksum: CD61556FB5C7449517DF48500CD761E5;3702.
+(rerunfilecheck)             Checksum: E62BA18CE674D85110ABCC479DFA13D0;3742.
  ) 
 Here is how much of TeX's memory you used:
- 50444 strings out of 474773
- 1088450 string characters out of 5761289
- 1984842 words of memory out of 5000000
- 71605 multiletter control sequences out of 15000+600000
+ 50442 strings out of 474773
+ 1088418 string characters out of 5761289
+ 1982842 words of memory out of 5000000
+ 71602 multiletter control sequences out of 15000+600000
  572122 words of font info for 207 fonts, out of 8000000 for 9000
  1509 hyphenation exceptions out of 8191
  105i,17n,135p,1010b,32981s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on paper01_CN_v4.xdv (31 pages, 1076060 bytes).
+Output written on paper01_CN_v4.xdv (32 pages, 1087604 bytes).

@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex paper01_CN_v4"] 1797423856.92711 "paper01_CN_v4.aux" "paper01_CN_v4.bbl" "paper01_CN_v4" 1797423865.79194 0
+["bibtex paper01_CN_v4"] 1797492954.51511 "paper01_CN_v4.aux" "paper01_CN_v4.bbl" "paper01_CN_v4" 1797493250.38002 0
   "./ACM-Reference-Format.bst" 1785488443 96784 12e0ced1522ea2bfa9b2fb12855c7e9e ""
   "./reference-base.bib" 1797392438 58039 014215e9663f26c535411afe7fe5aebd ""
-  "paper01_CN_v4.aux" 1797423863 38603 5396106b297c5f66fe30cbaec3b65055 "xelatex"
+  "paper01_CN_v4.aux" 1797493247 38783 ac7e9475d5b6c63e1fc3eb3b9cd1c0ac "xelatex"
   (generated)
   "paper01_CN_v4.bbl"
   "paper01_CN_v4.blg"
   (rewritten before read)
-["xdvipdfmx"] 1797423864.57809 "paper01_CN_v4.xdv" "paper01_CN_v4.pdf" "paper01_CN_v4" 1797423865.80713 0
-  "paper01_CN_v4.xdv" 1797423863 1076060 743b1159ee7ee15d1abb79b7f46ce9fc "xelatex"
+["xdvipdfmx"] 1797493249.09232 "paper01_CN_v4.xdv" "paper01_CN_v4.pdf" "paper01_CN_v4" 1797493250.41358 0
+  "paper01_CN_v4.xdv" 1797493247 1087604 c1e9c858ba86a4d3518004370a64bd9b "xelatex"
   (generated)
   "paper01_CN_v4.pdf"
   (rewritten before read)
-["xelatex"] 1797423857.40804 "paper01_CN_v4.tex" "paper01_CN_v4.xdv" "paper01_CN_v4" 1797423865.79238 0
+["xelatex"] 1797493240.52852 "paper01_CN_v4.tex" "paper01_CN_v4.xdv" "paper01_CN_v4" 1797493250.38083 0
   "acmart.cls" 1785488443 126055 54cc4edcc7b9cb1bf0a23c528626957c ""
   "c:/Windows/Fonts/msyh.ttc" 1759052333 19704352 1e10e74402e59d54499af795caf0b135 ""
   "c:/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1762319090 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -256,16 +256,16 @@
   "fig/fig_layouts_v3_CN.pdf" 1796817301 51706 728a7f671ef2713732e3aac52d292e60 ""
   "fig/fig_protocol_v3_CN.pdf" 1797392420 50490 0453005c27f7c3497daeb24b3407a79e ""
   "fig/fig_sens_capacity_v3_CN.pdf" 1797392429 35922 9da9dfcbf8fc5e4d999347e2b16f8033 ""
-  "paper01_CN_v4.aux" 1797423863 38603 5396106b297c5f66fe30cbaec3b65055 "xelatex"
-  "paper01_CN_v4.bbl" 1797423857 18342 ad366be31af064c1e79158e7f863d35f "bibtex paper01_CN_v4"
-  "paper01_CN_v4.out" 1797423863 3702 cd61556fb5c7449517df48500cd761e5 "xelatex"
-  "paper01_CN_v4.tex" 1797423655 168810 2d9a86aa84475558af21ec9a123d3ac9 ""
+  "paper01_CN_v4.aux" 1797493247 38783 ac7e9475d5b6c63e1fc3eb3b9cd1c0ac "xelatex"
+  "paper01_CN_v4.bbl" 1797492955 17694 df684a9540cea0e10d5c43f7ecd7fa43 "bibtex paper01_CN_v4"
+  "paper01_CN_v4.out" 1797493247 3742 e62ba18ce674d85110abcc479dfa13d0 "xelatex"
+  "paper01_CN_v4.tex" 1797493232 168603 4459046397b6e0d1275fbca22d9ee3dc ""
   "tab/v3/samegen_macros.tex" 1797392410 564 719e55245f3a437fcc016697220611a0 ""
   "tab/v3/sens_macros.tex" 1797392450 2411 2415616eb0906d777713d15671219baa ""
-  "tab/v3/tab_ablation.tex" 1797392416 1085 99335a9a62e68afa4c0e4f809cdaf606 ""
-  "tab/v3/tab_instances.tex" 1797392415 913 a75272b98ef2d7710711c85e3cf6d92e ""
-  "tab/v3/tab_main.tex" 1797392378 1983 c3429356b40ecfb1d9d2c27df515967f ""
-  "tab/v3/tab_sens.tex" 1797392387 1632 8966c2d8e883f0c18c630d8fd6f0ad7e ""
+  "tab/v4_CN/tab_ablation.tex" 1797477211 1233 9002ddfcc7be2d6e92b781a29557cd9a ""
+  "tab/v4_CN/tab_instances.tex" 1797477208 1062 42c984991d78878c31f893ca5e69ce3c ""
+  "tab/v4_CN/tab_main.tex" 1797477209 2127 576b8277b19972bd0bace4037430f440 ""
+  "tab/v4_CN/tab_sens.tex" 1797477210 1776 68f3120ac31731c9a8204e4003bfd4c3 ""
   (generated)
   "paper01_CN_v4.aux"
   "paper01_CN_v4.log"
