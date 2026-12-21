@@ -1,0 +1,2 @@
+instance,seed,stall_gen,cap_sec,stopped_by,gens,decodes,total_sec,sec_per_gen,start_cmax,final_cmax,feasible,R0_makespan,last_improve_gen,last_improve_sec,within1pct_gen,within1pct_sec,strc_makespan,strc_wall_ms
+S20x10x10,42,50,3600.0,stall,64,2560,101.34,1.583,127.0,110.0,True,110.0,14,26.742,14,26.742,135.0,33.51
