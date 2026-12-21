@@ -373,18 +373,19 @@ def main() -> int:
             f.write("case,cap,het,contention,arm,seed,makespan\n")
         else:
             f.write("suite,case,cap,het,contention,arm,seed,makespan\n")
-        for case in cases:
-            nm = case["name"]
-            h = het if case["suite"] == "controlled" else ""
-            for k in keys:
-                for s, v in zip(seeds, mk[k][nm]):
-                    if full:
-                        f.write(f"{nm},{cont[nm]:.4f},{k},{s},{v:.4f}\n")
-                    elif legacy:
-                        f.write(f"{nm},{cap_s},{het},{cont[nm]:.4f},{k},{s},{v:.4f}\n")
-                    else:
-                        f.write(f"{case['suite']},{nm},{cap_of[nm]},{h},"
-                                f"{cont[nm]:.4f},{k},{s},{v:.4f}\n")
+        if not converge:
+            for case in cases:
+                nm = case["name"]
+                h = het if case["suite"] == "controlled" else ""
+                for k in keys:
+                    for s, v in zip(seeds, mk[k][nm]):
+                        if full:
+                            f.write(f"{nm},{cont[nm]:.4f},{k},{s},{v:.4f}\n")
+                        elif legacy:
+                            f.write(f"{nm},{cap_s},{het},{cont[nm]:.4f},{k},{s},{v:.4f}\n")
+                        else:
+                            f.write(f"{case['suite']},{nm},{cap_of[nm]},{h},"
+                                    f"{cont[nm]:.4f},{k},{s},{v:.4f}\n")
     print(f"\n逐种子原始数据已写入 {os.path.normpath(out_csv)}")
     if converge:
         print(f"\n{'档':<8s} {'平均耗时(s)':>12s} {'平均代数':>9s} {'代数上限截断':>12s}")

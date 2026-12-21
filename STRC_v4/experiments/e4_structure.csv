@@ -1,0 +1,7 @@
+case,tag,seed,lu_min_cut,far_group_cut,cut_corridors,blocked_on_cut,makespan,n_reservations,n_hits,n_seeds,n_closure,closure_frac,corridor
+A funnel,funnel,42,1,1,e1|v0,False,111.0,341,19,19,184,0.5396,b1|g1
+A funnel,funnel,7,1,1,e1|v0,False,107.0,335,18,18,191,0.5701,a3|a4
+A funnel,funnel,2024,1,1,e1|v0,False,106.0,349,17,17,176,0.5043,a3|a4
+A high,high,42,2,1,e1|v0|e2|v0,True,102.0,359,2,2,187,0.5209,e1|v0
+A high,high,7,2,1,e1|v0|e2|v0,False,106.0,335,18,18,189,0.5642,a4|g1
+A high,high,2024,2,1,e1|v0|e2|v0,False,103.0,343,18,18,182,0.5306,b1|b2

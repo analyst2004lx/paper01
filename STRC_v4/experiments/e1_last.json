@@ -1,0 +1,46 @@
+{
+  "row": {
+    "instance": "example_3x3x2",
+    "seed": 42,
+    "mode": "heuristic",
+    "makespan": 44.0,
+    "disturb_type": "corridor_block",
+    "disturb_class": "B",
+    "corridor": "c2|w0",
+    "t_now": 40.0,
+    "t_start": 40.0,
+    "t_end": 44.0,
+    "n_reservations": 26,
+    "n_T_direct": 0,
+    "n_T_impact": 0,
+    "n_R1_release": 0,
+    "n_seeds": 2,
+    "n_closure": 2,
+    "closure_frac": 0.0769,
+    "feasible_after_block": false,
+    "lu_min_cut": 1,
+    "far_group_cut": 1,
+    "structural_leaks": 0,
+    "pass_C1": true
+  },
+  "T_direct": [],
+  "T_impact": [],
+  "seeds": [
+    {
+      "corridor": "c2|w0",
+      "t_start": 40.0,
+      "t_end": 42.0,
+      "agv": 1,
+      "task": "J2-3-loaded"
+    },
+    {
+      "corridor": "c2|w0",
+      "t_start": 42.0,
+      "t_end": 44.0,
+      "agv": 2,
+      "task": "J1-4-loaded"
+    }
+  ],
+  "closure_size": 2,
+  "leaks": []
+}

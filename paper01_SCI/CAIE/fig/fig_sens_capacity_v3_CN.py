@@ -33,7 +33,7 @@ CASES = [("A funnel", "S11"), ("A high", "S21")]
 SERIES = [("B0", "相对 OL", "#08519c", "o", "-"),
           ("B0+", "相对 TS", "#d95f02", "s", "--")]
 ALPHA = 0.05
-PLATEAU = (5.6, 10.4)
+PLATEAU = (3.6, 10.4)
 
 
 def load_cap(cap: str):

@@ -1,0 +1,167 @@
+========================================================================
+P17-A  tab:e1 / fig:e1e3(左):逐算例 10 种子的离散度
+        源 expanded/e1_miss.csv
+========================================================================
+
+  example_3x3x2         
+     Cl/|R|   n=10  min=0.4231  Q1=0.5083  med=0.5741  Q3=0.6058  max=0.6429  IQR=0.0974  mean=0.5496
+     |R|      n=10  min=26.0  Q1=26.0  med=27.0  Q3=28.0  max=30.0  IQR=2.0  mean=27.4
+     |Cl|     n=10  min=11.0  Q1=14.2  med=15.5  Q3=16.0  max=19.0  IQR=1.8  mean=15.1
+     |Seeds|  n=10  min=5.0  Q1=5.2  med=6.0  Q3=6.0  max=7.0  IQR=0.8  mean=5.8
+
+  congested_8x4x4       
+     Cl/|R|   n=10  min=0.5682  Q1=0.6158  med=0.6331  Q3=0.6522  max=0.6875  IQR=0.0364  mean=0.6346
+     |R|      n=10  min=80.0  Q1=88.0  med=89.0  Q3=92.0  max=100.0  IQR=4.0  mean=89.8
+     |Cl|     n=10  min=50.0  Q1=54.2  med=55.5  Q3=59.8  max=67.0  IQR=5.5  mean=57.0
+     |Seeds|  n=10  min=16.0  Q1=17.2  med=18.5  Q3=20.0  max=21.0  IQR=2.8  mean=18.6
+
+  S8x4x4_high           
+     Cl/|R|   n=10  min=0.5276  Q1=0.5626  med=0.5893  Q3=0.6086  max=0.6364  IQR=0.0460  mean=0.5844
+     |R|      n=10  min=142.0  Q1=148.5  med=158.5  Q3=166.8  max=174.0  IQR=18.2  mean=157.5
+     |Cl|     n=10  min=81.0  Q1=84.5  med=92.5  Q3=99.0  max=107.0  IQR=14.5  mean=92.1
+     |Seeds|  n=10  min=12.0  Q1=14.0  med=14.5  Q3=15.8  max=18.0  IQR=1.8  mean=14.7
+
+  S8x4x4_funnel         
+     Cl/|R|   n=10  min=0.5276  Q1=0.5683  med=0.5741  Q3=0.5941  max=0.6364  IQR=0.0258  mean=0.5806
+     |R|      n=10  min=142.0  Q1=148.5  med=156.0  Q3=165.2  max=176.0  IQR=16.8  mean=157.2
+     |Cl|     n=10  min=81.0  Q1=84.5  med=89.5  Q3=97.2  max=107.0  IQR=12.8  mean=91.3
+     |Seeds|  n=10  min=12.0  Q1=14.0  med=14.5  Q3=15.8  max=18.0  IQR=1.8  mean=14.8
+
+  S8x4x4_mid            
+     Cl/|R|   n=10  min=0.4491  Q1=0.5385  med=0.5620  Q3=0.5853  max=0.6600  IQR=0.0467  mean=0.5612
+     |R|      n=10  min=144.0  Q1=156.0  med=160.5  Q3=166.0  max=172.0  IQR=10.0  mean=159.8
+     |Cl|     n=10  min=75.0  Q1=81.8  med=91.0  Q3=98.0  max=100.0  IQR=16.2  mean=89.6
+     |Seeds|  n=10  min=12.0  Q1=13.0  med=15.0  Q3=16.0  max=17.0  IQR=3.0  mean=14.5
+
+  全部 50 对合池 Cl/|R|: n=50  min=0.4231  Q1=0.5600  med=0.5814  Q3=0.6197  max=0.6875  IQR=0.0597  mean=0.5821
+
+  >>> 逐算例 IQR 的最大值 = 0.0974
+  >>> 逐算例 IQR 的最小值 = 0.0258
+
+========================================================================
+P17-B  fig:scale:phi 扫描逐档离散度   源 expanded/scale_compare.csv
+========================================================================
+  列名: instance, seed, phi, n_affected_ops, n_future_ops, n_closure, n_W, n_replan, strc_feasible, strc_makespan, strc_wall_ms, strc_scope_rounds, r0_feasible, r0_makespan, r0_wall_ms, speedup, ref_makespan
+
+  phi=0.10  (n=10)
+     strc_feasible  10/10 可行
+     strc_wall_ms   n=10  min=6.16  Q1=6.49  med=7.00  Q3=7.37  max=7.70  IQR=0.89  mean=6.96
+     strc_makespan  n=10  min=134.0  Q1=137.8  med=141.0  Q3=147.0  max=153.0  IQR=9.2  mean=142.5
+     r0_makespan    n=10  min=117.0  Q1=124.2  med=125.0  Q3=127.8  max=135.0  IQR=3.5  mean=126.0
+     r0_wall_ms     n=10  min=2031.4  Q1=2059.6  med=2119.0  Q3=2221.8  max=2284.8  IQR=162.2  mean=2142.9
+     speedup        n=10  min=269.9  Q1=295.6  med=314.0  Q3=329.1  max=334.7  IQR=33.4  mean=309.4
+     n_closure      n=10  min=52.0  Q1=56.2  med=58.0  Q3=61.8  max=70.0  IQR=5.5  mean=59.0
+
+  phi=0.25  (n=10)
+     strc_feasible  10/10 可行
+     strc_wall_ms   n=10  min=6.79  Q1=7.37  med=7.73  Q3=8.02  max=8.32  IQR=0.66  mean=7.68
+     strc_makespan  n=10  min=150.0  Q1=153.0  med=163.0  Q3=175.5  max=184.0  IQR=22.5  mean=164.7
+     r0_makespan    n=10  min=125.0  Q1=135.0  med=145.0  Q3=152.5  max=160.0  IQR=17.5  mean=144.0
+     r0_wall_ms     n=10  min=2019.3  Q1=2088.9  med=2139.6  Q3=2185.2  max=2275.8  IQR=96.3  mean=2141.1
+     speedup        n=10  min=244.3  Q1=265.9  med=273.2  Q3=290.0  max=329.0  IQR=24.1  mean=280.0
+     n_closure      n=10  min=54.0  Q1=57.2  med=58.0  Q3=61.8  max=70.0  IQR=4.5  mean=59.8
+
+  phi=0.50  (n=10)
+     strc_feasible  10/10 可行
+     strc_wall_ms   n=10  min=7.87  Q1=8.24  med=8.47  Q3=9.01  max=10.01  IQR=0.77  mean=8.64
+     strc_makespan  n=10  min=166.0  Q1=169.5  med=172.5  Q3=175.8  max=184.0  IQR=6.2  mean=173.4
+     r0_makespan    n=10  min=132.0  Q1=148.2  med=152.5  Q3=157.8  max=168.0  IQR=9.5  mean=152.6
+     r0_wall_ms     n=10  min=2047.9  Q1=2095.3  med=2175.9  Q3=2245.2  max=2381.0  IQR=149.9  mean=2186.2
+     speedup        n=10  min=224.0  Q1=231.9  med=253.9  Q3=277.6  max=281.6  IQR=45.7  mean=254.2
+     n_closure      n=10  min=54.0  Q1=57.2  med=59.5  Q3=61.8  max=70.0  IQR=4.5  mean=60.1
+
+  phi=0.75  (n=10)
+     strc_feasible  10/10 可行
+     strc_wall_ms   n=10  min=8.54  Q1=9.43  med=9.77  Q3=10.25  max=12.46  IQR=0.83  mean=9.94
+     strc_makespan  n=10  min=171.0  Q1=174.2  med=182.0  Q3=192.0  max=204.0  IQR=17.8  mean=183.9
+     r0_makespan    n=10  min=145.0  Q1=152.5  med=157.0  Q3=162.0  max=177.0  IQR=9.5  mean=157.7
+     r0_wall_ms     n=10  min=2008.1  Q1=2174.2  med=2235.7  Q3=2258.4  max=2380.2  IQR=84.1  mean=2213.8
+     speedup        n=10  min=179.7  Q1=214.5  med=226.6  Q3=230.2  max=265.2  IQR=15.7  mean=224.9
+     n_closure      n=10  min=54.0  Q1=57.2  med=59.5  Q3=61.8  max=70.0  IQR=4.5  mean=60.1
+
+  phi=1.00  (n=10)
+     strc_feasible  10/10 可行
+     strc_wall_ms   n=10  min=8.83  Q1=10.22  med=11.02  Q3=13.05  max=13.84  IQR=2.83  mean=11.39
+     strc_makespan  n=10  min=171.0  Q1=186.5  med=192.0  Q3=201.5  max=211.0  IQR=15.0  mean=193.7
+     r0_makespan    n=10  min=159.0  Q1=162.2  med=167.0  Q3=174.0  max=186.0  IQR=11.8  mean=168.6
+     r0_wall_ms     n=10  min=2006.9  Q1=2047.9  med=2160.2  Q3=2218.7  max=2332.8  IQR=170.8  mean=2145.8
+     speedup        n=10  min=147.7  Q1=166.2  med=189.4  Q3=224.1  max=233.2  IQR=57.9  mean=192.7
+     n_closure      n=10  min=54.0  Q1=57.2  med=59.5  Q3=61.8  max=70.0  IQR=4.5  mean=60.1
+
+  --- 跨档汇总(便于写图注) ---
+     strc_wall_ms   逐档 IQR 在 0.7--2.8 之间;全扫描极差 6.2--13.8
+     r0_makespan    逐档 IQR 在 3.5--17.5 之间;全扫描极差 117.0--186.0
+     speedup        逐档 IQR 在 16--58 之间;全扫描极差 148--335
+
+========================================================================
+NEW-05  E5 两批合并:单调性 + 逐格胜负
+        源 expanded/e5_cross_curve.csv(自建布局)
+            pub_layouts/e5_cross_curve.csv(外部布局)
+========================================================================
+
+--- 自建 expanded  (18 行) ---
+  congested_8x4x4  seed=2024   buds=0.2,1,2
+      R0+ Cmax = 192, 172, 164   单调不增=True
+      R2  Cmax = 226, 226, 226   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  congested_8x4x4  seed=42     buds=0.2,1,2
+      R0+ Cmax = 186, 182, 165   单调不增=True
+      R2  Cmax = 207, 207, 207   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  congested_8x4x4  seed=7      buds=0.2,1,2
+      R0+ Cmax = 182, 172, 168   单调不增=True
+      R2  Cmax = 210, 210, 210   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  example_3x3x2    seed=2024   buds=0.2,1,2
+      R0+ Cmax = 58, 58, 58   单调不增=True
+      R2  Cmax = 84, 84, 84   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  example_3x3x2    seed=42     buds=0.2,1,2
+      R0+ Cmax = 47, 47, 47   单调不增=True
+      R2  Cmax = 65, 65, 65   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  example_3x3x2    seed=7      buds=0.2,1,2
+      R0+ Cmax = 51, 51, 51   单调不增=True
+      R2  Cmax = 77, 77, 77   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+
+--- 外部 pub_layouts  (18 行) ---
+  G4M5             seed=2024   buds=0.2,1,2
+      R0+ Cmax = 175, 175, 175   单调不增=True
+      R2  Cmax = 244, 244, 244   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  G4M5             seed=42     buds=0.2,1,2
+      R0+ Cmax = 176, 176, 176   单调不增=True
+      R2  Cmax = 237.5, 237.5, 237.5   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  G4M5             seed=7      buds=0.2,1,2
+      R0+ Cmax = 154, 153, 153   单调不增=True
+      R2  Cmax = 184, 184, 184   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  G5M8             seed=2024   buds=0.2,1,2
+      R0+ Cmax = 180.5, 180.5, 180.5   单调不增=True
+      R2  Cmax = 194.5, 194.5, 194.5   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  G5M8             seed=42     buds=0.2,1,2
+      R0+ Cmax = 205.5, 205.5, 202.5   单调不增=True
+      R2  Cmax = 221.5, 221.5, 221.5   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+  G5M8             seed=7      buds=0.2,1,2
+      R0+ Cmax = 203, 199, 190   单调不增=True
+      R2  Cmax = 236, 236, 236   随预算恒定=True
+      逐点 R0+胜/持平/负 = 3/0/0
+
+========================================================================
+合并结论
+========================================================================
+  算例数              = 4  (G4M5, G5M8, congested_8x4x4, example_3x3x2)
+  独立算例--种子格     = 12
+  预算点总数          = 36
+  逐点 R0+ 胜/持平/负 = 36/0/0
+
+  R0+ Cmax 随预算单调不增: 12/12 格成立
+  R2  Cmax 随预算恒定    : 12/12 格成立
+  最小预算点上 R0+ 胜/持平/负: 12/0/0
+
+  => 若 R2 随预算恒定且 R0+ 随预算单调不增,则在 R0+ 于最小预算已不劣的格上,
+     「预算放宽后 R2 反超」在预算维上不可能发生(非统计判断,是构造性判断)。

@@ -241,14 +241,14 @@ def span(xs):
 # rule.  Keeping this in one place is what stops figure 3 and figure 7 from
 # disagreeing about which blue is B1.
 # Keys are the arm ids in the CSVs; the paper prints ARM_NAME instead:
-#   B0 -> OL, B0宽松 -> OL-RD, B0+ -> TS, BL -> AE, B1 -> CLBS-R, B2 -> CLBS.
-ARM_NAME = {"B0": "OL", "B0+": "TS", "BL": "AE", "B1": "CLBS-R", "B2": "CLBS"}
+#   B0 -> OL, B0宽松 -> OL-RD, B0+ -> TS, BL -> AE, B1 -> PDCS-R, B2 -> PDCS.
+ARM_NAME = {"B0": "OL", "B0+": "TS", "BL": "AE", "B1": "PDCS-R", "B2": "PDCS"}
 LADDER = ["B0", "B0+", "B1", "B2"]
 LADDER_LABEL = {
     "B0": "OL\nopen loop,\nrule dispatch",
     "B0+": "TS\nopen loop,\nprobing dispatch",
-    "B1": "CLBS-R\nclosed loop,\nrule dispatch",
-    "B2": "CLBS (proposed)\nclosed loop,\nprobing dispatch",
+    "B1": "PDCS-R\nclosed loop,\nrule dispatch",
+    "B2": "PDCS (proposed)\nclosed loop,\nprobing dispatch",
 }
 LADDER_SHORT = {a: ARM_NAME[a] for a in LADDER}
 

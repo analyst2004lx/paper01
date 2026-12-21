@@ -113,8 +113,8 @@
 \newlabel{sec:ls}{{4.2.4}{13}{让行引导的局部搜索}{subsubsection.4.2.4}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.4}让行引导的局部搜索}{13}{subsubsection.4.2.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{关键链追溯}{13}{section*.17}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 关键链上各环的标注及其在局部搜索中的处理。只有走廊占用一类带有走廊、等待时段与先行运输，可据此生成改派与错峰邻居；其余标注只用于回溯。}}{14}{table.caption.18}\protected@file@percent }
-\newlabel{tab:attrib}{{3}{14}{关键链上各环的标注及其在局部搜索中的处理。只有走廊占用一类带有走廊、等待时段与先行运输，可据此生成改派与错峰邻居；其余标注只用于回溯。}{table.caption.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 关键链上各环的标注及其在错峰算子中的处理。只有走廊占用一类带有走廊、等待时段与先行运输，可据此生成错峰邻居；其余标注只用于回溯。改派算子不看标注，取链上出现的前 $L$ 道真实工序。}}{14}{table.caption.18}\protected@file@percent }
+\newlabel{tab:attrib}{{3}{14}{关键链上各环的标注及其在错峰算子中的处理。只有走廊占用一类带有走廊、等待时段与先行运输，可据此生成错峰邻居；其余标注只用于回溯。改派算子不看标注，取链上出现的前 $L$ 道真实工序。}{table.caption.18}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces \textsc  {YieldGuidedLocalSearch}：让行引导的局部搜索}}{14}{algorithm.3}\protected@file@percent }
 \newlabel{alg:ls}{{3}{14}{\textsc {YieldGuidedLocalSearch}：让行引导的局部搜索}{algorithm.3}{}}
 \@writefile{toc}{\contentsline {paragraph}{改派与错峰两种邻域算子，以及接受准则}{14}{section*.19}\protected@file@percent }
@@ -172,8 +172,6 @@
 \newlabel{fig:layouts}{{4}{21}{布局系列的四种路网。(a) 脊式布局：实线为 \texttt {S11}，虚线为 \texttt {S21} 在两端各增的一条通道，点线为 \texttt {S22} 在中段另增的一条走廊；每条并行通道经各自的中间路口，故增删通道只改容量、不改路程。(b) $4\times 4$ 网格 \texttt {G}，两库位于对角，八台机器分别接在八条内部走廊的中点，关于网格中心对称、均匀分散。数字为通行时间（时间单位），图中只标出代表性走廊，同类走廊相同；每台机器经一条垂直于走廊的支线接到走廊上的接入路口，毛坯库与成品库经支线挂在角点路口上，过路车不经过机器节点。拓扑由生成器直接导出，与实验所用实例一致。}{figure.caption.31}{}}
 \@writefile{toc}{\contentsline {paragraph}{AGV 配比系列}{21}{section*.33}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{柔性系列}{21}{section*.34}\protected@file@percent }
-\newlabel{sec:features}{{5.1.1}{21}{实例特征}{section*.36}{}}
-\@writefile{toc}{\contentsline {paragraph}{实例特征}{21}{section*.36}\protected@file@percent }
 \citation{meng2025cp,qin2026knowledge}
 \citation{li2026framework}
 \citation{sun2023integrated}
@@ -181,6 +179,8 @@
 \citation{li2026framework}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces 受控测试数据集。公共设定见第\nonbreakingspace \ref {sec:instances}\nonbreakingspace 节；三个系列分别只变化布局、AGV 配比与柔性。争用强度的定义见第\nonbreakingspace \ref {sec:features}\nonbreakingspace 节，由实例结构决定，不是输入参数。}}{22}{table.caption.35}\protected@file@percent }
 \newlabel{tab:instances}{{5}{22}{受控测试数据集。公共设定见第~\ref {sec:instances}~节；三个系列分别只变化布局、AGV 配比与柔性。争用强度的定义见第~\ref {sec:features}~节，由实例结构决定，不是输入参数。}{table.caption.35}{}}
+\newlabel{sec:features}{{5.1.1}{22}{实例特征}{section*.36}{}}
+\@writefile{toc}{\contentsline {paragraph}{实例特征}{22}{section*.36}\protected@file@percent }
 \newlabel{sec:arms}{{5.1.2}{22}{基线方法与对照配置}{subsubsection.5.1.2}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}基线方法与对照配置}{22}{subsubsection.5.1.2}\protected@file@percent }
 \citation{li2026framework}
@@ -205,45 +205,42 @@
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}总体比较}{24}{subsubsection.5.2.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{主实验结果}{24}{section*.42}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{相对先调度后规划方法 OL}{24}{section*.44}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{相对两阶段方法 TS}{24}{section*.46}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 本文方法与三种基线方法的比较（相同运行时间）。上部为逐组结果，按布局、AGV 配比、柔性三个系列分块，每组 $n=10$ 次比较；下部合计块为全部 $n=100$ 次比较。每次比较在同一实例、同一种子上进行，双侧 Wilcoxon 符号秩检验。 逐次相对差为各次比较的相对差的均值，负值表示本文方法的完工时间更低；它不能由同行两个均值相除得到。 逐组显著性按 Holm 校正后的 $p$ 标记，族为一个对比的 $9$ 组：$^{*}p<0.05$、$^{**}p<0.01$；$^{\dagger }$ 表示校正前显著、校正后不显著。 合计块按本表三个对比做 Holm 校正（$^{***}p<0.001$）；HL 为逐次相对差的 Hodges--Lehmann 伪中位数，置信区间分布无关（见第\nonbreakingspace \ref {sec:protocol}\nonbreakingspace 节）。 \texttt  {S11} 同时是 AGV 配比系列的 $N_A/N_M=1.5$ 与柔性系列的 $F=0.6$，只运行一次，只列一行。表头加粗者为本文方法。}}{25}{table.caption.43}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 本文方法与三种基线方法的比较（相同运行时间）。上部为逐组结果，按布局、AGV 配比、柔性三个系列分块，每组 $n=10$ 次比较；下部合计块为全部 $n=90$ 次比较。每次比较在同一实例、同一种子上进行，双侧 Wilcoxon 符号秩检验。 逐次相对差为各次比较的相对差的均值，负值表示本文方法的完工时间更低；它不能由同行两个均值相除得到。 逐组显著性按 Holm 校正后的 $p$ 标记，族为一个对比的 $9$ 组：$^{*}p<0.05$、$^{**}p<0.01$；$^{\dagger }$ 表示校正前显著、校正后不显著。 合计块按本表三个对比做 Holm 校正（$^{***}p<0.001$）；HL 为逐次相对差的 Hodges--Lehmann 伪中位数，置信区间分布无关（见第\nonbreakingspace \ref {sec:protocol}\nonbreakingspace 节）。 \texttt  {S11} 同时是 AGV 配比系列的 $N_A/N_M=1.5$ 与柔性系列的 $F=0.6$，只运行一次，只列一行。表头加粗者为本文方法。}}{25}{table.caption.43}\protected@file@percent }
 \newlabel{tab:main}{{7}{25}{本文方法与三种基线方法的比较（相同运行时间）。上部为逐组结果，按布局、AGV 配比、柔性三个系列分块，每组 $n=\NSeeds $ 次比较；下部合计块为全部 $n=\NPairs $ 次比较。每次比较在同一实例、同一种子上进行，双侧 Wilcoxon 符号秩检验。 逐次相对差为各次比较的相对差的均值，负值表示本文方法的完工时间更低；它不能由同行两个均值相除得到。 逐组显著性按 Holm 校正后的 $p$ 标记，族为一个对比的 $\NCases $ 组：$^{*}p<0.05$、$^{**}p<0.01$；$^{\dagger }$ 表示校正前显著、校正后不显著。 合计块按本表三个对比做 Holm 校正（$^{***}p<0.001$）；HL 为逐次相对差的 Hodges--Lehmann 伪中位数，置信区间分布无关（见第~\ref {sec:protocol}~节）。 \texttt {S11} 同时是 AGV 配比系列的 $N_A/N_M=1.5$ 与柔性系列的 $F=0.6$，只运行一次，只列一行。表头加粗者为本文方法。}{table.caption.43}{}}
+\@writefile{toc}{\contentsline {paragraph}{相对两阶段方法 TS}{25}{section*.46}\protected@file@percent }
 \newlabel{sec:encoding_cmp}{{5.2.1}{25}{相对三段式编码 AE}{section*.47}{}}
 \@writefile{toc}{\contentsline {paragraph}{相对三段式编码 AE}{25}{section*.47}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{逐组结果的读法}{25}{section*.48}\protected@file@percent }
 \newlabel{sec:source}{{5.2.2}{25}{优势来源}{subsubsection.5.2.2}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}优势来源}{25}{subsubsection.5.2.2}\protected@file@percent }
-\newlabel{sec:f_net}{{5.2.3}{25}{路网对结果的影响}{subsubsection.5.2.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}路网对结果的影响}{25}{subsubsection.5.2.3}\protected@file@percent }
 \citation{lyu2019approach,sun2023integrated}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces 单个 \texttt  {S11} 实例上各配置的可实现完工时间随运行时间的变化（收敛诊断实验：$3$ 个种子，每次 $90$\,s；仅作描述，不做检验）。 曲线为三个种子迄今最好值的均值，阴影带为种子间全距，自三个种子都完成首代起绘制；PDCS 单次评价较慢，首代约在 $20$\,s 完成。 OL 与 TS 共用同一次加工调度搜索，约 $33$\,s 早停，标记为其执行后的完工时间，点线表示此后不再改进。}}{26}{figure.caption.45}\protected@file@percent }
-\newlabel{fig:convergence}{{5}{26}{单个 \texttt {S11} 实例上各配置的可实现完工时间随运行时间的变化（收敛诊断实验：$3$ 个种子，每次 $90$\,s；仅作描述，不做检验）。 曲线为三个种子迄今最好值的均值，阴影带为种子间全距，自三个种子都完成首代起绘制；PDCS 单次评价较慢，首代约在 $20$\,s 完成。 OL 与 TS 共用同一次加工调度搜索，约 $33$\,s 早停，标记为其执行后的完工时间，点线表示此后不再改进。}{figure.caption.45}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces 单个 \texttt  {S11} 实例上各配置的可实现完工时间随运行时间的变化（收敛诊断实验：$3$ 个种子，每次 $90$\,s；仅作描述，不做检验）。 曲线为三个种子迄今最好值的均值，阴影带为种子间全距，自三个种子都完成首代起绘制；PDCS 单次评价较慢，各种子的首代在 $5$\,s 内完成。 OL 与 TS 共用同一次加工调度搜索，在 $13$--$18$\,s 早停，标记为其执行后的完工时间，点线表示此后不再改进。}}{26}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:convergence}{{5}{26}{单个 \texttt {S11} 实例上各配置的可实现完工时间随运行时间的变化（收敛诊断实验：$3$ 个种子，每次 $90$\,s；仅作描述，不做检验）。 曲线为三个种子迄今最好值的均值，阴影带为种子间全距，自三个种子都完成首代起绘制；PDCS 单次评价较慢，各种子的首代在 $\ConvFirstGenPDCS $\,s 内完成。 OL 与 TS 共用同一次加工调度搜索，在 $\ConvStopOLLo $--$\ConvStopOLHi $\,s 早停，标记为其执行后的完工时间，点线表示此后不再改进。}{figure.caption.45}{}}
+\newlabel{sec:f_net}{{5.2.3}{26}{路网对结果的影响}{subsubsection.5.2.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}路网对结果的影响}{26}{subsubsection.5.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{布局}{26}{section*.49}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{机器节点容量}{26}{section*.51}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 机器节点容量 $c$ 与异构度 $H$ 的敏感性：逐组各方法的完工时间及本文方法相对三种基线方法的逐次相对差（每组 $n=10$ 次比较，每次同一种子）。 表之上半在 \texttt  {S11}、\texttt  {S21} 上取 $c\in \{1,2,\infty \}$（$H=0.3$），表之下半在 \texttt  {S11} 上取 $H\in \{0,0.15,0.3,0.5\}$（$c=2$）；其余参数同对照点。 $c$ 的中间取值（$3,\ldots  ,10$）见图\nonbreakingspace \ref {fig:sens_cap}，不列入本表，以免扩大 Holm 族。 显著性标记规则同表\nonbreakingspace \ref {tab:main}，Holm 校正的族为一个对比在一个因素下的全部组（$c$ 为 6{} 组，$H$ 为 4{} 组）。 \texttt  {S11}、$c=2$、$H=0.3$ 即对照点，两半共用一次运行。本实验与表\nonbreakingspace \ref {tab:main} 种子相同，但单独运行，且同时运行的进程更多，各配置在同一运行时间内完成的代数较少；故对照点上用满运行时间的 AE、PDCS 与表\nonbreakingspace \ref {tab:main} 不同，由早停终止的 OL、TS 与之相同。比较应在本表之内进行。}}{27}{table.caption.50}\protected@file@percent }
-\newlabel{tab:sens}{{8}{27}{机器节点容量 $c$ 与异构度 $H$ 的敏感性：逐组各方法的完工时间及本文方法相对三种基线方法的逐次相对差（每组 $n=10$ 次比较，每次同一种子）。 表之上半在 \texttt {S11}、\texttt {S21} 上取 $c\in \{1,2,\infty \}$（$H=0.3$），表之下半在 \texttt {S11} 上取 $H\in \{0,0.15,0.3,0.5\}$（$c=2$）；其余参数同对照点。 $c$ 的中间取值（$3,\ldots ,10$）见图~\ref {fig:sens_cap}，不列入本表，以免扩大 Holm 族。 显著性标记规则同表~\ref {tab:main}，Holm 校正的族为一个对比在一个因素下的全部组（$c$ 为 \SensNCap {} 组，$H$ 为 \SensNHet {} 组）。 \texttt {S11}、$c=2$、$H=0.3$ 即对照点，两半共用一次运行。本实验与表~\ref {tab:main} 种子相同，但单独运行，且同时运行的进程更多，各配置在同一运行时间内完成的代数较少；故对照点上用满运行时间的 AE、PDCS 与表~\ref {tab:main} 不同，由早停终止的 OL、TS 与之相同。比较应在本表之内进行。}{table.caption.50}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces 说明机器节点容量 $c$ 加密后的相对差走势（PDCS 相对 OL、TS、AE）。 左：布局 \texttt  {S11}；右：布局 \texttt  {S21}。横轴含 $c=1,\ldots  ,10$ 与 $\infty $（与有限取值之间留空）； 点状竖线为表\nonbreakingspace \ref {tab:sens} 的对照点 $c=2$。 实心为该组未校正 Wilcoxon 显著（$p<0.05$），空心为不显著；误差棒为 $10$ 个种子上的均值标准误。 主表 Holm 族仍仅含 $c\in \{1,2,\infty \}$ 共 6{} 组；本图用于展示中间取值的效应量形状，故点填充按未校正 $p$。}}{27}{figure.caption.52}\protected@file@percent }
-\newlabel{fig:sens_cap}{{6}{27}{说明机器节点容量 $c$ 加密后的相对差走势（PDCS 相对 OL、TS、AE）。 左：布局 \texttt {S11}；右：布局 \texttt {S21}。横轴含 $c=1,\ldots ,10$ 与 $\infty $（与有限取值之间留空）； 点状竖线为表~\ref {tab:sens} 的对照点 $c=2$。 实心为该组未校正 Wilcoxon 显著（$p<0.05$），空心为不显著；误差棒为 $\NSeeds $ 个种子上的均值标准误。 主表 Holm 族仍仅含 $c\in \{1,2,\infty \}$ 共 \SensNCap {} 组；本图用于展示中间取值的效应量形状，故点填充按未校正 $p$。}{figure.caption.52}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 机器节点容量 $c$ 与异构度 $H$ 的敏感性：逐组各方法的完工时间及本文方法相对三种基线方法的逐次相对差（每组 $n=10$ 次比较，每次同一种子）。 表之上半在 \texttt  {S11}、\texttt  {S21} 上取 $c\in \{1,2,\infty \}$（$H=0.3$），表之下半在 \texttt  {S11} 上取 $H\in \{0,0.15,0.3,0.5\}$（$c=2$）；其余参数同对照点。 $c$ 的中间取值（$3,\ldots  ,10$）见图\nonbreakingspace \ref {fig:sens_cap}，不列入本表，以免扩大 Holm 族。 显著性标记规则同表\nonbreakingspace \ref {tab:main}，Holm 校正的族为一个对比在一个因素下的全部组（$c$ 为 6{} 组，$H$ 为 4{} 组）。 \texttt  {S11}、$c=2$、$H=0.3$ 即对照点，两半共用一次运行；$c=2$ 的两行直接取自表\nonbreakingspace \ref {tab:main} 的运行，其余各行与之种子相同、单独运行，各次运行均为单进程顺序执行。}}{27}{table.caption.50}\protected@file@percent }
+\newlabel{tab:sens}{{8}{27}{机器节点容量 $c$ 与异构度 $H$ 的敏感性：逐组各方法的完工时间及本文方法相对三种基线方法的逐次相对差（每组 $n=10$ 次比较，每次同一种子）。 表之上半在 \texttt {S11}、\texttt {S21} 上取 $c\in \{1,2,\infty \}$（$H=0.3$），表之下半在 \texttt {S11} 上取 $H\in \{0,0.15,0.3,0.5\}$（$c=2$）；其余参数同对照点。 $c$ 的中间取值（$3,\ldots ,10$）见图~\ref {fig:sens_cap}，不列入本表，以免扩大 Holm 族。 显著性标记规则同表~\ref {tab:main}，Holm 校正的族为一个对比在一个因素下的全部组（$c$ 为 \SensNCap {} 组，$H$ 为 \SensNHet {} 组）。 \texttt {S11}、$c=2$、$H=0.3$ 即对照点，两半共用一次运行；$c=2$ 的两行直接取自表~\ref {tab:main} 的运行，其余各行与之种子相同、单独运行，各次运行均为单进程顺序执行。}{table.caption.50}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces 说明机器节点容量 $c$ 加密后的相对差走势（PDCS 相对 OL、TS）。 左：布局 \texttt  {S11}；右：布局 \texttt  {S21}。横轴含 $c=1,\ldots  ,10$ 与 $\infty $（与有限取值之间留空）； 点状竖线为表\nonbreakingspace \ref {tab:sens} 的对照点 $c=2$。 实心为该组未校正 Wilcoxon 显著（$p<0.05$），空心为不显著；误差棒为 $10$ 个种子上的均值标准误。 主表 Holm 族仍仅含 $c\in \{1,2,\infty \}$ 共 6{} 组；本图用于展示中间取值的效应量形状，故点填充按未校正 $p$。}}{27}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:sens_cap}{{6}{27}{说明机器节点容量 $c$ 加密后的相对差走势（PDCS 相对 OL、TS）。 左：布局 \texttt {S11}；右：布局 \texttt {S21}。横轴含 $c=1,\ldots ,10$ 与 $\infty $（与有限取值之间留空）； 点状竖线为表~\ref {tab:sens} 的对照点 $c=2$。 实心为该组未校正 Wilcoxon 显著（$p<0.05$），空心为不显著；误差棒为 $\NSeeds $ 个种子上的均值标准误。 主表 Holm 族仍仅含 $c\in \{1,2,\infty \}$ 共 \SensNCap {} 组；本图用于展示中间取值的效应量形状，故点填充按未校正 $p$。}{figure.caption.52}{}}
 \newlabel{sec:f_fleet}{{5.2.4}{27}{AGV 配比对结果的影响}{subsubsection.5.2.4}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.4}AGV 配比对结果的影响}{27}{subsubsection.5.2.4}\protected@file@percent }
 \newlabel{sec:f_proc}{{5.2.5}{28}{加工侧因素对结果的影响}{subsubsection.5.2.5}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.5}加工侧因素对结果的影响}{28}{subsubsection.5.2.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{柔性}{28}{section*.53}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{异构度}{28}{section*.54}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}消融：两项加速与局部搜索}{28}{subsection.5.3}\protected@file@percent }
-\newlabel{sec:ablation}{{5.3}{28}{消融：两项加速与局部搜索}{subsection.5.3}{}}
-\newlabel{sec:costlaw}{{5.3.1}{28}{两项加速：下界剪枝与胜者路径复用}{subsubsection.5.3.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.1}两项加速：下界剪枝与胜者路径复用}{28}{subsubsection.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}消融：两项加速}{28}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:ablation}{{5.3}{28}{消融：两项加速}{subsection.5.3}{}}
+\newlabel{sec:costlaw}{{5.3}{28}{消融：两项加速}{subsection.5.3}{}}
 \@writefile{toc}{\contentsline {paragraph}{单次评价开销}{28}{section*.56}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{单独开关两项加速}{28}{section*.58}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 两项加速（下界剪枝与胜者路径复用）的消融。「关」/「开」表示是否启用，加粗列为本文采用的设置；同一实例、同一种子、同一预算下比较，两种设置选出的 AGV 与完工时间逐位相同，差值仅来自算力节省。 $\mitDelta C_{\max }$ 为开相对关的变化，负值表示开启后完工时间更低；「评价次数比」为开$\div $关（$>1$ 表示开启后同预算内评价更多），「单次评价加速比」为关$\div $开（$>1$ 表示开启后单次评价更快）。 合计行为双侧 Wilcoxon 符号秩检验，仅此一次检验，$p$ 未校正（$^{***}p<0.001$）；HL 的含义同表\nonbreakingspace \ref {tab:main}。}}{29}{table.caption.55}\protected@file@percent }
 \newlabel{tab:ablation}{{9}{29}{两项加速（下界剪枝与胜者路径复用）的消融。「关」/「开」表示是否启用，加粗列为本文采用的设置；同一实例、同一种子、同一预算下比较，两种设置选出的 AGV 与完工时间逐位相同，差值仅来自算力节省。 $\Delta C_{\max }$ 为开相对关的变化，负值表示开启后完工时间更低；「评价次数比」为开$\div $关（$>1$ 表示开启后同预算内评价更多），「单次评价加速比」为关$\div $开（$>1$ 表示开启后单次评价更快）。 合计行为双侧 Wilcoxon 符号秩检验，仅此一次检验，$p$ 未校正（$^{***}p<0.001$）；HL 的含义同表~\ref {tab:main}。}{table.caption.55}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces 单次评价开销与完成的评价次数。灰线为 $90$ 秒预算上限，点落在线上表示开销 $\times $ 次数等于该配置的运行时间。PDCS-R 与 PDCS 落在线上，即每次都用满预算；OL 落在线下方，因其在 $21$--$40$ 秒内即由早停终止，并非被预算截断。 OL 与 TS 共用同一次搜索，故共用一个点。淡色小点为三个实例的逐个测量值，实心大点为其几何平均。 橙色圆点为两项加速的关闭与开启（引出线标出开启者）；二者选出的 AGV 相同，沿该线的位移仅反映算力节省。}}{29}{figure.caption.57}\protected@file@percent }
-\newlabel{fig:protocol}{{7}{29}{单次评价开销与完成的评价次数。灰线为 $90$ 秒预算上限，点落在线上表示开销 $\times $ 次数等于该配置的运行时间。PDCS-R 与 PDCS 落在线上，即每次都用满预算；OL 落在线下方，因其在 $21$--$40$ 秒内即由早停终止，并非被预算截断。 OL 与 TS 共用同一次搜索，故共用一个点。淡色小点为三个实例的逐个测量值，实心大点为其几何平均。 橙色圆点为两项加速的关闭与开启（引出线标出开启者）；二者选出的 AGV 相同，沿该线的位移仅反映算力节省。}{figure.caption.57}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces 单次评价开销与完成的评价次数。灰线为 $90$ 秒预算上限，点落在线上表示开销 $\times $ 次数等于该配置的运行时间。PDCS-R 与 PDCS 落在线上，即每次都用满预算；OL 落在线下方，因其在 $10$--$18$ 秒内即由早停终止，并非被预算截断。 OL 与 TS 共用同一次搜索，故共用一个点。淡色小点为三个实例的逐个测量值，实心大点为其几何平均。 橙色圆点为两项加速的关闭与开启（引出线标出开启者）；二者选出的 AGV 相同，沿该线的位移仅反映算力节省。}}{29}{figure.caption.57}\protected@file@percent }
+\newlabel{fig:protocol}{{7}{29}{单次评价开销与完成的评价次数。灰线为 $90$ 秒预算上限，点落在线上表示开销 $\times $ 次数等于该配置的运行时间。PDCS-R 与 PDCS 落在线上，即每次都用满预算；OL 落在线下方，因其在 $\OLStopLo $--$\OLStopHi $ 秒内即由早停终止，并非被预算截断。 OL 与 TS 共用同一次搜索，故共用一个点。淡色小点为三个实例的逐个测量值，实心大点为其几何平均。 橙色圆点为两项加速的关闭与开启（引出线标出开启者）；二者选出的 AGV 相同，沿该线的位移仅反映算力节省。}{figure.caption.57}{}}
 \@writefile{toc}{\contentsline {paragraph}{开销规律}{29}{section*.59}\protected@file@percent }
 \citation{vanos2026exact}
-\newlabel{sec:pricing}{{5.3.2}{30}{让行引导的局部搜索：让行记录与错峰算子}{subsubsection.5.3.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.2}让行引导的局部搜索：让行记录与错峰算子}{30}{subsubsection.5.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6}结论}{30}{section.6}\protected@file@percent }
 \newlabel{sec:Chapter_VI}{{6}{30}{结论}{section.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.1}工作总结}{30}{subsection.6.1}\protected@file@percent }
