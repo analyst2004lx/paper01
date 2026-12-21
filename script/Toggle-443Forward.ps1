@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Toggle the local wstunnel client that carries WireGuard.
@@ -30,7 +30,8 @@ $ProbeTimeoutMs = 5000
 # After "Doing TLS handshake", this many quiet seconds means TLS finished.
 $HoldAfterTlsSec = 12
 # After the first TCP attempt, give up if TLS is still not up.
-$GiveUpSec = 16
+# A path on this network needed about 10s before the handshake started.
+$GiveUpSec = 22
 # Once TLS has been up, wstunnel may reconnect by itself. If the TCP path
 # is still failing after this many seconds, probe the other addresses.
 $ReconnectGraceSec = 20
@@ -49,6 +50,9 @@ $FallbackGateway = '192.168.8.1'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $script:TlsCallback = $null
+$script:CachedTargets = $null
+$script:EntranceIps = @()
+$script:TunnelInstalled = $false
 
 function Test-IsAdministrator {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -65,6 +69,127 @@ function Get-WireGuardExe {
         if ($c -and (Test-Path -LiteralPath $c)) { return $c }
     }
     return $null
+}
+
+function ConvertTo-Ip64([string]$Ip) {
+    $bytes = [System.Net.IPAddress]::Parse($Ip).GetAddressBytes()
+    return ([int64]$bytes[0] * 16777216) + ([int64]$bytes[1] * 65536) + ([int64]$bytes[2] * 256) + [int64]$bytes[3]
+}
+
+function ConvertFrom-Ip64([int64]$Value) {
+    return '{0}.{1}.{2}.{3}' -f ([int64](($Value -shr 24) -band 255)), ([int64](($Value -shr 16) -band 255)), ([int64](($Value -shr 8) -band 255)), ([int64]($Value -band 255))
+}
+
+function Get-PrefixMask([int]$Prefix) {
+    if ($Prefix -le 0) { return [int64]0 }
+    if ($Prefix -ge 32) { return [int64]4294967295 }
+    $shift = 32 - $Prefix
+    return (([int64]4294967295) -shr $shift) -shl $shift
+}
+
+function Get-CidrsExceptHost([string]$Cidr, [string]$ExceptIp) {
+    $parts = $Cidr.Split('/')
+    $base = ConvertTo-Ip64 $parts[0]
+    $length = [int]$parts[1]
+    $ipValue = ConvertTo-Ip64 $ExceptIp
+    $mask = Get-PrefixMask $length
+    if (($base -band $mask) -ne ($ipValue -band $mask)) { return @($Cidr) }
+    if ($length -ge 32) { return @() }
+    $kept = @()
+    for ($i = $length; $i -lt 32; $i++) {
+        $bit = [int64]1 -shl (31 - $i)
+        if (($ipValue -band $bit) -ne 0) {
+            $sibling = $base
+            $base = $base -bor $bit
+        } else {
+            $sibling = $base -bor $bit
+        }
+        $sibling = $sibling -band (Get-PrefixMask ($i + 1))
+        $kept += ('{0}/{1}' -f (ConvertFrom-Ip64 $sibling), ($i + 1))
+    }
+    return $kept
+}
+
+function Get-AllowedIpsExcept([string[]]$ExceptIps) {
+    $cidrs = @('0.0.0.0/0')
+    foreach ($exceptIp in $ExceptIps) {
+        $next = @()
+        foreach ($cidr in $cidrs) { $next += @(Get-CidrsExceptHost -Cidr $cidr -ExceptIp $exceptIp) }
+        $cidrs = $next
+    }
+    return ($cidrs -join ', ')
+}
+
+function Get-ListenPort {
+    if ($ListenSpec -match 'udp://(\d+):') { return $Matches[1] }
+    return '39152'
+}
+
+function Find-TunnelConf([string]$Name) {
+    $fileName = '{0}.conf' -f $Name
+    $dirs = @(
+        (Join-Path $env:USERPROFILE 'Desktop'),
+        (Join-Path $env:USERPROFILE 'Documents'),
+        (Join-Path $env:ProgramFiles 'WireGuard')
+    )
+    foreach ($dir in $dirs) {
+        if (-not (Test-Path -LiteralPath $dir)) { continue }
+        $hit = @(Get-ChildItem -LiteralPath $dir -Filter $fileName -Recurse -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1)
+        if ($hit.Count -gt 0) { return [string]$hit[0].FullName }
+    }
+    return $null
+}
+
+function Repair-TunnelForForward {
+    param([string]$Name, [string[]]$ExceptIps)
+    # The WireGuard window owns this tunnel once it is up. Installing it again
+    # returns exit 1 and the Connect button reports that an instance is already running.
+    $already = Get-Service -Name "WireGuardTunnel`$$Name" -ErrorAction SilentlyContinue
+    if ($already -and $already.Status -eq 'Running') { return $true }
+    $path = Find-TunnelConf $Name
+    if (-not $path) { return $false }
+    $text = [IO.File]::ReadAllText($path)
+    $endpoint = ''
+    $allowed = ''
+    if ($text -match '(?m)^Endpoint\s*=\s*(\S+)') { $endpoint = $Matches[1].Trim() }
+    if ($text -match '(?m)^AllowedIPs\s*=\s*(.+)$') { $allowed = $Matches[1].Trim() }
+    $localEp = '127.0.0.1:' + (Get-ListenPort)
+    $needsEndpoint = $endpoint -ne $localEp
+    $capturesEntrance = $allowed -match '(^|,\s*)0\.0\.0\.0/0(\s*,|$)'
+    if (-not $needsEndpoint -and -not $capturesEntrance) { return $false }
+    $wgExe = Get-WireGuardExe
+    if (-not $wgExe) {
+        Write-Host 'wireguard.exe not found, cannot retarget the tunnel' -ForegroundColor Yellow
+        return $false
+    }
+    $updated = $text
+    if ($text -match '(?m)^Endpoint\s*=') {
+        $updated = [regex]::Replace($updated, '(?m)^Endpoint\s*=.*$', ('Endpoint = ' + $localEp))
+    }
+    if ($capturesEntrance) {
+        $updated = [regex]::Replace($updated, '(?m)^AllowedIPs\s*=.*$', ('AllowedIPs = ' + (Get-AllowedIpsExcept $ExceptIps)))
+    }
+    $tempDir = Join-Path $env:TEMP '443forward-conf'
+    New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
+    # The file name is the tunnel service name. Keep it as windows / windows01 / windows02.
+    $temp = Join-Path $tempDir ('{0}.conf' -f $Name)
+    try {
+        [IO.File]::WriteAllText($temp, $updated)
+        if ($needsEndpoint) {
+            Write-Host ("WireGuard {0} still points at {1}. Installing it toward {2}." -f $Name, $endpoint, $localEp) -ForegroundColor Yellow
+        } else {
+            Write-Host ("WireGuard {0} would capture the forward address. Opening that address outside the tunnel." -f $Name) -ForegroundColor Yellow
+        }
+        # wireguard.exe returns after the service has read the file. Deleting it first makes the install vanish.
+        $installer = Start-Process -FilePath $wgExe -ArgumentList @('/installtunnelservice', $temp) -Wait -PassThru -WindowStyle Hidden
+        $now = Get-Service -Name "WireGuardTunnel`$$Name" -ErrorAction SilentlyContinue
+        if ($installer.ExitCode -ne 0 -and (-not $now -or $now.Status -ne 'Running')) {
+            Write-Host ("WireGuard install exit {0}" -f $installer.ExitCode) -ForegroundColor Yellow
+        }
+    } finally {
+        Remove-Item -LiteralPath $temp -Force -ErrorAction SilentlyContinue
+    }
+    return $true
 }
 
 function Get-RunningWireGuardNames {
@@ -101,6 +226,8 @@ function Get-LanGateway {
 function Get-TunnelTargets {
     # Fixed order: optional pin, Cloudflare A records sorted, then the VPS itself.
     # Sorting avoids DNS flipping the "next" address back to the one that just failed.
+    # Kept after the first good lookup: WireGuard can capture DNS before its handshake.
+    if ($script:CachedTargets) { return @($script:CachedTargets) }
     $candidates = @()
     if (-not [string]::IsNullOrWhiteSpace($FixedRemote)) {
         $candidates += [pscustomobject]@{ Ip = $FixedRemote.Trim(); Sni = $SniHost }
@@ -125,6 +252,8 @@ function Get-TunnelTargets {
         $seen[$ip] = $true
         $rows += [pscustomobject]@{ Ip = $ip; Sni = $c.Sni }
     }
+    $cloud = @($rows | Where-Object { $_.Ip -ne $DirectIp })
+    if ($cloud.Count -gt 0) { $script:CachedTargets = @($rows) }
     return @($rows)
 }
 
@@ -291,7 +420,7 @@ function Start-WstunnelClient {
         '-H', "Host:$Sni",
         '--websocket-ping-frequency', '15s',
         '--connection-min-idle', '0',
-        '--connection-retry-max-backoff', '2s',
+        '--connection-retry-max-backoff', '15s',
         '-L', $ListenSpec,
         "wss://${Ip}:443"
     )
@@ -302,6 +431,8 @@ function Start-WstunnelClient {
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
     $psi.CreateNoWindow = $true
+    # NO_COLOR=1 makes wstunnel 11 reject --no-color. Some desktops set it, others do not.
+    [void]$psi.EnvironmentVariables.Remove('NO_COLOR')
     $proc = New-Object System.Diagnostics.Process
     $proc.StartInfo = $psi
     $proc.EnableRaisingEvents = $true
@@ -351,7 +482,6 @@ function Invoke-OneWstunnel {
                 if ($line -match 'Opening TCP connection') {
                     $openings++
                     if (-not $attemptAt) { $attemptAt = Get-Date }
-                    if (-not $established -and $openings -ge 2) { $failover = $true }
                 } elseif ($line -match 'Doing TLS handshake') {
                     if (-not $tlsAt) { $tlsAt = Get-Date }
                 } elseif ($isFail) {
@@ -370,6 +500,7 @@ function Invoke-OneWstunnel {
                     $established = $true
                     Write-Host ("TLS is up on {0}. Holding this path." -f $Target.Ip) -ForegroundColor Green
                     [IO.File]::WriteAllText((Join-Path $env:TEMP 'Toggle-443Forward.last-ip'), $Target.Ip)
+                    Install-ForwardTunnel
                 }
             }
             if ($attemptAt -and -not $established) {
@@ -394,8 +525,8 @@ function Invoke-OneWstunnel {
                     if ($stat) {
                         $unixNow = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
                         if ($stat.Handshake -eq 0) {
-                            if ($tlsAt -and ((Get-Date) - $tlsAt).TotalSeconds -ge 40) {
-                                Write-Host 'WireGuard has no handshake. Probing again.' -ForegroundColor Yellow
+                            if ($tlsAt -and ((Get-Date) - $tlsAt).TotalSeconds -ge 15) {
+                                Write-Host 'WireGuard has no handshake. Restoring Wi-Fi and probing again.' -ForegroundColor Yellow
                                 $failover = $true
                             }
                         } elseif (($unixNow - $stat.Handshake) -gt 150) {
@@ -423,6 +554,7 @@ function Invoke-OneWstunnel {
             Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
             $null = $proc.WaitForExit(4000)
         }
+        if (-not (Test-Path -LiteralPath $StopFile)) { Release-ForwardTunnel }
         Unregister-Event -SourceIdentifier "wstunnel-out-$sid" -ErrorAction SilentlyContinue
         Unregister-Event -SourceIdentifier "wstunnel-err-$sid" -ErrorAction SilentlyContinue
         Get-Job -Name "wstunnel-out-$sid","wstunnel-err-$sid" -ErrorAction SilentlyContinue | Remove-Job -Force -ErrorAction SilentlyContinue
@@ -501,6 +633,27 @@ function Invoke-WstunnelSupervisor {
     }
 }
 
+function Release-ForwardTunnel {
+    $running = @(Get-RunningWireGuardNames)
+    if ($running.Count -eq 0) {
+        $script:TunnelInstalled = $false
+        return
+    }
+    Write-Host 'VPS path is down. Removing the tunnel so normal Wi-Fi keeps working.' -ForegroundColor Yellow
+    Disconnect-WireGuardTunnels -Names $running -WireGuardExe (Get-WireGuardExe) | Out-Null
+    $script:TunnelInstalled = $false
+}
+
+function Install-ForwardTunnel {
+    if ($script:TunnelInstalled) { return }
+    $ips = @($script:EntranceIps)
+    if ($ips.Count -eq 0) { return }
+    foreach ($name in $TunnelNames) {
+        Repair-TunnelForForward -Name $name -ExceptIps $ips | Out-Null
+    }
+    if (@(Get-RunningWireGuardNames).Count -gt 0) { $script:TunnelInstalled = $true }
+}
+
 function Disconnect-WireGuardTunnels {
     param([string[]]$Names, [string]$WireGuardExe)
     $ok = $true
@@ -570,17 +723,20 @@ foreach ($t in $targets) {
     Ensure-BypassRoute -Ip $t.Ip -Gateway $gateway
 }
 
+$script:EntranceIps = @($targets | ForEach-Object { $_.Ip })
+
 Write-Host 'Now the 443 port forward is OPEN ^_^' -ForegroundColor Red
 $pathText = ($targets | ForEach-Object { '{0} [{1}]' -f $_.Ip, $_.Sni }) -join ', '
 Write-Host ("Paths: {0}" -f $pathText)
 $wgRunning = @(Get-RunningWireGuardNames)
 if ($wgRunning.Count -eq 0) {
-    Write-Host 'Please connect WireGuard' -ForegroundColor Yellow
+    Write-Host 'The script connects WireGuard after the forward is up. The Connect button is not needed.' -ForegroundColor Yellow
 }
 
 try {
     Invoke-WstunnelSupervisor -Gateway $gateway -StopFile $StopFile
 } finally {
+    Release-ForwardTunnel
     if (Test-Path -LiteralPath $StopFile) {
         Remove-Item -LiteralPath $StopFile -Force -ErrorAction SilentlyContinue
     }
