@@ -526,7 +526,7 @@ function Invoke-OneWstunnel {
                         $unixNow = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
                         if ($stat.Handshake -eq 0) {
                             if ($tlsAt -and ((Get-Date) - $tlsAt).TotalSeconds -ge 15) {
-                                Write-Host 'WireGuard has no handshake. Restoring Wi-Fi and probing again.' -ForegroundColor Yellow
+                                Write-Host 'WireGuard has no handshake. Restarting the forward; the tunnel stays up.' -ForegroundColor Yellow
                                 $failover = $true
                             }
                         } elseif (($unixNow - $stat.Handshake) -gt 150) {
@@ -554,7 +554,8 @@ function Invoke-OneWstunnel {
             Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
             $null = $proc.WaitForExit(4000)
         }
-        if (-not (Test-Path -LiteralPath $StopFile)) { Release-ForwardTunnel }
+        # A dropped path restarts wstunnel. WireGuard stays connected so it can
+        # handshake again. It is removed only when this script itself stops.
         Unregister-Event -SourceIdentifier "wstunnel-out-$sid" -ErrorAction SilentlyContinue
         Unregister-Event -SourceIdentifier "wstunnel-err-$sid" -ErrorAction SilentlyContinue
         Get-Job -Name "wstunnel-out-$sid","wstunnel-err-$sid" -ErrorAction SilentlyContinue | Remove-Job -Force -ErrorAction SilentlyContinue

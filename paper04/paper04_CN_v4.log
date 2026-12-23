@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.28)  21 DEC 2026 15:48
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.28)  22 DEC 2026 14:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2216,7 +2216,7 @@ Package caption Info: float package is loaded.
 Package caption Info: threeparttable package is loaded.
 Package caption Info: End \AtBeginDocument code.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 324.
+(Font)              scaled to size 12.0pt on input line 327.
 
 Package fontspec Info: Could not resolve font "Microsoft YaHei Bold/I" (it
 (fontspec)             probably doesn't exist).
@@ -2226,7 +2226,7 @@ Package fontspec Info: Could not resolve font "Microsoft YaHei/I" (it probably
 (fontspec)             doesn't exist).
 
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 324.
+(Font)              scaled to size 9.0pt on input line 327.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinBiolinum' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
@@ -2250,35 +2250,35 @@ Package fontspec Info: Font family 'MicrosoftYaHei(0)' created for font
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
 
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 324.
+(Font)              scaled to size 12.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 324.
+(Font)              scaled to size 12.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 324.
+(Font)              scaled to size 10.95pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 324.
+(Font)              scaled to size 10.95pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 11.36603pt on input line 324.
+(Font)              scaled to size 11.36603pt on input line 327.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LibertinusMath-Regular.otf' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 8.30396pt on input line 324.
+(Font)              scaled to size 8.30396pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 6.22797pt on input line 324.
+(Font)              scaled to size 6.22797pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 11.36703pt on input line 324.
+(Font)              scaled to size 11.36703pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 8.30469pt on input line 324.
+(Font)              scaled to size 8.30469pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 6.22852pt on input line 324.
+(Font)              scaled to size 6.22852pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 11.36485pt on input line 324.
+(Font)              scaled to size 11.36485pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 8.3031pt on input line 324.
+(Font)              scaled to size 8.3031pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 6.22733pt on input line 324.
+(Font)              scaled to size 6.22733pt on input line 327.
 (c:/texlive/2024/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
@@ -2290,156 +2290,177 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 11.36603pt on input line 324.
+(Font)              scaled to size 11.36603pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 8.30396pt on input line 324.
+(Font)              scaled to size 8.30396pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 6.22797pt on input line 324.
+(Font)              scaled to size 6.22797pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 11.36703pt on input line 324.
+(Font)              scaled to size 11.36703pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 8.30469pt on input line 324.
+(Font)              scaled to size 8.30469pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 6.22852pt on input line 324.
+(Font)              scaled to size 6.22852pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 11.36485pt on input line 324.
+(Font)              scaled to size 11.36485pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 8.3031pt on input line 324.
+(Font)              scaled to size 8.3031pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 6.22733pt on input line 324.
+(Font)              scaled to size 6.22733pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 7.26596pt on input line 324.
+(Font)              scaled to size 7.26596pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 7.2666pt on input line 324.
+(Font)              scaled to size 7.2666pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 7.26521pt on input line 324.
+(Font)              scaled to size 7.26521pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 324.
+(Font)              scaled to size 5.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 324.
+(Font)              scaled to size 8.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/sc' will be
-(Font)              scaled to size 8.0pt on input line 324.
+(Font)              scaled to size 8.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/n' will be
-(Font)              scaled to size 8.0pt on input line 324.
+(Font)              scaled to size 8.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
-(Font)              scaled to size 8.0pt on input line 324.
+(Font)              scaled to size 8.0pt on input line 327.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/b/n' will be
-(Font)              scaled to size 9.0pt on input line 327.
+(Font)              scaled to size 9.0pt on input line 330.
+LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
+(Font)              scaled to size 9.0pt on input line 340.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 339.
+(Font)              scaled to size 6.0pt on input line 344.
  [1.1]
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 7.47354pt on input line 340.
+(Font)              scaled to size 7.47354pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 5.60515pt on input line 340.
+(Font)              scaled to size 5.60515pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 9.34277pt on input line 340.
+(Font)              scaled to size 9.34277pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 7.47421pt on input line 340.
+(Font)              scaled to size 7.47421pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 5.60565pt on input line 340.
+(Font)              scaled to size 5.60565pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 9.34099pt on input line 340.
+(Font)              scaled to size 9.34099pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 7.47278pt on input line 340.
+(Font)              scaled to size 7.47278pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 5.60458pt on input line 340.
+(Font)              scaled to size 5.60458pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 9.34195pt on input line 340.
+(Font)              scaled to size 9.34195pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 7.47354pt on input line 340.
+(Font)              scaled to size 7.47354pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/b/n' will be
-(Font)              scaled to size 5.60515pt on input line 340.
+(Font)              scaled to size 5.60515pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 9.34277pt on input line 340.
+(Font)              scaled to size 9.34277pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 7.47421pt on input line 340.
+(Font)              scaled to size 7.47421pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/b/n' will be
-(Font)              scaled to size 5.60565pt on input line 340.
+(Font)              scaled to size 5.60565pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 9.34099pt on input line 340.
+(Font)              scaled to size 9.34099pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 7.47278pt on input line 340.
+(Font)              scaled to size 7.47278pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/b/n' will be
-(Font)              scaled to size 5.60458pt on input line 340.
+(Font)              scaled to size 5.60458pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 340.
+(Font)              scaled to size 9.0pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 7.2pt on input line 340.
+(Font)              scaled to size 7.2pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 5.4pt on input line 340.
-LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
-(Font)              scaled to size 9.0pt on input line 359.
+(Font)              scaled to size 5.4pt on input line 345.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/n' will be
-(Font)              scaled to size 9.0pt on input line 370.
+(Font)              scaled to size 9.0pt on input line 357.
+
+Underfull \vbox (badness 1199) has occurred while \output is active []
+
+ [2.2]
 File: figures/fig_strc_motivate_CN.pdf Graphic file (type pdf)
 <use figures/fig_strc_motivate_CN.pdf>
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 389.
+(Font)              scaled to size 8.0pt on input line 402.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 389.
+(Font)              scaled to size 8.0pt on input line 402.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 389.
+(Font)              scaled to size 6.0pt on input line 402.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 389.
- [2.2]
-LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/sc' will be
-(Font)              scaled to size 9.0pt on input line 420.
+(Font)              scaled to size 5.0pt on input line 402.
 
-[3.3] [4.4]
-Underfull \hbox (badness 6876) in paragraph at lines 583--583
+[3.3]
+LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/sc' will be
+(Font)              scaled to size 9.0pt on input line 449.
+ [4.4] [5.5]
+Underfull \hbox (badness 6876) in paragraph at lines 613--613
 []|\TU/SimSun(0)/b/n/8 工 序 事 件、| \TU/LinLibertine(0)/b/n/8 AGV
  []
 
-[5.5]
-LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/it' will be
-(Font)              scaled to size 9.0pt on input line 620.
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Font Warning: Font shape `TU/MicrosoftYaHei(0)/m/it' undefined
-(Font)              using `TU/MicrosoftYaHei(0)/m/n' instead on input line 620.
-
-
-[6.6]
-Underfull \vbox (badness 3849) has occurred while \output is active []
+ [6.6]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [7.7]
 File: figures/fig_strc_graphs_CN.pdf Graphic file (type pdf)
 <use figures/fig_strc_graphs_CN.pdf>
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/sc' will be
-(Font)              scaled to size 9.0pt on input line 759.
+(Font)              scaled to size 9.0pt on input line 790.
 
 
 LaTeX Font Warning: Font shape `TU/SimSun(0)/m/sc' undefined
-(Font)              using `TU/SimSun(0)/m/n' instead on input line 759.
+(Font)              using `TU/SimSun(0)/m/n' instead on input line 790.
 
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/it' will be
-(Font)              scaled to size 9.0pt on input line 762.
+(Font)              scaled to size 9.0pt on input line 793.
 
 LaTeX Font Warning: Font shape `TU/SimSun(0)/b/it' undefined
-(Font)              using `TU/SimSun(0)/b/n' instead on input line 762.
+(Font)              using `TU/SimSun(0)/b/n' instead on input line 793.
 
-[8.8]
-LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 7.2pt on input line 786.
-LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 5.4pt on input line 786.
- [9.9] [10.10]
+
+Underfull \vbox (badness 1365) has occurred while \output is active []
+
+ [8.8]
+[9.9]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10.10]
+[11.11]
 File: figures/fig_strc_framework_CN_new.pdf Graphic file (type pdf)
 <use figures/fig_strc_framework_CN_new.pdf>
- [11.11]
+
+Underfull \vbox (badness 1331) has occurred while \output is active []
+
+ [12.12]
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
-(Font)              scaled to size 7.2pt on input line 956.
+(Font)              scaled to size 7.2pt on input line 1018.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
-(Font)              scaled to size 5.4pt on input line 956.
+(Font)              scaled to size 5.4pt on input line 1018.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/scit' will be
-(Font)              scaled to size 9.0pt on input line 959.
+(Font)              scaled to size 9.0pt on input line 1021.
 File: figures/fig_strc_closure_CN.pdf Graphic file (type pdf)
 <use figures/fig_strc_closure_CN.pdf>
- [12.12] [13.13]
+
+[13.13]
+Underfull \vbox (badness 1418) has occurred while \output is active []
+
+ [14.14]
+[15.15]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 1094.
- [14.14] [15.15] [16.16]
+put line 1158.
+LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
+(Font)              scaled to size 7.2pt on input line 1158.
+LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
+(Font)              scaled to size 5.4pt on input line 1158.
+ [16.16] [17.17]
+LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/it' will be
+(Font)              scaled to size 9.0pt on input line 1322.
+
+
+LaTeX Font Warning: Font shape `TU/MicrosoftYaHei(0)/m/it' undefined
+(Font)              using `TU/MicrosoftYaHei(0)/m/n' instead on input line 1322
+.
+
 
 Package fontspec Info: Could not resolve font "FangSong/BI" (it probably
 (fontspec)             doesn't exist).
@@ -2467,42 +2488,39 @@ Package fontspec Info: Font family 'FangSong(0)' created for font 'FangSong'
 (fontspec)             <->"FangSong/OT:script=hani;language=dflt;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
 
+[18.18]
 File: figures/fig_strc_layouts_CN_04.pdf Graphic file (type pdf)
 <use figures/fig_strc_layouts_CN_04.pdf>
-
-Underfull \vbox (badness 4048) has occurred while \output is active []
-
- [17.17]
-[18.18]
+ [19.19] [20.20]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [19.19]
-Underfull \vbox (badness 1661) has occurred while \output is active []
-
- [20.20]
+ [21.21]
+[22.22]
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/sc' will be
-(Font)              scaled to size 8.0pt on input line 1488.
-
-[21.21]
+(Font)              scaled to size 8.0pt on input line 1558.
 File: figures/fig_strc_case_CN_04.pdf Graphic file (type pdf)
 <use figures/fig_strc_case_CN_04.pdf>
- [22.22]
+
+Underfull \vbox (badness 1406) has occurred while \output is active []
+
+ [23.23]
+[24.24]
 File: figures/fig_strc_e5_CN_04.pdf Graphic file (type pdf)
 <use figures/fig_strc_e5_CN_04.pdf>
- [23.23] [24.24] [25.25]
+ [25.25] [26.26]
+Underfull \vbox (badness 1400) has occurred while \output is active []
+
+ [27.27]
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/scit' will be
-(Font)              scaled to size 9.0pt on input line 1754.
- [26.26] [27.27]
+(Font)              scaled to size 9.0pt on input line 1838.
+
+[28.28] [29.29]
 File: figures/fig_strc_scale_CN_04.pdf Graphic file (type pdf)
 <use figures/fig_strc_scale_CN_04.pdf>
- [28.28]
-LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/it' will be
-(Font)              scaled to size 8.0pt on input line 1942.
- [29.29]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [30.30]
-(./paper04_CN_v4.bbl
+LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/it' will be
+(Font)              scaled to size 8.0pt on input line 2024.
+ [31.31] [32.32] (./paper04_CN_v4.bbl
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
 (Font)              scaled to size 7.0pt on input line 46.
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
@@ -2510,19 +2528,16 @@ LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [31.31]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [32.32])
+ [33.33])
 LaTeX Font Info:    Font shape `TU/LinLibertine(1)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 2075.
+(Font)              scaled to size 10.95pt on input line 2141.
 
 (c:/texlive/2024/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (c:/texlive/2024/texmf-dist/tex/generic/stringenc/se-utf32be.def
 File: se-utf32be.def 2019/11/29 v1.12 stringenc: UTF-32BE
-) [33.33]
+) [34.34]
 (./paper04_CN_v4.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -2533,15 +2548,15 @@ L3 programming layer <2022/07/14>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `paper04_CN_v4.out' has not changed.
-(rerunfilecheck)             Checksum: B9850A4ABD3B0C064044C1D650AAAC6D;5082.
+(rerunfilecheck)             Checksum: C701FF5858F058484036F8263AE74B02;4699.
  ) 
 Here is how much of TeX's memory you used:
- 50766 strings out of 474772
- 1098864 string characters out of 5761268
- 1981842 words of memory out of 5000000
- 71923 multiletter control sequences out of 15000+600000
- 573090 words of font info for 214 fonts, out of 8000000 for 9000
+ 50758 strings out of 474772
+ 1098272 string characters out of 5761268
+ 1980842 words of memory out of 5000000
+ 71917 multiletter control sequences out of 15000+600000
+ 573074 words of font info for 212 fonts, out of 8000000 for 9000
  1509 hyphenation exceptions out of 8191
  105i,17n,135p,1010b,32979s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on paper04_CN_v4.xdv (33 pages, 1142412 bytes).
+Output written on paper04_CN_v4.xdv (34 pages, 1184200 bytes).
