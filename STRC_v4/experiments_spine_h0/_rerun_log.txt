@@ -1,0 +1,36 @@
+start 12/18/2026 17:29:29
+=== py -m tools.cheap_baselines  12/18/2026 17:29:30
+exit 0
+=== py -m tools.cheap_baselines --block-len 5 --out experiments/cheap_baselines_L5.csv  12/18/2026 17:29:33
+exit 0
+=== py -m tools.cheap_baselines --block-len 2 --out experiments/cheap_baselines_L2.csv  12/18/2026 17:29:36
+exit 0
+=== py -m tools.cheap_baselines --suite scale --out experiments/cheap_scale_full.csv  12/18/2026 17:29:39
+exit 0
+=== py -m tools.cheap_baselines --suite scale --block-len 5 --out experiments/cheap_scale_L5.csv  12/18/2026 17:29:55
+exit 0
+=== py -m tools.cheap_baselines --suite scale --block-len 2 --out experiments/cheap_scale_L2.csv  12/18/2026 17:30:09
+exit 0
+=== py -m tools.expand_batch  12/18/2026 17:30:24
+exit 0
+=== py -m tools.scale_curve  12/18/2026 17:34:24
+exit 0
+=== py -m tools.e4_structure  12/18/2026 17:34:35
+exit 0
+=== py -m tools.pub_batch  12/18/2026 17:34:36
+exit 0
+=== py -m tools.edge_probe --full  12/18/2026 17:35:00
+exit 0
+=== py -m tools.seg_completion  12/18/2026 17:35:01
+exit 0
+=== py -m tools.weight_sweep  12/18/2026 17:35:01
+exit 0
+=== py -m tools.paper_numbers  12/18/2026 17:35:06
+exit 0
+=== py -m tools.gr_convergence --instance S20x10x10 --seed 42 --out-dir experiments/gr_convergence/serial  12/18/2026 17:35:06
+exit 0
+=== py -m tools.gr_convergence --instance S20x10x10 --seed 7 --out-dir experiments/gr_convergence/serial  12/18/2026 17:42:07
+exit 0
+=== py -m tools.gr_convergence --instance S20x10x10 --seed 2024 --out-dir experiments/gr_convergence/serial  12/18/2026 17:50:09
+exit 0
+done 12/18/2026 17:56:04

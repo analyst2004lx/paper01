@@ -1,0 +1,56 @@
+start 12/21/2026 11:04:12
+=== py -m tools.sync_database  12/21/2026 11:04:12
+exit 0
+=== py -m tools.cheap_baselines  12/21/2026 11:04:12
+exit 0
+=== py -m tools.cheap_baselines --block-len 5 --out experiments/cheap_baselines_L5.csv  12/21/2026 11:04:15
+exit 0
+=== py -m tools.cheap_baselines --block-len 2 --out experiments/cheap_baselines_L2.csv  12/21/2026 11:04:17
+exit 0
+=== py -m tools.cheap_baselines --suite scale --out experiments/cheap_scale_full.csv  12/21/2026 11:04:20
+exit 0
+=== py -m tools.cheap_baselines --suite scale --block-len 5 --out experiments/cheap_scale_L5.csv  12/21/2026 11:04:31
+exit 0
+=== py -m tools.cheap_baselines --suite scale --block-len 2 --out experiments/cheap_scale_L2.csv  12/21/2026 11:04:42
+exit 0
+=== py -m tools.expand_batch  12/21/2026 11:04:52
+exit 0
+=== py -m tools.scale_curve  12/21/2026 11:08:48
+exit 0
+=== py -m tools.e4_structure  12/21/2026 11:08:56
+exit 0
+=== py -m tools.pub_batch  12/21/2026 11:08:56
+exit 0
+=== py -m tools.edge_probe --full  12/21/2026 11:09:26
+exit 0
+=== py -m tools.seg_completion  12/21/2026 11:09:27
+exit 0
+=== py -m tools.weight_sweep  12/21/2026 11:09:27
+exit 0
+=== py -m tools.paper_numbers  12/21/2026 11:09:31
+exit 0
+=== py -m tools.gr_convergence --instance S20x10x10 --seed 42 --out-dir experiments/gr_convergence/serial  12/21/2026 11:09:31
+exit 0
+=== py -m tools.gr_convergence --instance S20x10x10 --seed 7 --out-dir experiments/gr_convergence/serial  12/21/2026 11:11:13
+exit 0
+=== py -m tools.gr_convergence --instance S20x10x10 --seed 2024 --out-dir experiments/gr_convergence/serial  12/21/2026 11:14:52
+exit 0
+=== py -m tools.e1_miss  12/21/2026 11:17:21
+exit 0
+=== py -m tools.e3_boundary  12/21/2026 11:17:21
+exit 0
+=== py -m tools.a2_audit  12/21/2026 11:17:21
+exit 0
+=== py -m tools.audit_checks  12/21/2026 11:17:21
+exit 0
+=== py -m tools.e7_checks  12/21/2026 11:17:21
+exit 0
+=== py -m tools.e8_ratio_check  12/21/2026 11:17:23
+exit 0
+=== py -m tools.ra_interval  12/21/2026 11:17:23
+exit 0
+=== py -m tools.p17_e5_stats  12/21/2026 11:17:26
+exit 0
+=== py -m tools.v3_numbers  12/21/2026 11:17:26
+exit 0
+done 12/21/2026 11:17:27
