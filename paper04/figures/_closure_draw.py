@@ -53,6 +53,7 @@ def _color(name):
 
 
 def draw(L: dict, out: str) -> None:
+    show = L.get("name", lambda n: n)  # 占用的显示名,缺省用内部键名
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6),
                              gridspec_kw={"width_ratios": [1.2, 1.0]})
 
@@ -88,7 +89,7 @@ def draw(L: dict, out: str) -> None:
             facecolor=_color(name), edgecolor="#222222", lw=0.8, zorder=3,
             linestyle=":" if name == "r0" else "-"))
         fc = "#333333" if name in ("r0", "r6") else "white"
-        ax.text((ts + te) / 2, y, f"{name}·{k}", ha="center", va="center",
+        ax.text((ts + te) / 2, y, f"{show(name)}·{k}", ha="center", va="center",
                 fontsize=6.8, color=fc, fontweight="bold", zorder=6,
                 bbox=dict(boxstyle="round,pad=0.12", fc=_color(name), ec="none")
                 if name == "r1" else None)
@@ -125,7 +126,7 @@ def draw(L: dict, out: str) -> None:
     for name, (x, y) in pos.items():
         ax.add_patch(Circle((x, y), 0.45, facecolor=_color(name),
                             edgecolor="#222222", lw=1.0, zorder=3))
-        ax.text(x, y, name, ha="center", va="center", fontsize=7.5,
+        ax.text(x, y, show(name), ha="center", va="center", fontsize=7.5,
                 color="#333333" if name == "r6" else "white",
                 fontweight="bold", zorder=4)
 

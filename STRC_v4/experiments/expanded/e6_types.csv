@@ -5,7 +5,7 @@ example_3x3x2,42,agv_breakdown,A,18,4,14,10,17,0.9444,False,True,True,True,63.0,
 example_3x3x2,42,ra_failure,A,18,8,18,18,18,1.0,False,True,False,True,71.0,True
 example_3x3x2,7,corridor_block,B,19,0,0,7,18,0.9474,True,True,True,True,77.0,True
 example_3x3x2,7,corridor_slowdown,B,19,0,0,7,17,0.8947,True,True,True,True,55.0,True
-example_3x3x2,7,agv_breakdown,A,19,4,10,10,18,0.9474,False,True,True,True,74.0,True
+example_3x3x2,7,agv_breakdown,A,19,4,10,10,18,0.9474,False,True,True,True,64.0,True
 example_3x3x2,7,ra_failure,A,19,8,19,19,19,1.0,False,True,False,True,64.0,True
 example_3x3x2,2024,corridor_block,B,16,0,0,6,14,0.875,True,True,True,True,84.0,True
 example_3x3x2,2024,corridor_slowdown,B,16,0,0,6,14,0.875,True,True,True,True,58.0,True
@@ -29,7 +29,7 @@ example_3x3x2,1,agv_breakdown,A,21,4,12,12,16,0.7619,False,True,True,True,73.0,T
 example_3x3x2,1,ra_failure,A,21,6,12,17,17,0.8095,False,True,True,True,67.0,True
 example_3x3x2,777,corridor_block,B,19,0,0,6,19,1.0,True,True,True,True,74.0,True
 example_3x3x2,777,corridor_slowdown,B,19,0,0,6,18,0.9474,True,True,True,True,56.0,True
-example_3x3x2,777,agv_breakdown,A,19,6,19,13,19,1.0,False,True,False,True,84.0,True
+example_3x3x2,777,agv_breakdown,A,19,6,19,13,19,1.0,False,True,False,True,72.0,True
 example_3x3x2,777,ra_failure,A,19,8,19,19,19,1.0,False,True,False,True,61.0,True
 example_3x3x2,31415,corridor_block,B,17,0,0,5,11,0.6471,True,True,True,True,63.0,True
 example_3x3x2,31415,corridor_slowdown,B,17,0,0,5,11,0.6471,True,True,True,True,46.0,True
@@ -65,7 +65,7 @@ congested_8x4x4,13,agv_breakdown,A,58,7,27,19,50,0.8621,False,True,True,True,157
 congested_8x4x4,13,ra_failure,A,58,20,39,43,58,1.0,False,True,True,True,163.0,True
 congested_8x4x4,1,corridor_block,B,64,0,0,20,59,0.9219,True,True,True,True,215.0,True
 congested_8x4x4,1,corridor_slowdown,B,64,0,0,20,59,0.9219,True,True,True,True,153.5,True
-congested_8x4x4,1,agv_breakdown,A,64,9,30,24,53,0.8281,False,True,True,True,141.0,True
+congested_8x4x4,1,agv_breakdown,A,64,9,30,24,53,0.8281,False,True,True,True,145.0,True
 congested_8x4x4,1,ra_failure,A,64,22,54,54,64,1.0,False,True,True,True,171.0,True
 congested_8x4x4,777,corridor_block,B,58,0,0,17,50,0.8621,True,True,True,True,192.0,True
 congested_8x4x4,777,corridor_slowdown,B,58,0,0,17,49,0.8448,True,True,True,True,137.5,True
@@ -85,7 +85,7 @@ S8x4x4_high,42,agv_breakdown,A,94,6,33,27,82,0.8723,False,True,True,True,144.0,T
 S8x4x4_high,42,ra_failure,A,94,12,67,67,85,0.9043,False,True,True,True,112.0,True
 S8x4x4_high,7,corridor_block,B,92,0,0,14,81,0.8804,True,True,True,True,187.0,True
 S8x4x4_high,7,corridor_slowdown,B,92,0,0,14,81,0.8804,True,True,True,True,135.0,True
-S8x4x4_high,7,agv_breakdown,A,92,9,49,34,71,0.7717,False,True,True,True,158.0,True
+S8x4x4_high,7,agv_breakdown,A,92,9,49,34,71,0.7717,False,True,True,True,149.0,True
 S8x4x4_high,7,ra_failure,A,92,12,43,54,84,0.913,False,True,True,True,140.0,True
 S8x4x4_high,2024,corridor_block,B,106,0,0,15,99,0.934,True,True,True,True,176.0,True
 S8x4x4_high,2024,corridor_slowdown,B,106,0,0,15,89,0.8396,True,True,True,True,128.0,True
@@ -97,7 +97,7 @@ S8x4x4_high,99,agv_breakdown,A,104,10,65,39,99,0.9519,False,True,True,True,142.0
 S8x4x4_high,99,ra_failure,A,104,9,40,70,103,0.9904,False,True,True,True,139.0,True
 S8x4x4_high,123,corridor_block,B,104,0,0,16,99,0.9519,True,True,True,True,178.0,True
 S8x4x4_high,123,corridor_slowdown,B,104,0,0,16,99,0.9519,True,True,True,True,132.0,True
-S8x4x4_high,123,agv_breakdown,A,104,9,47,29,102,0.9808,False,True,True,True,141.0,True
+S8x4x4_high,123,agv_breakdown,A,104,9,47,29,102,0.9808,False,True,True,True,132.0,True
 S8x4x4_high,123,ra_failure,A,104,12,68,83,102,0.9808,False,True,True,True,115.0,True
 S8x4x4_high,13,corridor_block,B,101,0,0,16,98,0.9703,True,True,True,True,212.0,True
 S8x4x4_high,13,corridor_slowdown,B,101,0,0,16,98,0.9703,True,True,True,True,158.0,True
@@ -109,7 +109,7 @@ S8x4x4_high,1,agv_breakdown,A,111,6,33,33,102,0.9189,False,True,True,True,150.0,
 S8x4x4_high,1,ra_failure,A,111,12,53,68,104,0.9369,False,True,True,True,153.0,True
 S8x4x4_high,777,corridor_block,B,100,0,0,14,86,0.86,True,True,True,True,127.0,True
 S8x4x4_high,777,corridor_slowdown,B,100,0,0,14,84,0.84,True,True,True,True,127.0,True
-S8x4x4_high,777,agv_breakdown,A,100,6,41,26,90,0.9,False,True,True,True,135.0,True
+S8x4x4_high,777,agv_breakdown,A,100,6,41,26,90,0.9,False,True,True,True,132.0,True
 S8x4x4_high,777,ra_failure,A,100,12,63,76,94,0.94,False,True,True,True,120.0,True
 S8x4x4_high,31415,corridor_block,B,91,0,0,13,87,0.956,True,True,True,True,180.0,True
 S8x4x4_high,31415,corridor_slowdown,B,91,0,0,13,87,0.956,True,True,True,True,140.0,True
@@ -117,7 +117,7 @@ S8x4x4_high,31415,agv_breakdown,A,91,7,39,23,87,0.956,False,True,True,True,126.0
 S8x4x4_high,31415,ra_failure,A,91,12,54,54,88,0.967,False,True,True,True,107.0,True
 S8x4x4_high,8,corridor_block,B,90,0,0,12,81,0.9,True,True,True,True,188.0,True
 S8x4x4_high,8,corridor_slowdown,B,90,0,0,12,76,0.8444,True,True,True,True,133.0,True
-S8x4x4_high,8,agv_breakdown,A,90,6,35,25,77,0.8556,False,True,True,True,132.0,True
+S8x4x4_high,8,agv_breakdown,A,90,6,35,25,77,0.8556,False,True,True,True,128.0,True
 S8x4x4_high,8,ra_failure,A,90,15,66,66,78,0.8667,False,True,True,True,133.0,True
 S8x4x4_funnel,42,corridor_block,B,94,0,0,14,84,0.8936,True,True,True,True,195.0,True
 S8x4x4_funnel,42,corridor_slowdown,B,94,0,0,14,76,0.8085,True,True,True,True,148.5,True
@@ -125,7 +125,7 @@ S8x4x4_funnel,42,agv_breakdown,A,94,6,33,27,82,0.8723,False,True,True,True,145.0
 S8x4x4_funnel,42,ra_failure,A,94,12,67,67,85,0.9043,False,True,True,True,113.0,True
 S8x4x4_funnel,7,corridor_block,B,93,0,0,14,84,0.9032,True,True,True,True,188.0,True
 S8x4x4_funnel,7,corridor_slowdown,B,93,0,0,14,84,0.9032,True,True,True,True,136.0,True
-S8x4x4_funnel,7,agv_breakdown,A,93,9,50,35,83,0.8925,False,True,True,True,158.0,True
+S8x4x4_funnel,7,agv_breakdown,A,93,9,50,35,83,0.8925,False,True,True,True,149.0,True
 S8x4x4_funnel,7,ra_failure,A,93,12,44,55,85,0.914,False,True,True,True,137.0,True
 S8x4x4_funnel,2024,corridor_block,B,103,0,0,14,91,0.8835,True,True,True,True,176.0,True
 S8x4x4_funnel,2024,corridor_slowdown,B,103,0,0,14,77,0.7476,True,True,True,True,123.0,True
@@ -137,7 +137,7 @@ S8x4x4_funnel,99,agv_breakdown,A,97,8,46,30,79,0.8144,False,True,True,True,147.0
 S8x4x4_funnel,99,ra_failure,A,97,9,35,66,90,0.9278,False,True,True,True,140.0,True
 S8x4x4_funnel,123,corridor_block,B,104,0,0,16,99,0.9519,True,True,True,True,181.0,True
 S8x4x4_funnel,123,corridor_slowdown,B,104,0,0,16,99,0.9519,True,True,True,True,135.0,True
-S8x4x4_funnel,123,agv_breakdown,A,104,9,47,29,102,0.9808,False,True,True,True,142.0,True
+S8x4x4_funnel,123,agv_breakdown,A,104,9,47,29,102,0.9808,False,True,True,True,135.0,True
 S8x4x4_funnel,123,ra_failure,A,104,12,68,83,102,0.9808,False,True,True,True,116.0,True
 S8x4x4_funnel,13,corridor_block,B,101,0,0,16,98,0.9703,True,True,True,True,212.0,True
 S8x4x4_funnel,13,corridor_slowdown,B,101,0,0,16,98,0.9703,True,True,True,True,158.0,True
@@ -153,11 +153,11 @@ S8x4x4_funnel,777,agv_breakdown,A,101,5,26,26,26,0.2574,False,True,False,True,13
 S8x4x4_funnel,777,ra_failure,A,101,12,63,77,95,0.9406,False,True,True,True,121.0,True
 S8x4x4_funnel,31415,corridor_block,B,93,0,0,14,88,0.9462,True,True,True,True,167.0,True
 S8x4x4_funnel,31415,corridor_slowdown,B,93,0,0,14,88,0.9462,True,True,True,True,122.0,True
-S8x4x4_funnel,31415,agv_breakdown,A,93,10,53,28,89,0.957,False,True,True,True,133.0,True
+S8x4x4_funnel,31415,agv_breakdown,A,93,10,53,28,89,0.957,False,True,True,True,128.0,True
 S8x4x4_funnel,31415,ra_failure,A,93,12,56,56,91,0.9785,False,True,True,True,108.0,True
 S8x4x4_funnel,8,corridor_block,B,90,0,0,12,81,0.9,True,True,True,True,188.0,True
 S8x4x4_funnel,8,corridor_slowdown,B,90,0,0,12,76,0.8444,True,True,True,True,133.0,True
-S8x4x4_funnel,8,agv_breakdown,A,90,6,35,25,77,0.8556,False,True,True,True,132.0,True
+S8x4x4_funnel,8,agv_breakdown,A,90,6,35,25,77,0.8556,False,True,True,True,128.0,True
 S8x4x4_funnel,8,ra_failure,A,90,15,66,66,78,0.8667,False,True,True,True,133.0,True
 S8x4x4_mid,42,corridor_block,B,99,0,0,16,88,0.8889,True,True,True,True,176.0,True
 S8x4x4_mid,42,corridor_slowdown,B,99,0,0,16,83,0.8384,True,True,True,True,130.0,True
@@ -169,7 +169,7 @@ S8x4x4_mid,7,agv_breakdown,A,91,6,39,33,70,0.7692,False,True,True,True,134.0,Tru
 S8x4x4_mid,7,ra_failure,A,91,12,47,58,91,1.0,False,True,True,True,128.0,True
 S8x4x4_mid,2024,corridor_block,B,105,0,0,16,98,0.9333,True,True,True,True,166.0,True
 S8x4x4_mid,2024,corridor_slowdown,B,105,0,0,16,90,0.8571,True,True,True,True,121.0,True
-S8x4x4_mid,2024,agv_breakdown,A,105,7,39,34,89,0.8476,False,True,True,True,127.0,True
+S8x4x4_mid,2024,agv_breakdown,A,105,7,39,34,89,0.8476,False,True,True,True,119.0,True
 S8x4x4_mid,2024,ra_failure,A,105,11,67,67,87,0.8286,False,True,True,True,106.0,True
 S8x4x4_mid,99,corridor_block,B,95,0,0,13,75,0.7895,True,True,True,True,125.0,True
 S8x4x4_mid,99,corridor_slowdown,B,95,0,0,13,75,0.7895,True,True,True,True,125.0,True
@@ -197,5 +197,5 @@ S8x4x4_mid,31415,agv_breakdown,A,86,4,29,29,33,0.3837,False,True,True,True,115.0
 S8x4x4_mid,31415,ra_failure,A,86,12,49,49,85,0.9884,False,True,True,True,99.0,True
 S8x4x4_mid,8,corridor_block,B,101,0,0,17,100,0.9901,True,True,True,True,161.0,True
 S8x4x4_mid,8,corridor_slowdown,B,101,0,0,17,98,0.9703,True,True,True,True,125.0,True
-S8x4x4_mid,8,agv_breakdown,A,101,11,71,29,100,0.9901,False,True,True,True,118.15,True
+S8x4x4_mid,8,agv_breakdown,A,101,11,71,29,100,0.9901,False,True,True,True,122.0,True
 S8x4x4_mid,8,ra_failure,A,101,15,73,73,100,0.9901,False,True,True,True,113.15,True

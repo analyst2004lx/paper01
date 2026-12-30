@@ -1019,8 +1019,9 @@ def _prefix_decode(inst, net, ma, os_seq, tracked: Tracked, base: DecodeResult, 
     """只冻结 t_now 前的历史,其后重新派车;允许驱离(全局重算不设边界)。
 
     t_now 时各车分三类:空闲(停在某处,可派)、承诺中(正执行一次运输,必须由原车
-    完成,完成前不参与派车)、行程中(离场或驱离途中,先开到库区)。故障车自 t_now
-    起离开路网,它承担的运输改由他车从取货点重新执行。
+    完成,完成前不参与派车)、行程中(离场或驱离途中,先开到库区)。故障车驶出当前走廊后
+    离开路网,它未完成的运输改由他车执行:尚未取件的从原取件节点起运,
+    已载货的从故障车退出路网的节点接走工件。
     """
     t_now = float(dist.t_now)
     router = make_router(inst, net, dist)
@@ -1154,6 +1155,13 @@ def _prefix_decode(inst, net, ma, os_seq, tracked: Tracked, base: DecodeResult, 
         j = key[0]
         pos[j] = inst.machine_node[dead_machine]
         ready[j] = max(t_now, ready[j])
+    # 故障车载着未送达的工件:工件随车到达退出节点,他车从该节点接走;
+    # 退出节点就是目的节点时,工件已由故障车送达,不再派车
+    for k, sn in snaps.items():
+        if kind[k] == "dead" and sn.part == "loaded" \
+                and units[sn.key].loaded.arrive > t_now + EPS:
+            j = sn.key[0]
+            pos[j], ready[j] = sn.node, max(sn.since, t_now)
 
     def apply_evictions(key, evictions):
         for p_agv, store, plan in evictions:

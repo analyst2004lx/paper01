@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""两张图对照：G_T 顶点是工序，G_R 顶点是预约；右侧标出四类依赖边。"""
+"""两张图对照：G_O 顶点是工序，G_R 顶点是预约；右侧标出四类依赖边。"""
 from __future__ import annotations
 
 import os
@@ -45,16 +45,16 @@ def _arrow(ax, p, q, color, style="-", lw=1.3):
 def main() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.7))
 
-    # ---- (a) G_T ----
+    # ---- (a) G_O ----
     ax = axes[0]
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
     ax.axis("off")
-    ax.set_title(r"(a) 工序依赖图 $G_T$（顶点 = 工序）", fontsize=9.5, pad=8)
+    ax.set_title(r"(a) 工序依赖图 $G_O$（顶点 = 工序）", fontsize=9.5, pad=8)
 
     ops = [
-        (0.7, 5.9, r"$O_{11}$"), (3.9, 5.9, r"$O_{12}$"), (7.1, 5.9, r"$O_{13}$"),
-        (0.7, 2.9, r"$O_{21}$"), (3.9, 2.9, r"$O_{22}$"),
+        (0.7, 5.9, r"$O_{1,1}$"), (3.9, 5.9, r"$O_{1,2}$"), (7.1, 5.9, r"$O_{1,3}$"),
+        (0.7, 2.9, r"$O_{2,1}$"), (3.9, 2.9, r"$O_{2,2}$"),
     ]
     for x, y, lab in ops:
         _box(ax, (x, y), 2.0, 1.15, lab, "#e8eef5")
@@ -67,7 +67,7 @@ def main() -> None:
     ax.annotate("", xy=(4.9, 4.05), xytext=(4.9, 5.9),
                 arrowprops=dict(arrowstyle="->", color="#6b4c7a",
                                 lw=1.15, linestyle="--"))
-    ax.text(5.05, 4.95, r"机器先后（$O_{12}$、$O_{22}$ 在同一台机器上）",
+    ax.text(5.05, 4.95, r"机器先后（$O_{1,2}$、$O_{2,2}$ 在同一台机器上）",
             fontsize=7, color="#6b4c7a", va="center")
 
     ax.add_patch(Rectangle((2.3, 8.45), 5.4, 1.0, facecolor="#f7e6e6",
@@ -94,15 +94,15 @@ def main() -> None:
         "p3": (8.6, 7.2),
         "p4": (5.0, 3.9),
     }
-    _node(ax, pos["p1"], r"$\rho_1$", "#c45c26")
-    _node(ax, pos["p2"], r"$\rho_2$", "#1f4e79")
-    _node(ax, pos["p3"], r"$\rho_3$", "#1f4e79")
-    _node(ax, pos["p4"], r"$\rho_4$", "#1f4e79")
+    _node(ax, pos["p1"], r"$\omega_1$", "#c45c26")
+    _node(ax, pos["p2"], r"$\omega_2$", "#1f4e79")
+    _node(ax, pos["p3"], r"$\omega_3$", "#1f4e79")
+    _node(ax, pos["p4"], r"$\omega_4$", "#1f4e79")
     sub = {
-        "p1": "$k_1$ 在 $e^\\star$ 上\n送往 $O_{12}$（起点）",
-        "p2": "$k_1$ 在 $e_2$ 上\n送往 $O_{12}$",
-        "p3": "$k_3$ 在 $e_3$ 上\n送往 $O_{13}$",
-        "p4": "$k_2$ 在 $e^\\star$ 上\n送往 $O_{22}$",
+        "p1": "$k_1$ 在 $e^\\star$ 上\n送往 $O_{1,2}$（起点）",
+        "p2": "$k_1$ 在 $e_2$ 上\n送往 $O_{1,2}$",
+        "p3": "$k_3$ 在 $e_3$ 上\n送往 $O_{1,3}$",
+        "p4": "$k_2$ 在 $e^\\star$ 上\n送往 $O_{2,2}$",
     }
     for k, (x, y) in pos.items():
         yy = y + 0.75 if k != "p4" else y - 0.75
@@ -121,7 +121,7 @@ def main() -> None:
     ax.text(2.75, 5.2, "让行", fontsize=7, color=c_yield, fontweight="bold", ha="center")
     ax.text(5.3, 5.55, "机器接续", fontsize=7, color=c_mach, fontweight="bold", ha="left")
 
-    ax.text(5.0, 1.55, r"从起点 $\rho_1$ 沿边可达 $\rho_2$、$\rho_3$、$\rho_4$",
+    ax.text(5.0, 1.55, r"从起点 $\omega_1$ 沿边可达 $\omega_2$、$\omega_3$、$\omega_4$",
             ha="center", fontsize=9, fontweight="bold", color="#1f4e79")
     ax.text(5.0, 0.65, "工件接续边、机器接续边分别对应 (a) 中的工件先后、机器先后",
             ha="center", fontsize=7.5, color="#555555")

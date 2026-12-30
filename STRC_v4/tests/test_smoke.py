@@ -296,6 +296,46 @@ Vehicle fault: the failed vehicle no longer carries future transport, and level 
                   if r.t_start >= t_now - 1e-9]
         self.assertFalse(any(r.agv == agv for r in future))
 
+    def test_agv_breakdown_hands_over_at_exit_node(self):
+        """故障车载着未送达的工件时,他车从故障车退出路网的节点接走工件,不回原取件节点。
+
+When the failed vehicle carries an undelivered job, another vehicle picks it up at the node where the failed one leaves the network, not at the original pickup node.
+"""
+        from algorithm.clbs_bridge import CLBS_INPUT, Network, load_instance
+        from algorithm.disturbance import Disturbance
+        from algorithm.node_engine import snapshot
+        from algorithm.repair import repair_with_strc
+        from algorithm.schedule_io import build_baseline
+
+        inst = load_instance(os.path.join(CLBS_INPUT, "congested_8x4x4.json"))
+        net = Network(inst.nodes, inst.corridors, inst.lu_node)
+        bundle = build_baseline(inst, net, seed=42)
+        checked = 0
+        for frac in (0.2, 0.3, 0.35, 0.4, 0.5, 0.6):
+            t_now = frac * bundle.makespan
+            for k, sn in snapshot(bundle.tracked, t_now, inst).items():
+                if sn.part != "loaded":
+                    continue
+                old = bundle.tracked.units[sn.key]
+                if old.loaded.arrive <= t_now + 1e-9:
+                    continue
+                dist = Disturbance(type="agv_breakdown", t_now=t_now, agv=int(k))
+                rep = repair_with_strc(inst, net, bundle, dist, expand_on_fail=False)
+                if not rep.feasible:
+                    continue
+                checked += 1
+                new = [u for u in rep.result.strc_units if u.key == sn.key and u.agv != k]
+                if sn.node == old.dest:
+                    # 当前走廊的终点就是目的节点:故障车自己送达 / delivered by the failed vehicle itself
+                    self.assertEqual(new, [])
+                    self.assertAlmostEqual(rep.result.ops[sn.key].arrive, sn.since)
+                else:
+                    self.assertEqual(len(new), 1)
+                    self.assertEqual(new[0].pickup, sn.node)
+                    self.assertGreaterEqual(new[0].loaded.segments[0].enter,
+                                            max(sn.since, t_now) - 1e-9)
+        self.assertGreater(checked, 0)
+
     def test_ra_failure_reassigns_machine(self):
         """机械臂故障:未完工工序改派到其它可行机。
 
