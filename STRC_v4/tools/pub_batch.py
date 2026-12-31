@@ -49,7 +49,7 @@ def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="STRC external-layout batch")
     ap.add_argument("--seeds", default="42,7,2024,99,123,13,1,777,31415,8")
     ap.add_argument("--t-now-frac", type=float, default=0.35)
-    ap.add_argument("--e5-seeds", type=int, default=3)
+    ap.add_argument("--e5-seeds", type=int, default=10)
     ap.add_argument("--skip-e5", action="store_true")
     ap.add_argument("--out-dir", default=OUT)
     return ap.parse_args()
@@ -331,8 +331,8 @@ def main() -> int:
 
     if not args.skip_e5:
         print("=== pub_batch: E5 ===")
-        # 与主批次同口径:取最小与最大两张布局 × 前 3 个种子 × 3 个预算 = 18 点
-# Same protocol as the main batch: the smallest and largest layouts × the first 3 seeds × 3 budgets = 18 points
+        # 与主批次同口径:取最小与最大两张布局 × 10 个种子 × 3 个预算 = 60 点
+# Same protocol as the main batch: the smallest and largest layouts × 10 seeds × 3 budgets = 60 points
         for name, path in [insts[0], insts[-1]]:
             for seed in seeds[:args.e5_seeds]:
                 _run_e5(path, name, seed, args.t_now_frac, e5)

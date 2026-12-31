@@ -21,6 +21,8 @@ $cmds = @(
     "-m tools.scale_curve",
     "-m tools.e4_structure",
     "-m tools.pub_batch",
+    # 毫秒量级方法的耗时:重复五遍取逐行中位数,覆盖上面各表的耗时列(其余列须逐遍一致)
+    "-m tools.repeat_timing --reps 5",
     "-m tools.edge_probe --full",
     "-m tools.seg_completion",
     "-m tools.weight_sweep",

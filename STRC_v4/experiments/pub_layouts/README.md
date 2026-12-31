@@ -64,7 +64,7 @@ The four layouts of Liu 2023 were not included: their data declares diagonal mov
 | `e2_containment.csv` | 结构闭合 + 外侧字段逐条比对 / structural closure + field-by-field comparison of the outside |
 | `e3_boundary.csv` | R1 vs R2,关闭扩域 / R1 vs R2, scope expansion off |
 | `e4_structure.csv` | 封死 LU 割走廊到视界末端;**含 3 张同参数自建对照** / seal the LU-cut corridors through the horizon; **includes 3 same-parameter self-built controls** |
-| `e5_cross_curve.csv` | 预算扫描(2 布局 × 3 种子 × 3 预算) / budget sweep (2 layouts × 3 seeds × 3 budgets) |
+| `e5_cross_curve.csv` | 预算扫描(2 布局 × 10 种子 × 3 预算) / budget sweep (2 layouts × 10 seeds × 3 budgets) |
 | `summary.md` | 汇总表 / summary table |
 | `run_log.txt` | 批跑输出 / batch-run output |
 

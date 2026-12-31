@@ -20,8 +20,8 @@ from algorithm.closure import (
     TASK_PARTS,
     ReservationRef,
     build_dependence_base,
-    job_precedence_from_reservations,
-    machine_chains_from_ops,
+    machine_links_from_ops,
+    operation_graph,
     release_set_from_tasks,
     spatiotemporal_closure,
     splice_node_refs,
@@ -423,7 +423,7 @@ def precompute_dependence(bundle: ScheduleBundle):
     got = getattr(bundle, "_strc_dep", None)
     if got is None:
         from algorithm.schedule_io import node_reservations
-        chains = machine_chains_from_ops(bundle.result.ops)
+        chains = machine_links_from_ops(bundle.result.ops)
         nodes, caps = node_reservations(bundle)
         got = (build_dependence_base(bundle.reservations, machine_chains=chains), nodes, caps)
         bundle._strc_dep = got   # type: ignore[attr-defined]
@@ -456,7 +456,7 @@ def strc_closure_full(bundle: ScheduleBundle, dist: Disturbance):
         a, b = ends[r.corridor]
         if r.overlaps(a, b) and r.t_end > dist.t_now + EPS:
             seeds.append(r)
-    chains = machine_chains_from_ops(bundle.result.ops)
+    chains = machine_links_from_ops(bundle.result.ops)
     universe = list(bundle.reservations) + extra
     closure = spatiotemporal_closure(seeds, universe, horizon=bundle.makespan + 1.0,
                                      t_now=dist.t_now, machine_chains=chains, node_caps=caps)
@@ -514,7 +514,7 @@ def release_set_r2(bundle: ScheduleBundle, dist: Disturbance, *,
             graph=splice_node_refs(dep, extra_nodes, node_caps),
         )
         return list(closure.closed)
-    chains = machine_chains_from_ops(bundle.result.ops)
+    chains = machine_links_from_ops(bundle.result.ops)
     universe, caps = list(bundle.reservations), None
     if node_edges or endpoint_seeds:
         from algorithm.schedule_io import node_reservations
@@ -553,8 +553,8 @@ def release_set_r1(bundle: ScheduleBundle, dist: Disturbance, *, theta: int = 2
             atasks[tr.agv].append(f"J{tr.job}-{tr.i}")
     meta["machine_tasks"] = mtasks
     meta["agv_tasks"] = atasks
-    job_succ = job_precedence_from_reservations(bundle.reservations)
-    impact = task_graph_impact(dist, job_succ, theta=theta, schedule_meta=meta)
+    impact = task_graph_impact(dist, operation_graph(bundle.result), theta=theta,
+                               schedule_meta=meta)
     return release_set_from_tasks(bundle.reservations, impact, t_now=dist.t_now)
 
 

@@ -35,7 +35,7 @@ def main() -> int:
     from algorithm.clbs_bridge import CLBS_INPUT, Network, load_instance
     from algorithm.closure import (
         assert_containment_structural,
-        machine_chains_from_ops,
+        machine_links_from_ops,
         spatiotemporal_closure,
     )
     from algorithm.disturbance import Disturbance, seed_failed_reservations
@@ -51,7 +51,7 @@ def main() -> int:
     dist = Disturbance(type="corridor_block", t_now=t_now, corridor=cid,
                        t_start=t0, t_end=t1)
     seeds = seed_failed_reservations(dist, bundle.reservations)
-    chains = machine_chains_from_ops(bundle.result.ops)
+    chains = machine_links_from_ops(bundle.result.ops)
     closure = spatiotemporal_closure(
         seeds, bundle.reservations, horizon=bundle.makespan + 1.0,
         t_now=t_now, machine_chains=chains,

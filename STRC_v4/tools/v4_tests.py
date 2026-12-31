@@ -8,7 +8,7 @@ import math
 import os
 import statistics as st
 
-from scipy.stats import wilcoxon
+from tools.paper_numbers import _signrank_p
 
 EXP = os.path.join(os.path.dirname(__file__), "..", "experiments")
 SETS = [("main", "full", "cheap_baselines.csv"), ("main", "L5", "cheap_baselines_L5.csv"),
@@ -37,7 +37,8 @@ def test(d):
     nz = [x for x in d if abs(x) > 1e-12]
     if len(nz) < 6:
         return None, len(nz)
-    return wilcoxon(nz).pvalue, len(nz)
+    # 正态近似(并列取平均秩),与论文所列 p 值同一算法 / normal approximation, as reported in the paper
+    return _signrank_p(nz), len(nz)
 
 
 def wtl(d, eps=1e-9):

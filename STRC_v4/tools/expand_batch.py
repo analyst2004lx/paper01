@@ -82,7 +82,7 @@ def _run_e1e2e3(inst_path, inst_name, seed, t_frac, rows_e1, rows_e2, rows_e3):
         spatiotemporal_closure,
         task_graph_direct,
         task_graph_impact,
-        job_precedence_from_reservations,
+        operation_graph,
         release_set_from_tasks,
     )
     from algorithm.disturbance import (
@@ -111,8 +111,8 @@ def _run_e1e2e3(inst_path, inst_name, seed, t_frac, rows_e1, rows_e2, rows_e3):
     # E1
     meta = {"machine_tasks": {}, "agv_tasks": {}}
     t_direct = task_graph_direct(dist, meta)
-    job_succ = job_precedence_from_reservations(bundle.reservations)
-    t_impact = task_graph_impact(dist, job_succ, theta=2, schedule_meta=meta)
+    op_succ = operation_graph(bundle.result)
+    t_impact = task_graph_impact(dist, op_succ, theta=2, schedule_meta=meta)
     from algorithm.repair import corridor_refs, strc_closure_full
     closure, universe, chains, caps = strc_closure_full(bundle, dist)
     seeds = corridor_refs(closure.seeds)
@@ -321,7 +321,7 @@ def _run_e6_types(inst_path, inst_name, seed, t_frac, rows):
         machine_chains_from_ops,
         spatiotemporal_closure,
         task_graph_impact,
-        job_precedence_from_reservations,
+        operation_graph,
     )
     from algorithm.disturbance import Disturbance, seed_failed_reservations
     from algorithm.repair import release_set_r1
@@ -332,7 +332,7 @@ def _run_e6_types(inst_path, inst_name, seed, t_frac, rows):
     bundle = build_baseline(inst, net, seed=seed, mode="heuristic")
     t_now = t_frac * bundle.makespan
     chains = machine_chains_from_ops(bundle.result.ops)
-    job_succ = job_precedence_from_reservations(bundle.reservations)
+    op_succ = operation_graph(bundle.result)
 
     cid, t0, t1, _ = pick_busy_corridor(bundle.reservations, t_now=t_now)
     cases = [
@@ -384,7 +384,7 @@ def _run_e6_types(inst_path, inst_name, seed, t_frac, rows):
     n_alive = sum(1 for r in bundle.reservations if r.t_end > t_now)
     from algorithm.repair import repair_with_strc
     for label, dist in cases:
-        t_impact = task_graph_impact(dist, job_succ, theta=2, schedule_meta=meta)
+        t_impact = task_graph_impact(dist, op_succ, theta=2, schedule_meta=meta)
         r1 = release_set_r1(bundle, dist, theta=2)
         from algorithm.repair import corridor_refs, strc_closure_full
         closure = strc_closure_full(bundle, dist)[0]
@@ -579,7 +579,7 @@ def main() -> int:
     if not args.skip_e5:
         print("=== expand_batch: E5 ===")
         for name, path in _instances()[:2]:
-            for seed in seeds[:3]:  # 3 seeds × 3 budgets
+            for seed in seeds:  # 10 seeds × 3 budgets
                 _run_e5(path, name, seed, args.t_now_frac, e5)
 
     if not args.skip_e6:

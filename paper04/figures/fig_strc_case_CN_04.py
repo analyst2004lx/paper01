@@ -1,4 +1,7 @@
-"""案例甘特中文版：example_3x3x2 / seed42 走廊阻断下，修复前后工序时间轴。"""
+"""案例甘特图中文版：example_3x3x2 / seed 42，走廊阻断下的原排程与分层改写后的排程。
+
+每幅图上部为各机器上的工序，下部为被阻断走廊上的占用。
+"""
 from __future__ import annotations
 
 import os
@@ -8,80 +11,76 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "fig_strc_case_CN_04")
 STRC = os.path.abspath(os.path.join(HERE, "..", "..", "STRC_v4"))
-if STRC not in sys.path:
-    sys.path.insert(0, STRC)
+for p in (HERE, STRC):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-from _cjk_mpl import setup_cjk
+from _cjk_mpl import setup_cjk  # noqa: E402
 
 setup_cjk()
 
-
-def _closed_ops(closure_tasks: set[str]) -> set[tuple[int, int]]:
-    ops = set()
-    for t in closure_tasks:
-        if not t.startswith("J"):
-            continue
-        parts = t[1:].split("-")
-        if len(parts) >= 2:
-            ops.add((int(parts[0]), int(parts[1])))
-    return ops
+RED, BLUE, GREY, OP, BLOCK = "#b03a2e", "#2f6296", "#c4c9ce", "#e8eef5", "#f6dcd9"
+EDGE = "#222222"
+Y_COR = -0.2
 
 
-def _draw_panel(ax, result, closed_ops, *, t_now, block, title, show_legend=False):
-    ops = [rec for rec in result.ops.values() if not rec.pseudo and rec.machine is not None]
-    machines = sorted({rec.machine for rec in ops})
-    ymap = {m: i for i, m in enumerate(machines)}
-    colors = {True: "#1f4e79", False: "#b0b8c0"}
-
-    for rec in ops:
-        key = (rec.job, rec.i)
-        in_cl = key in closed_ops
-        y = ymap[rec.machine]
-        dur = max(1e-6, rec.finish - rec.start)
-        ax.barh(y, dur, left=rec.start, height=0.55,
-                color=colors[in_cl], edgecolor="#222222", linewidth=0.6,
-                alpha=0.92, zorder=2)
-        if dur >= 3.5:
-            ax.text(rec.start + dur / 2, y, f"$O_{{{rec.job},{rec.i}}}$",
-                    ha="center", va="center", fontsize=6.5,
-                    color="white" if in_cl else "#222222", zorder=3)
-
-    ax.axvline(t_now, color="#8b1e1e", ls="--", lw=1.0, zorder=4)
-    ax.text(t_now + 1.2, len(machines) - 0.42, r"$t_{\mathrm{now}}$",
-            ha="left", va="bottom", fontsize=7, color="#8b1e1e")
-
+def _draw_panel(ax, result, reservations, *, t_now, block, title) -> int:
+    """画一幅图，返回与阻断时段重叠的占用数。"""
     cid, t0, t1 = block
-    ax.axvspan(t0, t1, color="#e8a0a0", alpha=0.35, zorder=0)
-    ax.text((t0 + t1) / 2, -0.95, "被阻断走廊",
-            ha="center", va="top", fontsize=6.5, color="#8b1e1e")
+    ops = [r for r in result.ops.values() if not r.pseudo and r.machine is not None]
+    machines = sorted({r.machine for r in ops})
+    ymap = {m: i + 1 for i, m in enumerate(machines)}
+    for r in ops:
+        w = r.finish - r.start
+        ax.barh(ymap[r.machine], w, left=r.start, height=0.55,
+                color=OP, edgecolor=EDGE, linewidth=0.7, zorder=3)
+        ax.text(r.start + w / 2, ymap[r.machine], f"$O_{{{r.job},{r.i}}}$",
+                ha="center", va="center", fontsize=7, zorder=4)
 
-    ax.set_yticks(list(ymap.values()))
-    ax.set_yticklabels([f"M{m}" for m in machines], fontsize=8)
-    ax.set_xlabel("时间", fontsize=8)
-    ax.set_title(title, fontsize=9)
-    ax.set_ylim(-1.25, len(machines) + 0.05)
-    xmax = max(rec.finish for rec in ops) * 1.05
-    ax.set_xlim(0, xmax)
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    if show_legend:
-        ax.legend(handles=[
-            Patch(facecolor="#1f4e79", edgecolor="#222222", label="影响集内工序（改写）"),
-            Patch(facecolor="#b0b8c0", edgecolor="#222222", label="影响集外工序（保持原计划）"),
-            Patch(facecolor="#e8a0a0", alpha=0.5, label="走廊阻断时段"),
-        ], loc="lower right", fontsize=6.5, frameon=False)
+    hits = 0
+    for r in reservations:
+        if r.corridor != cid:
+            continue
+        hit = r.t_start < t1 and r.t_end > t0
+        hits += hit
+        color = RED if hit else (GREY if r.t_start < t_now else BLUE)
+        ax.barh(Y_COR, r.t_end - r.t_start, left=r.t_start, height=0.55,
+                color=color, edgecolor=EDGE, linewidth=0.7, zorder=3)
+        ax.text((r.t_start + r.t_end) / 2, Y_COR, f"$k_{r.agv}$",
+                ha="center", va="center", fontsize=7,
+                color=EDGE if color == GREY else "white", zorder=4)
+    ax.barh(Y_COR, t1 - t0, left=t0, height=0.95, facecolor=BLOCK,
+            edgecolor=RED, hatch="////", linewidth=0.8, zorder=1)
+
+    top = len(machines)
+    ax.axhline(0.45, color="#999999", lw=0.7)
+    ax.axvline(t_now, color="#444444", ls="--", lw=1.0, zorder=2)
+    ax.text(t_now - 0.4, top + 0.45, r"$t_{\mathrm{now}}$",
+            ha="right", va="bottom", fontsize=8)
+    ax.set_yticks([ymap[m] for m in machines] + [Y_COR])
+    ax.set_yticklabels([f"机器 M{m}" for m in machines] + ["被阻断走廊"], fontsize=8)
+    ax.set_ylim(-0.95, top + 1.0)
+    ax.set_title(title, fontsize=9, loc="left")
+    ax.tick_params(axis="x", labelsize=8)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    return hits
 
 
 def main() -> None:
     from algorithm.clbs_bridge import CLBS_INPUT, Network, load_instance
     from algorithm.disturbance import Disturbance
-    from algorithm.repair import corridor_refs, repair_with_strc, strc_closure_full
-    from algorithm.schedule_io import build_baseline, pick_busy_corridor
+    from algorithm.repair import repair_with_strc
+    from algorithm.schedule_io import (
+        build_baseline,
+        pick_busy_corridor,
+        reservations_from_result,
+    )
 
     inst = load_instance(os.path.join(CLBS_INPUT, "example_3x3x2.json"))
     net = Network(inst.nodes, inst.corridors, inst.lu_node)
@@ -90,42 +89,32 @@ def main() -> None:
     cid, t0, t1, _ = pick_busy_corridor(bundle.reservations, t_now=t_now)
     dist = Disturbance(type="corridor_block", t_now=t_now, corridor=cid,
                        t_start=t0, t_end=t1)
-    closure_full, _, _, _ = strc_closure_full(bundle, dist)
-    seeds = corridor_refs(closure_full.seeds)
-    closed = corridor_refs(closure_full.closed)
-    closed_ops = _closed_ops({r.task for r in closed})
-
     rep = repair_with_strc(inst, net, bundle, dist, expand_on_fail=False)
     assert rep.feasible and rep.result is not None, rep.errors[:3]
 
-    fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.0), sharex=True)
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True)
     block = (cid, t0, t1)
-    _draw_panel(
-        axes[0], bundle.result, closed_ops,
-        t_now=t_now, block=block,
-        title=(f"(a) 修复前  $C_{{\\max}}={bundle.makespan:.0f}$  "
-               f"走廊起点占用 {len(seeds)} 条  预约影响集中的走廊占用 {len(closed)} 条"),
-        show_legend=True,
-    )
-    _draw_panel(
-        axes[1], rep.result, closed_ops,
-        t_now=t_now, block=block,
-        title=(f"(b) 在预约影响集内分层改写后  $C_{{\\max}}={rep.makespan:.0f}$  "
-               f"耗时 {rep.wall_ms:.1f} ms"),
-        show_legend=False,
-    )
-    axes[0].text(
-        0.01, 0.90,
-        "按工序依赖图划界：受影响工序为空",
-        transform=axes[0].transAxes, ha="left", va="top", fontsize=7,
-        color="#1f4e79",
-        bbox=dict(boxstyle="round,pad=0.2", fc="#e8eef5", ec="#1f4e79", lw=0.7),
-    )
+    before = _draw_panel(axes[0], bundle.result, bundle.reservations,
+                         t_now=t_now, block=block, title="(a) 原排程：阻断后不可行")
+    after = _draw_panel(axes[1], rep.result, reservations_from_result(rep.result),
+                        t_now=t_now, block=block, title="(b) 分层改写后：可行")
+    assert before > 0 and after == 0, (before, after)
 
-    fig.tight_layout()
+    axes[0].text(t1 + 1, Y_COR, f"{before} 条占用与阻断冲突",
+                 fontsize=8, color=RED, va="center")
+    axes[1].set_xlim(0, 68)
+    axes[1].set_xlabel("时间", fontsize=8)
+    fig.legend(handles=[
+        Patch(facecolor=OP, edgecolor=EDGE, label="工序加工"),
+        Patch(facecolor=GREY, edgecolor=EDGE, label="已开始的占用（保持原值）"),
+        Patch(facecolor=RED, edgecolor=EDGE, label="与阻断冲突的占用"),
+        Patch(facecolor=BLUE, edgecolor=EDGE, label="改写后的占用"),
+        Patch(facecolor=BLOCK, edgecolor=RED, hatch="////", label="阻断时段"),
+    ], loc="lower center", ncol=5, fontsize=7.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(OUT + ".pdf")
-    fig.savefig(OUT + ".png")
-    print("wrote", OUT + ".pdf")
+    fig.savefig(OUT + ".png", dpi=200)
+    print("wrote", OUT + ".pdf", "conflicts", before, after)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,12 @@
-"""E5 权衡:预算–完工时间 vs STRC 定点。读 STRC/experiments/e5_cross_curve.csv。"""
+"""E5：STRC 与 GR 的完工时间差距（左）和算法耗时倍数（右）。
+
+读 STRC_v4/experiments/{expanded,pub_layouts}/e5_cross_curve.csv，四个实例各 10 个随机种子。
+"""
 from __future__ import annotations
 
 import csv
 import os
-from collections import defaultdict
+import statistics as st
 
 import matplotlib
 
@@ -11,76 +14,70 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSV = os.path.abspath(os.path.join(
-    HERE, "..", "..", "STRC_v4", "experiments", "expanded", "e5_cross_curve.csv"))
-CSV_FALLBACK = os.path.abspath(os.path.join(
-    HERE, "..", "..", "STRC_v4", "experiments", "e5_cross_curve.csv"))
+EXP = os.path.abspath(os.path.join(HERE, "..", "..", "STRC_v4", "experiments"))
 OUT = os.path.join(HERE, "fig_strc_e5_CN_04")
 
-from _cjk_mpl import setup_cjk
+from _cjk_mpl import setup_cjk  # noqa: E402
 
 setup_cjk()
 
+INSTANCES = [("example_3x3x2", "小例"), ("congested_8x4x4", "拥堵例"),
+             ("G4M5", "G4M5"), ("G5M8", "G5M8")]
+BUDGETS = [0.2, 1.0, 2.0]
+COLORS = ["#f3c9a8", "#dd8a52", "#a8491a"]
+
+
+def _gap(r) -> float:
+    """STRC 的完工时间比 GR 长出的百分比。"""
+    strc, gr = float(r["R2_makespan"]), float(r["R0_makespan"])
+    return 100 * (strc - gr) / gr
+
+
+def _ratio(r) -> float:
+    return float(r["R0_wall_ms"]) / float(r["R2_wall_ms"])
+
 
 def main() -> None:
-    path = CSV if os.path.isfile(CSV) else CSV_FALLBACK
-    rows = list(csv.DictReader(open(path, encoding="utf-8")))
-    rows = [r for r in rows if r.get("instance", "congested_8x4x4") == "congested_8x4x4"]
-    by_b = defaultdict(list)
-    r2_c, r2_t, r2_chg = [], [], []
-    use_frac = "R2_res_frac" in rows[0]
-    for r in rows:
-        by_b[float(r["budget_sec"])].append(r)
-        r2_c.append(float(r["R2_makespan"]))
-        r2_t.append(float(r["R2_wall_ms"]))
-        if use_frac:
-            r2_chg.append(float(r["R2_res_frac"]))
-        else:
-            r2_chg.append(float(r["R2_res_changed"]) / float(r["R2_res_total"]))
+    rows = []
+    for batch in ("expanded", "pub_layouts"):
+        with open(os.path.join(EXP, batch, "e5_cross_curve.csv"), encoding="utf-8") as fh:
+            rows += list(csv.DictReader(fh))
 
-    budgets = sorted(by_b)
-    r0_c = [sum(float(r["R0_makespan"]) for r in by_b[b]) / len(by_b[b]) for b in budgets]
-    r0_t = [sum(float(r["R0_wall_ms"]) for r in by_b[b]) / len(by_b[b]) for b in budgets]
-    r2_c_mean = sum(r2_c) / len(r2_c)
-    r2_t_mean = sum(r2_t) / len(r2_t)
-    r2_chg_mean = sum(r2_chg) / len(r2_chg)
-    if use_frac:
-        r0_chg = [
-            sum(float(r["R0_res_frac"]) for r in by_b[b]) / len(by_b[b])
-            for b in budgets
-        ]
-    else:
-        r0_chg = [
-            sum(float(r["R0_res_changed"]) / float(r["R0_res_total"]) for r in by_b[b]) / len(by_b[b])
-            for b in budgets
-        ]
+    fig, (ax_gap, ax_time) = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    for k, b in enumerate(BUDGETS):
+        x = [i + (k - 1) * 0.27 for i in range(len(INSTANCES))]
+        cells = [[r for r in rows if r["instance"] == name and float(r["budget_sec"]) == b]
+                 for name, _ in INSTANCES]
+        assert all(len(c) == 10 for c in cells), [len(c) for c in cells]
+        gaps = [st.mean(map(_gap, c)) for c in cells]
+        ratios = [st.median(map(_ratio, c)) for c in cells]
+        print(f"{b:g}s", [round(v, 1) for v in gaps], [round(v) for v in ratios])
+        style = dict(width=0.25, color=COLORS[k], edgecolor="#333333",
+                     linewidth=0.5, label=f"{b:g} s")
+        ax_gap.bar(x, gaps, **style)
+        ax_time.bar(x, ratios, **style)
+        for xi, g, q in zip(x, gaps, ratios):
+            ax_gap.text(xi, g + 0.6, f"{g:.0f}", ha="center", va="bottom", fontsize=6.5)
+            ax_time.text(xi, q * 1.06, f"{q:.0f}", ha="center", va="bottom", fontsize=6.5)
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.75))
-    ax = axes[0]
-    ax.plot(r0_t, r0_c, "s--", color="#c45c26", label="GR")
-    for b, t, c in zip(budgets, r0_t, r0_c):
-        ax.annotate(f"{b:g}s", (t, c), textcoords="offset points",
-                    xytext=(8, 7), fontsize=7)
-    ax.scatter([r2_t_mean], [r2_c_mean], marker="o", s=45, color="#1f4e79", zorder=3, label="STRC")
-    ax.set_xlabel("算法耗时 (ms)")
-    ax.set_ylabel(r"$C_{\max}$")
-    ax.set_xscale("log")
-    ax.set_xlim(0.5, 5000)
-    ax.legend(loc="upper right")
-    ax.set_title("算法耗时与完工时间")
-
-    ax = axes[1]
-    ax.plot(budgets, r0_chg, "s--", color="#c45c26", label="GR")
-    ax.axhline(r2_chg_mean, color="#1f4e79", linestyle="-", label="STRC")
-    ax.set_xlabel("GR 时间预算 (s)")
-    ax.set_ylabel("占用改动比例")
-    ax.set_ylim(0, 1.08)
-    ax.legend(loc="lower right")
-    ax.set_title("占用改动比例")
-
+    ax_gap.set_ylabel("STRC 比 GR 长出的比例 (%)", fontsize=8)
+    ax_gap.set_ylim(0, 46)
+    ax_gap.set_title("(a) 完工时间的差距", fontsize=9)
+    ax_time.set_yscale("log")
+    ax_time.set_ylim(10, 3000)
+    ax_time.set_ylabel("GR 耗时为 STRC 的倍数", fontsize=8)
+    ax_time.set_title("(b) 算法耗时的倍数", fontsize=9)
+    for ax in (ax_gap, ax_time):
+        ax.set_xticks(range(len(INSTANCES)))
+        ax.set_xticklabels([label for _, label in INSTANCES], fontsize=8)
+        ax.tick_params(axis="y", labelsize=7.5)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+    ax_time.legend(title="GR 时间预算", fontsize=7, title_fontsize=7,
+                   frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(OUT + ".pdf")
-    fig.savefig(OUT + ".png")
+    fig.savefig(OUT + ".png", dpi=200)
     print("wrote", OUT + ".pdf")
 
 

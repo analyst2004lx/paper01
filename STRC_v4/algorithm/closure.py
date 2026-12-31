@@ -88,7 +88,7 @@ def build_dependence_graph(
 ) -> Dict[ReservationRef, List[ReservationRef]]:
     """构建 r → r' (r 失效可能牵连 r')。
 
-    machine_chains: 同机先后工序对 ((j,i), (j2,i2)),由排程的机器时间轴导出。
+    machine_chains: 机器接续边的工序对 ((j,i), (j2,i2)),由 machine_links_from_ops 从排程导出。
     node_caps: 节点停留以 corridor="@节点" 的伪预约给出时,各节点的容量。容量为 1 的节点与走廊
     同规则;容量 c>1 的节点上两段停留重叠时,只有重叠期间节点达到满载才画让行边。
 
@@ -319,6 +319,49 @@ def machine_chains_from_ops(ops: dict) -> List[Tuple[Tuple[int, int], Tuple[int,
     return chains
 
 
+def machine_links_from_ops(ops: dict) -> List[Tuple[Tuple[int, int], Tuple[int, int]]]:
+    """机器接续边的工序对(论文定义 4):同机先后对,中间无需搬运的工序跳过。
+
+    与同一工件前一道工序同机加工的工序无需搬运,没有占用,在预约依赖图中没有顶点。
+    a 的同机后继若是这样的工序,就沿它的工件后继与同机后继继续走,直到遇见需要搬运的工序,
+    再从 a 直接连过去;工件接续边本来就按同一规则跳过这类工序。
+
+    Operation pairs for machine-succession edges: successive pairs on a machine, skipping
+    operations that need no transport (same machine as the job's previous operation). Such an
+    operation has no occupancy, hence no vertex, so the link continues through its job and machine
+    successors to the next operations that do need a transport.
+    """
+    by_job: Dict[int, dict] = defaultdict(dict)
+    for rec in ops.values():
+        by_job[rec.job][rec.i] = rec
+    skip = {(j, i) for j, d in by_job.items() for i, rec in d.items()
+            if i - 1 in d and rec.machine is not None and d[i - 1].machine == rec.machine}
+    pairs = machine_chains_from_ops(ops)
+    succ: Dict[Tuple[int, int], List[Tuple[int, int]]] = defaultdict(list)
+    for a, b in pairs:
+        succ[a].append(b)
+    for j, d in by_job.items():
+        for i in d:
+            if i + 1 in d:
+                succ[(j, i)].append((j, i + 1))
+    out: List[Tuple[Tuple[int, int], Tuple[int, int]]] = []
+    for a, b in pairs:
+        if a in skip:
+            continue
+        seen: Set[Tuple[int, int]] = set()
+        stack = [b]
+        while stack:
+            x = stack.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            if x in skip:
+                stack.extend(succ[x])
+            else:
+                out.append((a, x))
+    return out
+
+
 def spatiotemporal_closure(
     seeds: Iterable[ReservationRef],
     reservations: Sequence[ReservationRef],
@@ -456,6 +499,31 @@ def job_precedence_from_reservations(
         seq = sorted(i for jj, i in ops if jj == j)
         for a, b in zip(seq, seq[1:]):
             succ[f"J{j}-{a}"].append(f"J{j}-{b}")
+    return succ
+
+
+def operation_graph(result) -> Dict[str, List[str]]:
+    """工序依赖图 G_O(论文定义 2):工件先后边 + 机器先后边,顶点为全部工序。
+
+    同机连续加工、无需搬运的工序也是顶点;送入成品库按末道工序之后的一道虚拟工序计入。
+
+    Operation graph G_O: job-precedence plus machine-precedence edges over all operations,
+    including those that need no transport; the final delivery counts as a virtual last operation.
+    """
+    ids: Dict[int, Set[int]] = defaultdict(set)
+    for rec in result.ops.values():
+        ids[rec.job].add(rec.i)
+    for tr in result.transports:
+        ids[tr.job].add(tr.i)
+    succ: Dict[str, List[str]] = defaultdict(list)
+    for j, s in ids.items():
+        seq = sorted(s)
+        for a, b in zip(seq, seq[1:]):
+            succ[f"J{j}-{a}"].append(f"J{j}-{b}")
+    for (j1, i1), (j2, i2) in machine_chains_from_ops(result.ops):
+        v = f"J{j2}-{i2}"
+        if v not in succ[f"J{j1}-{i1}"]:
+            succ[f"J{j1}-{i1}"].append(v)
     return succ
 
 

@@ -62,7 +62,7 @@ def main() -> int:
     from algorithm.closure import (
         assert_containment_structural,
         job_precedence_from_reservations,
-        machine_chains_from_ops,
+        machine_links_from_ops,
         release_set_from_tasks,
         spatiotemporal_closure,
         task_graph_direct,
@@ -108,7 +108,7 @@ def main() -> int:
                            t_start=t0, t_end=t1)
 
     seeds = seed_failed_reservations(dist, reservations)
-    chains = machine_chains_from_ops(result.ops)
+    chains = machine_links_from_ops(result.ops)
     horizon = float(result.makespan) + 1.0
     closure = spatiotemporal_closure(
         seeds, reservations, horizon=horizon, t_now=dist.t_now,

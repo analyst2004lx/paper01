@@ -30,7 +30,7 @@ class TestSmoke(unittest.TestCase):
         from algorithm.clbs_bridge import CLBS_INPUT, Network, load_instance
         from algorithm.closure import (
             job_precedence_from_reservations,
-            machine_chains_from_ops,
+            machine_links_from_ops,
             spatiotemporal_closure,
             task_graph_direct,
         )
@@ -55,7 +55,7 @@ class TestSmoke(unittest.TestCase):
         self.assertEqual(task_graph_direct(dist), set())
         seeds = seed_failed_reservations(dist, bundle.reservations)
         self.assertGreater(len(seeds), 0)
-        chains = machine_chains_from_ops(bundle.result.ops)
+        chains = machine_links_from_ops(bundle.result.ops)
         closure = spatiotemporal_closure(
             seeds, bundle.reservations, horizon=bundle.makespan + 1.0,
             t_now=t_now, machine_chains=chains,
